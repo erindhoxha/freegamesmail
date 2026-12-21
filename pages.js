@@ -208,12 +208,12 @@ const steamAnswer = (games) => {
 
 function freeGames({ live, all }) {
   return {
-    slug: "free-games", name: "Free PC games right now",
+    slug: "free-games", name: "Free games right now",
     title: "Free PC Games Right Now on Epic, Steam and GOG",
     description: "Every paid PC game that's free right now on the Epic Games Store, Steam and GOG, plus every past giveaway by year and platform.",
     script: SCRIPT,
     body: `<div class="intro">
-        <h1>Free PC games right now</h1>
+        <h1>Free games right now</h1>
         <p>Paid games that are currently free on Epic, Steam and GOG. Games that are always free to play aren't listed.</p>
       </div>
       <div class="free-now">${STORES.map((s) => freeNow(s, live[s.id])).join("")}

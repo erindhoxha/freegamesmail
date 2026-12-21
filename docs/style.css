@@ -281,6 +281,6 @@ footer p, footer .coffee { grid-column: 1 / -1; }
   .numbers { justify-content: space-between; }
   .numbers strong { display: block; }
 }
-@media (max-width: 430px) {
-  .links .wide { display: none; } /* no room; it's in the footer too */
+@media (max-width: 430px), (min-width: 561px) and (max-width: 600px) {
+  .links .wide { display: none; } /* no room, also just above 560px where the name shows; it's in the footer too */
 }
