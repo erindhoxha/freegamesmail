@@ -47,33 +47,29 @@ const STORES = [
 const LOGOS = Object.fromEntries(STORES.map((s) => [s.id, fs.readFileSync(path.join(__dirname, "docs", "img", "stores", `${s.id}.svg`), "utf8").match(/<path[^>]*>/)[0]]));
 const logo = (s) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${LOGOS[s.id]}</svg>`;
 
-function row(g, detail) {
+// In the corner of a free game. What it sends; docs/share.js opens the share menu.
+function shareButton(g) {
+  const text = `${g.title} is free to ${g.weekend ? "play" : "keep"} on ${g.store === "Epic" ? "the Epic Games Store" : g.store} ${g.until ? `until ${day(g.until)}` : "right now"}.`;
+  return `<button type="button" data-share="${esc(text)}" data-url="https://freegamesmail.com/free-games?utm_source=share" aria-label="Share ${esc(g.title)}" hidden></button>`;
+}
+
+// share: adds the Share button.
+function row(g, detail, share) {
   const image = g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : "";
   const text = `<span class="thumb">${image}</span><span><strong>${esc(g.title)}</strong><small>${esc(detail)}</small></span>`;
   return `
-            <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${text}</a>` : `<div>${text}</div>`}</li>`;
+            <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${text}</a>` : `<div>${text}</div>`}${share ? shareButton(g) : ""}</li>`;
 }
 // A game as a large picture with its name below, for the list page.
 const tile = (g) => `
-          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</span><strong>${esc(g.title)}</strong><small>${esc(liveDetail(g))}</small></a></li>`;
+          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</span><strong>${esc(g.title)}</strong><small>${esc(liveDetail(g))}</small></a>${shareButton(g)}</li>`;
 const liveDetail = (g) => `${g.weekend ? "Free weekend" : "Free to keep"}${g.until ? `, until ${when(g.until)}` : ""}`;
 const liveList = (store, live) =>
   live.length
-    ? `<ul class="games">${live.map((g) => row(g, liveDetail(g))).join("")}
+    ? `<ul class="games">${live.map((g) => row(g, liveDetail(g), true)).join("")}
           </ul>`
     : `<p>${store.none}</p>`;
 
-// What a store's Share button sends. docs/share.js opens the share menu.
-function shareButton(s, live) {
-  if (!live.length) return "";
-  // Games to keep are the better news, so free weekends are only shared when there's nothing else.
-  const keep = live.filter((g) => !g.weekend);
-  const games = keep.length ? keep : live;
-  const titles = games.map((g) => g.title);
-  const list = titles.length > 1 ? `${titles.slice(0, -1).join(", ")} and ${titles[titles.length - 1]} are` : `${titles[0]} is`;
-  const until = games.length === 1 && games[0].until ? `until ${day(games[0].until)}` : "right now";
-  return `<button type="button" class="share" data-share="${esc(`${list} free to ${keep.length ? "keep" : "play"} on ${s.name === "Epic Games Store" ? "the " : ""}${s.name} ${until}.`)}" data-url="https://freegamesmail.com/free-games?utm_source=share" hidden>Share</button>`;
-}
 const SHARE_SCRIPT = `
     <script src="/share.js" defer></script>`;
 
@@ -122,7 +118,6 @@ function home({ live, given }) {
           <p>${s.desc}</p>
           <h3>Free ${s.short} games right now</h3>
           ${liveList(s, live[s.id])}
-          ${shareButton(s, live[s.id])}
           <a class="more" href="/free-games?store=${s.short}#games">All ${s.short} giveaways</a>
           <a class="visit" href="${s.site}">Visit ${s.mail}</a>
         </article>`).join("");
@@ -210,7 +205,6 @@ const freeNow = (s, games) => `
           ${!games.length ? `<p class="idle"><strong>Nothing free right now</strong><a href="/#email">Get an email when there is</a></p>`
             : games.length < 3 ? `<ul class="tiles">${games.map(tile).join("")}
           </ul>` : liveList(s, games)}
-          ${shareButton(s, games)}
         </section>`;
 const steamAnswer = (games) => {
   const keep = games.filter((g) => !g.weekend);

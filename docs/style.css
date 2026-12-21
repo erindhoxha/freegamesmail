@@ -75,8 +75,12 @@ input:focus-visible, button:focus-visible { outline: 2px solid #6ea8ff; outline-
 /* The button to each newsletter's own site, at the bottom of its card. */
 .cards .card { display: flex; flex-direction: column; }
 .card .more { align-self: flex-start; margin-bottom: 20px; }
-.share { position: relative; z-index: 1; align-self: flex-start; margin-top: 12px; color: #d5dce6; }
-.box .share { margin: 0 16px 16px; }
+/* The Share button in a game's corner (share.js). On a picture it needs a background. */
+.games li, .free-now .tiles li { position: relative; }
+.games li:has([data-share]) strong { padding-right: 32px; }
+.games .share-button { top: 1px; right: -5px; color: #d5dce6; }
+.tiles .share-button { top: 8px; right: 8px; width: 34px; height: 34px; background: rgba(9, 13, 24, 0.7); color: #fff; opacity: 1; }
+.tiles .share-button:hover { background: #090d18; }
 .card .visit { margin-top: auto; padding: 10px 12px; border: 1px solid #33405e; border-radius: 8px; color: #d5dce6; font-weight: 600; text-align: center; text-decoration: none; transition: background-color 0.15s, color 0.15s; }
 .card .visit:hover { border-color: #5d6b85; background: #212d4b; color: #fff; }
 .card .more { text-decoration: none; font-weight: 600; font-size: 15px; }
