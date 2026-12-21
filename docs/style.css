@@ -32,8 +32,10 @@ input:focus-visible, button:focus-visible { outline: 2px solid #6ea8ff; outline-
 [tabindex="-1"]:focus { outline: none; }
 [role="status"] { color: #d5dce6; }
 [role="status"]:not(:empty) { margin: 8px 0; }
-.signup .picked { color: #d5dce6; }
-.signup .picked.warn { color: #ff7b7b; font-size: 14px; line-height: 24px; }
+.signup .picked { font-size: 14px; }
+.signup .picked.warn { color: #ff7b7b; }
+.picked span { color: #d5dce6; font-weight: 600; white-space: nowrap; }
+.picked span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin: 0 4px 0 1px; vertical-align: -2px; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
 .field input:disabled { border-color: #29334a; background: #131b2e; color: #7886a0; opacity: 1; cursor: not-allowed; }
 .field .button:disabled { background: #26345a; color: #98a4b6; opacity: 1; cursor: not-allowed; }
 .small { font-size: 14px; }
@@ -187,6 +189,8 @@ input:focus-visible, button:focus-visible { outline: 2px solid #6ea8ff; outline-
 .tiles a { display: block; text-decoration: none; }
 .tiles a:hover strong { text-decoration: underline; }
 .tiles .thumb { display: block; width: 100%; height: auto; aspect-ratio: 460 / 215; margin-bottom: 8px; }
+.given .thumb { position: relative; }
+.given .now { position: absolute; top: 8px; left: 8px; margin: 0; padding: 2px 8px; font-size: 12px; line-height: 1.5; }
 .tiles strong, .tiles small { display: block; }
 .tiles strong { line-height: 1.3; }
 .tiles small { margin-top: 2px; color: #98a4b6; font-size: 14px; }

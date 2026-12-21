@@ -44,15 +44,21 @@
     // Says which emails you'll get. With no store selected, the form is off until you select one.
     var showPicked = function () {
       var names = boxes.filter(function (box) { return box.checked; }).map(function (box) { return box.dataset.name; });
-      var list = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
       var picked = document.getElementById("picked");
       email.disabled = !names.length;
       email.placeholder = names.length ? placeholder : "Select a store first";
       button.disabled = busy || !names.length;
       picked.classList.toggle("warn", !names.length);
-      picked.textContent = names.length
-        ? "You'll get emails for " + list + ". Click a store below to change that."
-        : "Select at least one store below to sign up.";
+      if (names.length) {
+        picked.textContent = "You'll get emails for ";
+        names.forEach(function (name, i) {
+          var store = document.createElement("span"); // style.css adds the logo
+          store.dataset.on = name;
+          store.textContent = name;
+          picked.append(i === 0 ? "" : i === names.length - 1 ? " and " : ", ", store);
+        });
+        picked.append(". Click a store below to change that.");
+      } else picked.textContent = "Select at least one store below to sign up.";
       status.textContent = "";
     };
     boxes.forEach(function (box) { box.addEventListener("change", showPicked); });

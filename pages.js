@@ -89,9 +89,9 @@ const small = (url) => {
   if (/^https:\/\/cdn1\.epicgames\.com\/[^?]+$/.test(url)) return `${url}?h=270&w=480&resize=1`;
   return url.replace(/^(https:\/\/images\.gog-statics\.com\/[0-9a-f]{64})\.(?:png|jpe?g|webp)$/, "$1_product_card_v2_mobile_slider_639.webp");
 };
-// A past giveaway on the home page.
+// One of the latest giveaways on the home page, with a badge while it's still free.
 const givenTile = (g) => {
-  const inner = `<span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</span><strong>${esc(g.title)}</strong><small>${day(g.from)}${g.price ? `, normally $${g.price.toFixed(2)}` : ""}</small>`;
+  const inner = `<span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}${g.live ? '<em class="now">Free now</em>' : ""}</span><strong>${esc(g.title)}</strong><small>${day(g.from)}${g.price ? `, normally $${g.price.toFixed(2)}` : ""}</small>`;
   return `
           <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`;
 };
@@ -133,7 +133,7 @@ function home({ live, given }) {
             <li><strong>${SUBSCRIBERS}</strong> subscribers</li>
             <li><strong>${given.count}</strong> giveaways<span class="long"> in 12 months</span></li>
           </ul>
-          <p class="picked" id="picked" aria-live="polite">You'll get emails for Epic, Steam and GOG. Click a store below to change that.</p>
+          <p class="picked" id="picked" aria-live="polite">You'll get emails for ${STORES.map((s, i) => `${["", ", ", " and "][i]}<span data-on="${s.short}">${s.short}</span>`).join("")}. Click a store below to change that.</p>
           <p class="small">By signing up you agree to get these emails. Unsubscribe any time. <a href="/privacy-policy">Privacy policy</a></p>
           <noscript><p>The form needs JavaScript. You can also sign up at ${STORES.map((s) => `<a href="${s.site}">${s.mail}</a>`).join(", ")}.</p></noscript>
         </form>

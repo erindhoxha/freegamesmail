@@ -61,7 +61,7 @@ const fromChecks = (store, games, now) =>
 function giveaways(games, now) {
   const keep = games.filter((g) => !g.weekend).sort((a, b) => b.from.localeCompare(a.from) || a.title.localeCompare(b.title));
   const year = keep.filter((g) => g.from >= dayOf(now - 365 * DAY_MS));
-  const latest = (store) => keep.filter((g) => g.store === store && g.image).slice(0, 4);
+  const latest = (store) => keep.filter((g) => g.store === store && g.image).sort((a, b) => b.live - a.live).slice(0, 4); // still free first
   return { count: year.length, value: year.reduce((sum, g) => sum + (g.price || 0), 0), latest };
 }
 
