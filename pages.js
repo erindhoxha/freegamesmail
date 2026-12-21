@@ -63,6 +63,20 @@ const liveList = (store, live) =>
           </ul>`
     : `<p>${store.none}</p>`;
 
+// What a store's Share button sends. docs/share.js opens the share menu.
+function shareButton(s, live) {
+  if (!live.length) return "";
+  // Games to keep are the better news, so free weekends are only shared when there's nothing else.
+  const keep = live.filter((g) => !g.weekend);
+  const games = keep.length ? keep : live;
+  const titles = games.map((g) => g.title);
+  const list = titles.length > 1 ? `${titles.slice(0, -1).join(", ")} and ${titles[titles.length - 1]} are` : `${titles[0]} is`;
+  const until = games.length === 1 && games[0].until ? `until ${day(games[0].until)}` : "right now";
+  return `<button type="button" class="share" data-share="${esc(`${list} free to ${keep.length ? "keep" : "play"} on ${s.name === "Epic Games Store" ? "the " : ""}${s.name} ${until}.`)}" data-url="https://freegamesmail.com/free-games?utm_source=share" hidden>Share</button>`;
+}
+const SHARE_SCRIPT = `
+    <script src="/share.js" defer></script>`;
+
 // Each row: the question, then the Epic, Steam and GOG answers. A * marks the answer that sets a
 // store apart, which gets that store's colour. The roles keep it a table for screen readers when
 // the phone layout changes its display.
@@ -108,6 +122,7 @@ function home({ live, given }) {
           <p>${s.desc}</p>
           <h3>Free ${s.short} games right now</h3>
           ${liveList(s, live[s.id])}
+          ${shareButton(s, live[s.id])}
           <a class="more" href="/free-games?store=${s.short}#games">All ${s.short} giveaways</a>
           <a class="visit" href="${s.site}">Visit ${s.mail}</a>
         </article>`).join("");
@@ -178,7 +193,7 @@ function home({ live, given }) {
       ["How many emails will I get?", "Epic sends one a week, and more during its daily holiday giveaways. Steam and GOG send one only when something is free, at most once a day each."],
       ["Does it cost anything?", "No. All three are free, and you can unsubscribe from any email."],
     ],
-    script: SIGNUP_SCRIPT + `
+    script: SIGNUP_SCRIPT + SHARE_SCRIPT + `
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`,
   };
 }
@@ -195,6 +210,7 @@ const freeNow = (s, games) => `
           ${!games.length ? `<p class="idle"><strong>Nothing free right now</strong><a href="/#email">Get an email when there is</a></p>`
             : games.length < 3 ? `<ul class="tiles">${games.map(tile).join("")}
           </ul>` : liveList(s, games)}
+          ${shareButton(s, games)}
         </section>`;
 const steamAnswer = (games) => {
   const keep = games.filter((g) => !g.weekend);
@@ -211,7 +227,7 @@ function freeGames({ live, all }) {
     slug: "free-games", name: "Free games right now",
     title: "Free PC Games Right Now on Epic, Steam and GOG",
     description: "Every paid PC game that's free right now on the Epic Games Store, Steam and GOG, plus every past giveaway by year and platform.",
-    script: SCRIPT,
+    script: SCRIPT + SHARE_SCRIPT,
     body: `<div class="intro">
         <h1>Free games right now</h1>
         <p>Paid games that are currently free on Epic, Steam and GOG. Games that are always free to play aren't listed.</p>
