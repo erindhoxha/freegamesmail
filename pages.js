@@ -53,17 +53,19 @@ function shareButton(g) {
   return `<button type="button" data-share="${esc(text)}" data-url="https://freegamesmail.com/free-games?utm_source=share" aria-label="Share ${esc(g.title)}" hidden></button>`;
 }
 
-// share: adds the Share button.
+// detail: HTML. share: adds the Share button.
 function row(g, detail, share) {
   const image = g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : "";
-  const text = `<span class="thumb">${image}</span><span><strong>${esc(g.title)}</strong><small>${esc(detail)}</small></span>`;
+  const text = `<span class="thumb">${image}</span><span><strong>${esc(g.title)}</strong><small>${detail}</small></span>`;
   return `
             <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${text}</a>` : `<div>${text}</div>`}${share ? shareButton(g) : ""}</li>`;
 }
 // A game as a large picture with its name below, for the list page.
 const tile = (g) => `
-          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</span><strong>${esc(g.title)}</strong><small>${esc(liveDetail(g))}</small></a>${shareButton(g)}</li>`;
-const liveDetail = (g) => `${g.weekend ? "Free weekend" : "Free to keep"}${g.until ? `, until ${when(g.until)}` : ""}`;
+          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</span><strong>${esc(g.title)}</strong><small>${liveDetail(g)}</small></a>${shareButton(g)}</li>`;
+// HTML. docs/times.js changes the time to the visitor's own time zone.
+const liveDetail = (g) =>
+  `${g.weekend ? "Free weekend" : "Free to keep"}${g.until ? `, until <time datetime="${new Date(g.until).toISOString()}" data-local>${when(g.until)}</time>` : ""}`;
 const liveList = (store, live) =>
   live.length
     ? `<ul class="games">${live.map((g) => row(g, liveDetail(g), true)).join("")}
@@ -71,7 +73,8 @@ const liveList = (store, live) =>
     : `<p>${store.none}</p>`;
 
 const SHARE_SCRIPT = `
-    <script src="/share.js" defer></script>`;
+    <script src="/share.js" defer></script>
+    <script src="/times.js" defer></script>`;
 
 // Each row: the question, then the Epic, Steam and GOG answers. A * marks the answer that sets a
 // store apart, which gets that store's colour. The roles keep it a table for screen readers when
