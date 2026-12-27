@@ -31,13 +31,19 @@
 
     // Links to /#email put the cursor in the email box. Most browsers do that themselves; this is for the
     // rest, and for older links to /#subscribe. It waits for the page, which would take the cursor back.
-    if (/^#(email|subscribe)$/.test(location.hash)) {
+    if (/^#(email|subscribe)(=|$)/.test(location.hash)) {
       var focusEmail = function () { setTimeout(function () { form.querySelector("#email").focus({ preventScroll: true }); }, 0); };
       if (document.readyState === "complete") focusEmail();
       else window.addEventListener("load", focusEmail);
     }
     var button = form.querySelector("button");
     var boxes = Array.from(document.querySelectorAll("[name=store]"));
+    // Links in our emails can pick the newsletters (?only=roundup) and fill in the address
+    // (#email=...). The address is after the "#", so it never reaches a server or another site.
+    var only = new URLSearchParams(location.search).get("only");
+    if (only) boxes.forEach(function (box) { box.checked = only.split(",").indexOf(box.value) >= 0; });
+    var given = /^#email=(.+)$/.exec(location.hash);
+    if (given) form.querySelector("#email").value = decodeURIComponent(given[1]);
     var email = form.querySelector("#email");
     var placeholder = email.placeholder;
     var busy = false;
