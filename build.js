@@ -25,10 +25,23 @@ const SOURCES = {
   steamWeekends: `${RAW}/steamfreegamesmail/master/data/past-weekends.json`,
 };
 
+// raw.githubusercontent.com now and then answers 503 or drops the connection for a moment, so
+// those are tried twice more before the build fails. A 404 or other 4xx fails at once.
+const TRIES = 3;
 async function read(id) {
-  const res = await fetch(SOURCES[id]);
-  if (!res.ok) throw new Error(`${id}: HTTP ${res.status} from ${SOURCES[id]}`);
-  return res.json();
+  for (let tries = 1; ; tries++) {
+    let problem;
+    try {
+      const res = await fetch(SOURCES[id]);
+      if (res.ok) return await res.json();
+      problem = `HTTP ${res.status}`;
+      if (res.status < 500 && res.status !== 429) tries = TRIES;
+    } catch (err) {
+      problem = err.cause?.code || err.message;
+    }
+    if (tries >= TRIES) throw new Error(`${id}: ${problem} from ${SOURCES[id]}`);
+    await new Promise((resolve) => setTimeout(resolve, tries * 5000));
+  }
 }
 
 const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
