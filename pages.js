@@ -119,11 +119,11 @@ const givenTile = (g) => {
           <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`;
 };
 
-// The newsletters to pick at signup: the three stores, on until unticked, and the weekly roundup of
-// the other stores' free games (roundup.js), off until ticked. data-name is how the form names them.
+// The newsletters to pick at signup: the three stores and the weekly roundup of the other stores'
+// free games (roundup.js), all on until unticked. data-name is how the form names them.
 const CHOICES = [
   ...STORES.map((s) => ({ id: s.id, name: s.short, when: s.id === "epic" ? "Every Thursday" : "When a game goes free", icon: logo(s), on: true })),
-  { id: "roundup", name: "Any other game", label: "other games", when: "Sundays: itch.io, IndieGala and more", icon: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${GIFT}</svg>`, on: false },
+  { id: "roundup", name: "Any other game", label: "other games", when: "Sundays: itch.io, IndieGala and more", icon: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${GIFT}</svg>`, on: true },
 ];
 const choice = (c) => `
               <label class="option"><input type="checkbox" name="store" value="${c.id}" data-name="${c.label || c.name}"${c.on ? " checked" : ""} /><span class="check" aria-hidden="true"></span>${c.icon}<strong>${c.name}</strong><small>${c.when}</small></label>`;
@@ -156,7 +156,7 @@ function home({ live, given, other }) {
             <li><strong>${SUBSCRIBERS}</strong> subscribers</li>
             <li><strong>${given.count}</strong> giveaways<span class="long"> in 12 months</span></li>
           </ul>
-          <p class="picked" id="picked" aria-live="polite">You'll get emails for ${STORES.map((s, i) => `${["", ", ", " and "][i]}<span data-on="${s.short}">${s.short}</span>`).join("")}.</p>
+          <p class="picked" id="picked" aria-live="polite">You'll get emails for ${STORES.map((s) => `<span data-on="${s.short}">${s.short}</span>, `).join("")}and <span data-on="other games">other games</span>.</p>
           <p class="small">By signing up you agree to get these emails. Unsubscribe any time. <a href="/privacy-policy">Privacy policy</a></p>
           <noscript><p>The form needs JavaScript. You can also sign up at ${STORES.map((s) => `<a href="${s.site}">${s.mail}</a>`).join(", ")}.</p></noscript>
         </form>
