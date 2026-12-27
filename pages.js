@@ -223,11 +223,22 @@ const steamAnswer = (games) => {
 // the rest open with a click.
 const SHOW_GAMES = 8;
 const SHOW_LOOT = 12;
-const otherDetail = (g) =>
-  [g.until ? `Until ${day(g.until)}` : "While it lasts", g.worth ? `normally $${g.worth.toFixed(2)}` : ""].filter(Boolean).join(", ");
+// The store's logo next to its name. Stores Simple Icons has no logo for get a gift; a game's own
+// launcher ("PC") gets a screen.
+const ITCH = fs.readFileSync(path.join(__dirname, "docs", "img", "stores", "itchio.svg"), "utf8").match(/<path[^>]*>/)[0];
+const GIFT = '<path d="M5 11h6v9H5zm8 0h6v9h-6zM3 7h8v3H3zm10 0h8v3h-8zm-1 0c-1-3-5-4-5-1.5C7 7 12 7 12 7zm0 0c1-3 5-4 5-1.5C17 7 12 7 12 7z"/>';
+const SCREEN = '<path fill-rule="evenodd" d="M2 4h20v12H2zm2 2v8h16V6z"/><path d="M8 18h8v2H8z"/>';
+const STORE_ICONS = { Epic: LOGOS.epic, Steam: LOGOS.steam, GOG: LOGOS.gog, "itch.io": ITCH, PC: SCREEN };
+const storeIcon = (store) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${STORE_ICONS[store] || GIFT}</svg>`;
+const storeLabel = (g) => `<span class="store">${storeIcon(g.store)}${esc(g.store)}</span>`;
+// "$5.99 FREE · Until Jan 5", with the old price struck through.
+const otherPrice = (g) =>
+  `${g.worth ? `<s>$${g.worth.toFixed(2)}</s> ` : ""}<em class="free">Free</em><span class="ends">${g.until ? `Until ${day(g.until)}` : "While it lasts"}</span>`;
+const claimText = (g) => (g.kind === "loot" ? "Claim" : ["itch.io", "IndieGala"].includes(g.store) ? "Download free" : "Claim free");
 const otherTile = (g) => `
-          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}<em class="store">${esc(g.store)}</em></span><strong>${esc(g.title)}</strong><small>${otherDetail(g)}</small></a></li>`;
-const lootRow = (g) => row(g, `${esc(g.store)} · ${otherDetail(g)}`, false);
+          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}${storeLabel(g)}</span><strong>${esc(g.title)}</strong><small class="price">${otherPrice(g)}</small><span class="claim">${claimText(g)} <span aria-hidden="true">&rarr;</span></span></a></li>`;
+const lootRow = (g) => `
+            <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</span><span><strong>${esc(g.title)}</strong><small class="price">${storeLabel(g)}${otherPrice(g)}</small></span><span class="claim">${claimText(g)}</span></a></li>`;
 const showMore = (items, shown, render, list) =>
   `<ul class="${list}">${items.slice(0, shown).map(render).join("")}
         </ul>${items.length > shown ? `
