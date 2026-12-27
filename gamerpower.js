@@ -22,6 +22,9 @@ const cleanTitle = (title) =>
     .replace(/\s+(?:Steam\s+)?Keys?$/i, "")
     .trim();
 const sameTitle = (a) => a.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+// Games to leave out, by title in any spelling. PInlody Midnight Gold and Wondering Heart: small
+// games their developer gives away again and again (left out on epicfreegamesmail.com too).
+const SKIP = new Set(["PInlody Midnight Gold", "Wondering Heart"].map(sameTitle));
 const gamerPowerDate = (text) => (/^\d{4}-\d{2}-\d{2}/.test(text) ? new Date(`${text.replace(" ", "T")}Z`) : null);
 
 function fromGamerPower(giveaways, covered, now) {
@@ -34,7 +37,7 @@ function fromGamerPower(giveaways, covered, now) {
       worth: /^\$\d/.test(g.worth) ? Number(g.worth.replace(/[$,]/g, "")) : null,
       until: gamerPowerDate(g.end_date), posted: g.published_date,
     }))
-    .filter((g) => (!g.until || g.until > now) && !known.has(sameTitle(g.title)))
+    .filter((g) => (!g.until || g.until > now) && !known.has(sameTitle(g.title)) && !SKIP.has(sameTitle(g.title)))
     .sort((a, b) => b.posted.localeCompare(a.posted));
   return { games: items.filter((g) => g.kind === "game"), loot: items.filter((g) => g.kind === "loot") };
 }
