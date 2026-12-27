@@ -134,6 +134,7 @@ async function main() {
   // For the sitemap: the pages that list games last changed when the newest game appeared.
   const newest = [...epic, ...steam, ...gog].map((g) => g.from.slice(0, 10)).sort().pop();
   const pages = PAGES.flatMap((page) => page(data));
+  for (const p of pages) if (["", "free-games"].includes(p.slug)) p.modified = newest;
   const listed = pages.filter((p) => !p.noindex);
   const files = pages.map((p) => [`${p.slug || "index"}.html`, layout(p, pages)]);
   files.push(["sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>

@@ -33,7 +33,7 @@ function structuredData(page) {
   const graph = [
     { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Free Games Mail", url: `${SITE}/`, inLanguage: "en", publisher: { "@id": `${SITE}/#organization` } },
     { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Free Games Mail", url: `${SITE}/`, logo: `${SITE}/apple-touch-icon.png` },
-    { "@type": "WebPage", "@id": url, url, name: page.title, description: page.description, inLanguage: "en", isPartOf: { "@id": `${SITE}/#website` } },
+    { "@type": "WebPage", "@id": url, url, name: page.title, description: page.description, inLanguage: "en", isPartOf: { "@id": `${SITE}/#website` }, ...(page.modified && { dateModified: page.modified }) },
   ];
   if (page.slug)
     graph.push({
