@@ -126,7 +126,8 @@ function home({ live, given, other }) {
           <p class="when">${s.when}</p>
           <p>${s.desc}</p>
           <h3>Free ${s.short} games right now</h3>
-          ${liveList(s, live[s.id])}
+          ${live[s.id].length && live[s.id].length < 3 ? `<ul class="tiles">${live[s.id].map(tile).join("")}
+          </ul>` : liveList(s, live[s.id])}
           <a class="more" href="/free-games?store=${s.short}#games">All ${s.short} giveaways</a>
           <a class="visit" href="${s.site}">Visit ${s.mail}</a>
         </article>`).join("");
