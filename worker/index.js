@@ -6,6 +6,9 @@
 //   POST /request      { email, website }            the backup form on the three newsletter sites
 //                                                    (STORE_SITES): the same, for that site's list
 //   POST /confirm      { token }                     that link: adds the address to the lists
+//   POST /invite       { key, email, stores }        a confirmation link for an email we send ourselves,
+//                                                    e.g. asking earlier signups about "Any other game".
+//                                                    Needs INVITE_KEY, a secret; never from a browser
 //   POST /unsubscribe  { token }                     the links in the welcome emails sent until
 //   POST /rejoin       { token }                     December 2026, so those keep working
 // The links carry the address and stores, signed, so there's no database.
@@ -18,6 +21,7 @@ const LISTS = {
   roundup: { id: 10609833, name: "Free Games Mail: any other game", when: "when there are new free games on itch.io, IndieGala and other stores, at most once a day", from: "hello@freegamesmail.com", sender: "Free Games Mail", color: "#2f6fe0" },
 };
 const CONFIRM_DAYS = 7;
+const INVITE_DAYS = 30;
 const MAX_CONFIRM_EMAILS = 3; // per address per day
 
 // Which newsletter site a request came from ("epic", "steam", "gog"), if any.
@@ -155,6 +159,17 @@ async function confirmation(env, email, stores, { name, from, sender, color, sit
   };
 }
 
+// The same link as in a confirmation email, for one we send ourselves. Nobody joins until they use it.
+async function invite(env, request) {
+  const input = await request.json().catch(() => null);
+  if (!env.INVITE_KEY || typeof input?.key !== "string" || input.key !== env.INVITE_KEY) return [403, "Not allowed."];
+  const email = emailIn(input);
+  const stores = Array.isArray(input.stores) ? Object.keys(LISTS).filter((id) => input.stores.includes(id)) : [];
+  if (!email || !stores.length) return [400, "Check the address and lists."];
+  const token = await createToken(env, "confirm", email, stores, Date.now() + INVITE_DAYS * 86400000);
+  return [200, "ok", { url: `${env.SITE}/confirm#${token}` }];
+}
+
 // The links in the emails. Repeating them is harmless.
 const linkHandler = (action, mailjetAction) => async (env, request) => {
   const input = await request.json().catch(() => null);
@@ -169,6 +184,7 @@ const HANDLERS = {
   "/rejoin": linkHandler("rejoin", "addforce"),
   "/request": requestConfirmation,
   "/confirm": linkHandler("confirm", "addforce"),
+  "/invite": invite,
 };
 
 export default {

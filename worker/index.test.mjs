@@ -147,3 +147,18 @@ test("\"any other game\" can be picked with stores or on its own, and joins its 
   assert.equal((await post("/subscribe", { ...signup, stores: ["roundup"] })).status, 200);
   assert.equal(emails.length, 1);
 });
+
+test("invite links need the key, and work like a confirmation link", async () => {
+  const keyed = { ...env, INVITE_KEY: "secret" };
+  for (const body of [{ email: who, stores: ["roundup"] }, { key: "wrong", email: who, stores: ["roundup"] }])
+    assert.equal((await post("/invite", body, keyed)).status, 403);
+  assert.equal((await post("/invite", { key: "secret", email: who, stores: ["roundup"] })).status, 403); // no key set
+  assert.equal((await post("/invite", { key: "secret", email: "nope", stores: ["roundup"] }, keyed)).status, 400);
+  const res = await post("/invite", { key: "secret", email: who, stores: ["roundup"] }, keyed);
+  const { url } = await res.json();
+  assert.match(url, /^https:\/\/freegamesmail\.com\/confirm#/);
+  assert.equal(lists.length, 0);
+  assert.equal(emails.length, 0);
+  assert.equal((await post("/confirm", { token: url.split("#")[1] }, keyed)).status, 200);
+  assert.deepEqual(lists, [[ROUNDUP, "addforce", who]]);
+});
