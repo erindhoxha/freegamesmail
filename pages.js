@@ -54,21 +54,27 @@ function shareButton(g) {
 }
 
 // detail: HTML. share: adds the Share button.
-function row(g, detail, share) {
+function row(g, detail, share, after = "") {
   const image = g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : "";
-  const text = `<span class="thumb">${image}</span><span><strong>${esc(g.title)}</strong><small>${detail}</small></span>`;
+  const text = `<span class="thumb">${image}</span><span><strong>${esc(g.title)}</strong><small>${detail}</small>${after}</span>`;
   return `
             <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${text}</a>` : `<div>${text}</div>`}${share ? shareButton(g) : ""}</li>`;
 }
 // A game as a large picture with its name below, for the list page.
 const tile = (g) => `
-          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</span><strong>${esc(g.title)}</strong><small>${liveDetail(g)}</small></a>${shareButton(g)}</li>`;
-// HTML. docs/times.js changes the time to the visitor's own time zone.
-const liveDetail = (g) =>
-  `${g.weekend ? "Free weekend" : "Free to keep"}${g.until ? `, until <time datetime="${new Date(g.until).toISOString()}" data-local>${when(g.until)}</time>` : ""}`;
+          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</span><strong>${esc(g.title)}</strong><small class="price">${liveDetail(g)}</small>${liveClaim(g)}</a>${shareButton(g)}</li>`;
+// "$27.99 FREE Claim by Dec 27, 5 PM GMT", with the normal price struck out. A free weekend isn't
+// yours to keep, so it shows no price. docs/times.js changes the time to the visitor's own time zone.
+const liveDetail = (g) => {
+  const time = g.until ? ` <time datetime="${new Date(g.until).toISOString()}" data-local>${when(g.until)}</time>` : "";
+  return g.weekend
+    ? `<em class="free">Free weekend</em><span>${time ? `Play until${time}` : "Play for free"}</span>`
+    : `${g.price ? `<s>$${g.price.toFixed(2)}</s> ` : ""}<em class="free">Free</em><span>${time ? `Claim by${time}` : "Yours to keep"}</span>`;
+};
+const liveClaim = (g) => `<span class="claim">${g.weekend ? "Play free" : "Claim"} on ${esc(g.store)} <span aria-hidden="true">&rarr;</span></span>`;
 const liveList = (store, live) =>
   live.length
-    ? `<ul class="games">${live.map((g) => row(g, liveDetail(g), true)).join("")}
+    ? `<ul class="games live">${live.map((g) => row(g, liveDetail(g), true, liveClaim(g))).join("")}
           </ul>`
     : `<p>${store.none}</p>`;
 
@@ -109,7 +115,7 @@ const givenTile = (g) => {
           <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`;
 };
 
-function home({ live, given }) {
+function home({ live, given, other }) {
   const cards = STORES.map((s) => `
         <article class="card ${s.id}" id="${s.id}">
           <header>
@@ -157,7 +163,14 @@ function home({ live, given }) {
         </div>
       </section>
       <section class="cards" aria-label="Stores">${cards}
-      </section>
+      </section>${other.games.length ? `
+      <section class="other">
+        <h2>More free PC games</h2>
+        <p>Free on itch.io, IndieGala and from developers right now. List from ${GAMERPOWER}.</p>
+        <ul class="tiles">${other.games.slice(0, 4).map(otherTile).join("")}
+        </ul>
+        <p class="see-all"><a href="/free-games#other-stores">See all ${other.games.length} free games</a> · <a href="/free-games#free-dlc">${other.loot.length} free DLC and in-game items</a></p>
+      </section>` : ""}
       <section class="given">
         <h2>Latest free games</h2>
         <p>Paid games the three stores gave away to keep. Some are over: sign up and you won't miss the next ones.</p>${STORES.map((s) => `

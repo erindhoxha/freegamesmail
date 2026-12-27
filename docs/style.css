@@ -303,11 +303,21 @@ footer p, footer .coffee { grid-column: 1 / -1; }
 .other .store { display: inline-flex; align-items: center; gap: 5px; font-style: normal; white-space: nowrap; }
 .other .store svg { flex: none; width: 14px; height: 14px; }
 .other .thumb .store { position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 5px; background: rgba(9, 13, 24, 0.85); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.5; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); }
-.other .price { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 4px; color: #98a4b6; font-size: 14px; }
-.other .price s { color: #7886a0; }
-.other .free { padding: 1px 7px; border-radius: 4px; background: #2fd27a; color: #03200e; font-size: 11px; font-style: normal; font-weight: 800; letter-spacing: 0.04em; line-height: 1.5; text-transform: uppercase; }
-.other .claim { margin-top: auto; padding-top: 10px; color: #2fd27a; font-size: 14px; font-weight: 700; }
-.other .tiles a:hover .claim, .other .loot a:hover .claim { text-decoration: underline; }
+/* A free game's price line: the normal price struck out, a FREE label, the deadline; then a call
+   to claim it. Also on the Epic, Steam and GOG games that are free now. */
+small.price, .live small { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 4px; color: #98a4b6; font-size: 14px; }
+.price s, .live small s { color: #7886a0; }
+/* On the home page, between the store cards and the latest games. */
+.cards + .other { margin: 56px 0; }
+.cards + .other h2 { font-size: 22px; line-height: 1.3; }
+.cards + .other .tiles { margin-top: 16px; }
+.free { padding: 1px 7px; border-radius: 4px; background: #2fd27a; color: #03200e; font-size: 11px; font-style: normal; font-weight: 800; letter-spacing: 0.04em; line-height: 1.5; text-transform: uppercase; white-space: nowrap; }
+.claim { display: block; margin-top: auto; padding-top: 10px; color: #2fd27a; font-size: 14px; font-weight: 700; }
+.live .claim { padding-top: 4px; }
+.free-now .tiles .claim { padding-top: 6px; }
+a:hover .claim { text-decoration: underline; }
+.other > p.see-all { margin-top: 16px; }
+.other > h2 { margin-bottom: 4px; }
 .loot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 12px; }
 .loot a > span:nth-child(2) { flex: 1; }
 .loot .price .store { color: #d5dce6; font-weight: 600; }
