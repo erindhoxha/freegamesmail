@@ -47,7 +47,7 @@ const STORES = [
 // The stores' own logos, as drawn by Simple Icons (simpleicons.org). style.css uses the same files in the game list.
 const LOGOS = Object.fromEntries(STORES.map((s) => [s.id, fs.readFileSync(path.join(__dirname, "docs", "img", "stores", `${s.id}.svg`), "utf8").match(/<path[^>]*>/)[0]]));
 const logo = (s) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${LOGOS[s.id]}</svg>`;
-// For the stores Simple Icons has no logo for, and the weekly roundup.
+// For the stores Simple Icons has no logo for, and "Any other game".
 const GIFT = '<path d="M5 11h6v9H5zm8 0h6v9h-6zM3 7h8v3H3zm10 0h8v3h-8zm-1 0c-1-3-5-4-5-1.5C7 7 12 7 12 7zm0 0c1-3 5-4 5-1.5C17 7 12 7 12 7z"/>';
 
 // In the corner of a free game. What it sends; docs/share.js opens the share menu.
@@ -119,11 +119,11 @@ const givenTile = (g) => {
           <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`;
 };
 
-// The newsletters to pick at signup: the three stores and the weekly roundup of the other stores'
-// free games (roundup.js), all on until unticked. data-name is how the form names them.
+// The newsletters to pick at signup: the three stores and "Any other game", the other stores' free
+// games (roundup.js), all on until unticked. data-name is how the form names them.
 const CHOICES = [
   ...STORES.map((s) => ({ id: s.id, name: s.short, when: s.id === "epic" ? "Every Thursday" : "When a game goes free", icon: logo(s), on: true })),
-  { id: "roundup", name: "Any other game", label: "other games", when: "Sundays: itch.io, IndieGala and more", icon: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${GIFT}</svg>`, on: true },
+  { id: "roundup", name: "Any other game", label: "other games", when: "itch.io, IndieGala and more", icon: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${GIFT}</svg>`, on: true },
 ];
 const choice = (c) => `
               <label class="option"><input type="checkbox" name="store" value="${c.id}" data-name="${c.label || c.name}"${c.on ? " checked" : ""} /><span class="check" aria-hidden="true"></span>${c.icon}<strong>${c.name}</strong><small>${c.when}</small></label>`;
@@ -208,7 +208,7 @@ function home({ live, given, other }) {
     faq: [
       ["Can I change which stores I get later?", "Yes. To drop one, use the unsubscribe link in that newsletter: the others keep coming. To add one, sign up again with that store selected and confirm it by email."],
       ["Do I keep the games?", `Yes, if you claim them while they're free. Steam's free weekends are the exception: you can play for a few days, but the game isn't yours to keep. <a href="/free-to-keep-vs-free-weekend">What the difference means</a>.`],
-      ["How many emails will I get?", "Epic sends one a week, and more during its daily holiday giveaways. Steam and GOG send one only when something is free, at most once a day each. The weekly roundup, if you pick it, is one email on Sundays."],
+      ["How many emails will I get?", "Epic sends one a week, and more during its daily holiday giveaways. Steam and GOG send one only when something is free, at most once a day each. Any other game, if you pick it, is at most one email a day too."],
       ["Does it cost anything?", "No. All three are free, and you can unsubscribe from any email."],
     ],
     script: SIGNUP_SCRIPT + SHARE_SCRIPT + `
@@ -500,7 +500,7 @@ const privacy = () => ({
       </div>
       <section class="text">
         <h2>When you sign up</h2>
-        <p>The form sends your address and the stores you picked to a small service we run on Cloudflare. It sends you an email with a confirmation link, and adds you to the newsletters you picked once you use it. Mailjet stores your address with the date you signed up, and sends the emails for us. If someone else entered your address, ignore that email and you won't be added. Each newsletter has its own policy: ${STORES.map((s) => `<a href="${s.site}/privacy-policy">${s.short}</a>`).join(", ")}. The weekly roundup comes from Free Games Mail itself, so this policy covers it: Mailjet keeps your address on its list, and every roundup has a link to unsubscribe.</p>
+        <p>The form sends your address and the stores you picked to a small service we run on Cloudflare. It sends you an email with a confirmation link, and adds you to the newsletters you picked once you use it. Mailjet stores your address with the date you signed up, and sends the emails for us. If someone else entered your address, ignore that email and you won't be added. Each newsletter has its own policy: ${STORES.map((s) => `<a href="${s.site}/privacy-policy">${s.short}</a>`).join(", ")}. "Any other game" comes from Free Games Mail itself, so this policy covers it: Mailjet keeps your address on its list, and every roundup has a link to unsubscribe.</p>
         <h2>When you visit</h2>
         <p>This site doesn't use analytics or set its own cookies. Some parts come from other companies, which receive your IP address as they would for any web request:</p>
         <ul>
@@ -531,7 +531,7 @@ const linkPage = (slug, text) => () => ({
         <p>${text.list}</p>
         <ul>${STORES.map((s) => `
           <li data-store="${s.id}">${s.mail}</li>`).join("")}
-          <li data-store="roundup">The Free Games Mail weekly roundup</li>
+          <li data-store="roundup">Free Games Mail: any other game</li>
         </ul>
         <p>${text.after}</p>
       </div>`,

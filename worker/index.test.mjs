@@ -137,10 +137,10 @@ test("the backup form works for someone who left or is only on another list, and
   assert.equal((await request()).status, 502);
 });
 
-test("the weekly roundup can be picked with stores or on its own, and joins its own list", async () => {
+test("\"any other game\" can be picked with stores or on its own, and joins its own list", async () => {
   assert.equal((await post("/subscribe", { ...signup, stores: ["roundup", "steam"] })).status, 200);
   assert.equal(lists.length, 0);
-  assert.match(emails[0].TextPart, /Free Games Mail weekly roundup: every Sunday/);
+  assert.match(emails[0].TextPart, /Free Games Mail: any other game: when there are new free games/);
   assert.equal((await post("/confirm", { token: tokenIn("confirm") })).status, 200);
   assert.deepEqual(lists, [[STEAM, "addforce", who], [ROUNDUP, "addforce", who]]);
   emails = [];

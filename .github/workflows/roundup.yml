@@ -1,15 +1,20 @@
-name: Weekly roundup draft
+name: Other games draft
 
-# Makes the weekly roundup (roundup.js) a Mailjet campaign draft for the FreeGamesMail list and
-# emails a test copy to TEST_RECIPIENT. Nothing reaches subscribers until the draft is sent by
-# hand in Mailjet > Campaigns > Drafts.
+# When there are new free games on other stores, makes them (roundup.js) a Mailjet campaign draft
+# for the FreeGamesMail list and emails a test copy to TEST_RECIPIENT. Nothing reaches subscribers
+# until the draft is sent by hand in Mailjet > Campaigns > Drafts. The games it drafted are noted in
+# data/roundup-sent.json and committed, so the next draft only has new ones.
 on:
   schedule:
-    - cron: "17 14 * * 0" # Sundays 14:17 UTC (odd minute: GitHub delays or drops :00/:30 runs)
+    - cron: "17 15 * * *" # daily 15:17 UTC (odd minute: GitHub delays or drops :00/:30 runs)
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: roundup
+  cancel-in-progress: false
 
 jobs:
   draft:
@@ -24,3 +29,15 @@ jobs:
           MJ_APIKEY_PUBLIC: ${{ secrets.MJ_APIKEY_PUBLIC }}
           MJ_APIKEY_PRIVATE: ${{ secrets.MJ_APIKEY_PRIVATE }}
           TEST_RECIPIENT: ${{ vars.TEST_RECIPIENT }}
+      - name: Commit the games that were drafted
+        run: |
+          if git diff --quiet -- data/roundup-sent.json 2>/dev/null && ! git ls-files --others --exclude-standard data | grep -q .; then
+            echo "Nothing drafted"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/roundup-sent.json
+          git commit -m "Roundup: note the games in today's draft"
+          git pull --rebase --autostash
+          git push

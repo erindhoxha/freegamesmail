@@ -2,7 +2,7 @@
 // they use the link in a confirmation email (double opt-in).
 //   POST /subscribe    { email, stores, turnstile }  the form on freegamesmail.com: emails a
 //                                                    confirmation link for the stores picked
-//                                                    (and "roundup", the weekly roundup)
+//                                                    (and "roundup", the other stores' games)
 //   POST /request      { email, website }            the backup form on the three newsletter sites
 //                                                    (STORE_SITES): the same, for that site's list
 //   POST /confirm      { token }                     that link: adds the address to the lists
@@ -14,8 +14,8 @@ const LISTS = {
   epic: { id: 10422731, name: "Epic Free Games Mail", when: "every Thursday, and often daily over the holidays", from: "hello@epicfreegamesmail.com", sender: "EFGM Newsletter", color: "#2f6fe0" },
   steam: { id: 10597921, name: "Steam Free Games Mail", when: "when a paid game goes free, at most once a day", from: "hello@steamfreegamesmail.com", sender: "Steam Free Games Mail", color: "#5c7e10" },
   gog: { id: 10608265, name: "GOG Free Games Mail", when: "when a paid game goes free, at most once a day", from: "hello@gogfreegamesmail.com", sender: "GOG Free Games Mail", color: "#7a3fc4" },
-  // The weekly roundup of the other stores' free games (roundup.js), only on freegamesmail.com.
-  roundup: { id: 10609833, name: "Free Games Mail weekly roundup", when: "every Sunday, with the free games on itch.io, IndieGala and other stores", from: "hello@freegamesmail.com", sender: "Free Games Mail", color: "#2f6fe0" },
+  // The other stores' free games (roundup.js), "Any other game" on freegamesmail.com only.
+  roundup: { id: 10609833, name: "Free Games Mail: any other game", when: "when there are new free games on itch.io, IndieGala and other stores, at most once a day", from: "hello@freegamesmail.com", sender: "Free Games Mail", color: "#2f6fe0" },
 };
 const CONFIRM_DAYS = 7;
 const MAX_CONFIRM_EMAILS = 3; // per address per day

@@ -1,12 +1,13 @@
-// The weekly roundup: one email on Sundays with the free PC games on stores that have no newsletter
-// of their own (itch.io, IndieGala, Stove...), from GamerPower. Epic, Steam and GOG games are left
-// out: their own newsletters have them. It makes a Mailjet campaign draft for the FreeGamesMail
-// list and emails a test copy; nothing reaches subscribers until the draft is sent by hand.
-// Run by .github/workflows/roundup.yml.
+// The roundup: at most one email a day, when there are new free PC games on stores that have no
+// newsletter of their own (itch.io, IndieGala, Stove...), from GamerPower. Epic, Steam and GOG games
+// are left out: their own newsletters have them. It makes a Mailjet campaign draft for the
+// FreeGamesMail list and emails a test copy; nothing reaches subscribers until the draft is sent by
+// hand. The games in each draft go in data/roundup-sent.json, so the next one only has new ones.
+// Run daily by .github/workflows/roundup.yml.
 //
 // Usage (Node 18+):
 //   node roundup.js           what the email would have; writes roundup-preview.html, sends nothing
-//   node roundup.js --draft   make the draft and email the test copy (needs the env vars below)
+//   node roundup.js --draft   make the draft, email the test copy and note its games as sent
 // Env: MJ_APIKEY_PUBLIC, MJ_APIKEY_PRIVATE, TEST_RECIPIENT.
 const fs = require("fs");
 const path = require("path");
@@ -18,7 +19,9 @@ const FROM = { email: "hello@freegamesmail.com", name: "Free Games Mail" };
 const SITE = "https://freegamesmail.com";
 const DAY = 24 * 60 * 60 * 1000;
 const MIN_LEFT = 12 * 60 * 60 * 1000; // a game ending sooner than this is left out
-const MAX_GAMES = 15;
+const MAX_GAMES = 20; // the rest wait for the next one
+const SENT_FILE = path.join(__dirname, "data", "roundup-sent.json");
+const KEEP_SENT = 90 * DAY; // long enough that a giveaway is never sent twice
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const day = (d) => `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
 
@@ -36,18 +39,27 @@ async function readGiveaways() {
   }
 }
 
-// This week's new ones first, then the rest by their normal price. Each is { ...game, isNew }.
-function pick(giveaways, now) {
-  const games = fromGamerPower(giveaways, [], now).games
-    .filter((g) => !OWN_STORES.includes(g.store) && (!g.until || g.until - now >= MIN_LEFT))
-    .map((g) => ({ ...g, isNew: now - Date.parse(`${g.posted.replace(" ", "T")}Z`) <= 7 * DAY }));
-  const byWorth = (a, b) => (b.worth || 0) - (a.worth || 0);
-  return [...games.filter((g) => g.isNew).sort(byWorth), ...games.filter((g) => !g.isNew).sort(byWorth)].slice(0, MAX_GAMES);
+// The games sent before, by their GamerPower link: [{ url, title, at }].
+const readSent = () => (fs.existsSync(SENT_FILE) ? JSON.parse(fs.readFileSync(SENT_FILE, "utf8")) : []);
+function noteSent(sent, games, now) {
+  const kept = sent.filter((s) => now - Date.parse(s.at) < KEEP_SENT);
+  const at = new Date(now).toISOString();
+  fs.mkdirSync(path.dirname(SENT_FILE), { recursive: true });
+  fs.writeFileSync(SENT_FILE, `${JSON.stringify([...kept, ...games.map((g) => ({ url: g.url, title: g.title, at }))], null, 1)}\n`);
+}
+
+// The games not sent before, the most valuable first.
+function pick(giveaways, now, sent = []) {
+  const done = new Set(sent.map((s) => s.url));
+  return fromGamerPower(giveaways, [], now).games
+    .filter((g) => !OWN_STORES.includes(g.store) && (!g.until || g.until - now >= MIN_LEFT) && !done.has(g.url))
+    .sort((a, b) => (b.worth || 0) - (a.worth || 0))
+    .slice(0, MAX_GAMES);
 }
 
 const subjectOf = (games) => {
   const names = games.slice(0, 2).map((g) => g.title);
-  return `${games.length} free ${games.length === 1 ? "game" : "games"} this week: ${names.join(", ")}${games.length > 2 ? " and more" : ""}`;
+  return games.length === 1 ? `Free now: ${names[0]}` : `${games.length} new free games: ${names.join(", ")}${games.length > 2 ? " and more" : ""}`;
 };
 
 const priceLine = (g) =>
@@ -59,7 +71,7 @@ const gameRow = (g) => `
           <tr><td style="padding:0 0 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
             <td width="180" valign="top" style="width:180px;padding-right:14px"><a href="${esc(g.url)}"><img src="${esc(g.image)}" width="180" alt="${esc(g.title)}" style="display:block;width:180px;height:auto;border:0;border-radius:6px"></a></td>
             <td valign="top">
-              <p style="margin:0 0 3px;font-size:16px;font-weight:700;line-height:1.3"><a href="${esc(g.url)}" style="color:#1a2233;text-decoration:none">${esc(g.title)}</a>${g.isNew ? ' <span style="padding:1px 5px;border-radius:4px;background:#e7f7ee;color:#14804a;font-size:11px;font-weight:700;vertical-align:2px">NEW</span>' : ""}</p>
+              <p style="margin:0 0 3px;font-size:16px;font-weight:700;line-height:1.3"><a href="${esc(g.url)}" style="color:#1a2233;text-decoration:none">${esc(g.title)}</a></p>
               <p style="margin:0 0 8px;font-size:13px;line-height:1.4;color:#5b6579">${priceLine(g)}</p>
               <a href="${esc(g.url)}" style="display:inline-block;padding:6px 12px;border-radius:6px;background:#2f6fe0;color:#ffffff;font-size:13px;font-weight:600;text-decoration:none">Get it free</a>
             </td>
@@ -70,19 +82,19 @@ function emailOf(games) {
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subject)}</title></head>
 <body style="margin:0;padding:0;background:#f1f4f8">
-  <div style="display:none;max-height:0;overflow:hidden">Free this week on itch.io, IndieGala and more. Claim them before they're gone.</div>
+  <div style="display:none;max-height:0;overflow:hidden">New free games on itch.io, IndieGala and more. Claim them before they're gone.</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f4f8"><tr><td align="center" style="padding:24px 12px">
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:12px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#1a2233">
       <tr><td style="padding:24px 24px 8px">
         <p style="margin:0 0 16px;font-size:14px;font-weight:700"><a href="${SITE}" style="color:#1a2233;text-decoration:none">Free Games Mail</a></p>
-        <h1 style="margin:0 0 8px;font-size:24px;line-height:1.25">${games.length} free PC ${games.length === 1 ? "game" : "games"} this week</h1>
+        <h1 style="margin:0 0 8px;font-size:24px;line-height:1.25">${games.length === 1 ? "A new free PC game" : `${games.length} new free PC games`}</h1>
         <p style="margin:0 0 20px;font-size:15px;line-height:1.5;color:#5b6579">Paid games you can get for free right now on itch.io, IndieGala and other stores. The Epic, Steam and GOG ones come in their own newsletters.</p>
       </td></tr>
       <tr><td style="padding:0 24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${games.map(gameRow).join("")}
       </table></td></tr>
       <tr><td style="padding:4px 24px 24px">
         <p style="margin:0 0 20px;font-size:15px"><a href="${SITE}/free-games#other-stores" style="color:#2f6fe0;font-weight:600">See every free game on freegamesmail.com</a></p>
-        <p style="margin:0 0 4px;font-size:12px;color:#8a93a6;border-top:1px solid #e3e8ef;padding-top:16px">You're getting this because you picked the weekly roundup at <a href="${SITE}" style="color:#8a93a6">freegamesmail.com</a>. <a href="[[UNSUB_LINK_EN]]" style="color:#8a93a6">Unsubscribe</a></p>
+        <p style="margin:0 0 4px;font-size:12px;color:#8a93a6;border-top:1px solid #e3e8ef;padding-top:16px">You're getting this because you picked "Any other game" at <a href="${SITE}" style="color:#8a93a6">freegamesmail.com</a>. <a href="[[UNSUB_LINK_EN]]" style="color:#8a93a6">Unsubscribe</a></p>
         <p style="margin:0;font-size:12px;color:#8a93a6">Giveaways listed by <a href="https://www.gamerpower.com" style="color:#8a93a6">GamerPower</a>. Not affiliated with the stores.</p>
       </td></tr>
     </table>
@@ -90,10 +102,10 @@ function emailOf(games) {
 </body></html>
 `;
   const text = [
-    `${games.length} free PC games this week`, "",
-    ...games.flatMap((g) => [`${g.title}${g.isNew ? " (new)" : ""}: ${g.store}, ${g.worth ? `normally $${g.worth.toFixed(2)}, ` : ""}free ${g.until ? `until ${day(g.until)}` : "while it lasts"}`, g.url, ""]),
+    games.length === 1 ? "A new free PC game" : `${games.length} new free PC games`, "",
+    ...games.flatMap((g) => [`${g.title}: ${g.store}, ${g.worth ? `normally $${g.worth.toFixed(2)}, ` : ""}free ${g.until ? `until ${day(g.until)}` : "while it lasts"}`, g.url, ""]),
     `Every free game: ${SITE}/free-games`, "",
-    "You're getting this because you picked the weekly roundup at freegamesmail.com.",
+    'You\'re getting this because you picked "Any other game" at freegamesmail.com.',
     "Unsubscribe: [[UNSUB_LINK_EN]]",
     "Giveaways listed by GamerPower (https://www.gamerpower.com).",
   ].join("\n");
@@ -123,15 +135,18 @@ async function makeDraft({ subject, html, text }, games) {
 }
 
 async function main() {
-  const games = pick(await readGiveaways(), Date.now());
-  if (!games.length) return console.log("No free games on other stores this week, so no roundup.");
+  const now = Date.now();
+  const sent = readSent();
+  const games = pick(await readGiveaways(), now, sent);
+  if (!games.length) return console.log("No new free games on other stores since the last roundup, so no draft.");
   const email = emailOf(games);
-  console.log(`${email.subject}\n${games.map((g) => `- ${g.title} (${g.store}${g.isNew ? ", new" : ""})`).join("\n")}`);
+  console.log(`${email.subject}\n${games.map((g) => `- ${g.title} (${g.store})`).join("\n")}`);
   if (!process.argv.includes("--draft")) {
     fs.writeFileSync(path.join(__dirname, "roundup-preview.html"), email.html);
     return console.log("Wrote roundup-preview.html. Nothing was sent.");
   }
   const id = await makeDraft(email, games);
+  noteSent(sent, games, now);
   console.log(`Draft ${id} is ready, and a test copy went to TEST_RECIPIENT. Send it from Mailjet > Campaigns > Drafts.`);
 }
 
