@@ -12,6 +12,13 @@ npm run site:dev   # serve docs/ at http://localhost:8766
 npm run signup:dev # in a second terminal: a test signup service, so the form works locally. Sends no email.
 ```
 
+## Websites
+
+- [Epic Free Games Mail](https://epicfreegamesmail.com): the free Epic Games Store games this week and next, with an email every Thursday. Also [every free Epic game since 2018](https://epicfreegamesmail.com/free-games) and the [Epic mystery games](https://epicfreegamesmail.com/epic-mystery-games).
+- [Steam Free Games Mail](https://steamfreegamesmail.com): free Steam games right now, with an email when a paid game goes free. Also the [free Steam games list and history](https://steamfreegamesmail.com/free-games).
+- [GOG Free Games Mail](https://gogfreegamesmail.com): free GOG games right now, with an email when a paid game goes free. Also the [free GOG games list and history](https://gogfreegamesmail.com/free-games).
+- [Free Games Mail](https://freegamesmail.com): Epic, Steam and GOG in one place. See the [free PC games right now](https://freegamesmail.com/free-games) and [when each store gives games away](https://freegamesmail.com/when-are-games-free).
+
 ## Signup
 
 The form posts to `worker/index.js`, a Cloudflare Worker. It emails a link to `/confirm`, and only using that link adds the address to the Mailjet list of each selected store (double opt-in). Someone already on every list gets no email. There's no database: the links carry the address and stores, signed, so changing `SIGNING_SECRET` breaks links already sent. The Mailjet list IDs are at the top of the worker. `/unsubscribe` and `/rejoin` are for the links in welcome emails sent until December 2026, when signups were added straight away.
