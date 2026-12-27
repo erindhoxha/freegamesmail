@@ -60,9 +60,10 @@ function row(g, detail, share, after = "") {
   return `
             <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${text}</a>` : `<div>${text}</div>`}${share ? shareButton(g) : ""}</li>`;
 }
-// A game as a large picture with its name below, for the list page.
+// A game as a large picture with its name below, for the list page and the home page's cards.
+// Near the top of both, so it loads straight away: it's usually the page's largest picture.
 const tile = (g) => `
-          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</span><strong>${esc(g.title)}</strong><small class="price">${liveDetail(g)}</small>${liveClaim(g)}</a>${shareButton(g)}</li>`;
+          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" fetchpriority="high" onerror="this.remove()" />` : ""}</span><strong>${esc(g.title)}</strong><small class="price">${liveDetail(g)}</small>${liveClaim(g)}</a>${shareButton(g)}</li>`;
 // "$27.99 FREE Claim by Dec 27, 5 PM GMT", with the normal price struck out. A free weekend isn't
 // yours to keep, so it shows no price. docs/times.js changes the time to the visitor's own time zone.
 const liveDetail = (g) => {
