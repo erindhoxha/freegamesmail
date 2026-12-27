@@ -117,6 +117,7 @@ function layout(page, pages) {
           <li><a href="https://www.reddit.com/user/omfgshelly/">Message us on Reddit</a></li>
         </ul>
 ${page.slug === "" ? COFFEE : ""}        <p>Not affiliated with Epic Games, Valve or GOG. Their names are trademarks of their owners.</p>
+        <p class="credit">Other stores' giveaways and free DLC are listed by <a href="https://www.gamerpower.com" target="_blank" rel="noopener">GamerPower</a>.</p>
       </div>
     </footer>${page.script || ""}
     <script type="application/ld+json">${structuredData(page)}</script>

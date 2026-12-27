@@ -110,7 +110,7 @@ const small = (url) => {
 };
 // One of the latest giveaways on the home page, with a badge while it's still free.
 const givenTile = (g) => {
-  const inner = `<span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}${g.live ? '<em class="now">Free now</em>' : ""}</span><strong>${esc(g.title)}</strong><small>${day(g.from)}${g.price ? `, normally $${g.price.toFixed(2)}` : ""}</small>`;
+  const inner = `<span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}${g.live ? '<em class="now">Free</em>' : ""}</span><strong>${esc(g.title)}</strong><small>${day(g.from)}${g.price ? `, normally $${g.price.toFixed(2)}` : ""}</small>`;
   return `
           <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`;
 };
@@ -166,10 +166,10 @@ function home({ live, given, other }) {
       </section>${other.games.length ? `
       <section class="other">
         <h2>More free PC games</h2>
-        <p>Free on itch.io, IndieGala and from developers right now. List from ${GAMERPOWER}.</p>
+        <p>Free on itch.io, IndieGala and from developers right now.</p>
         <ul class="tiles">${other.games.slice(0, 4).map(otherTile).join("")}
         </ul>
-        <p class="see-all"><a href="/free-games#other-stores">See all ${other.games.length} free games</a> · <a href="/free-games#free-dlc">${other.loot.length} free DLC and in-game items</a></p>
+        <p class="see-all"><a class="button-line" href="/free-games#other-stores">See all ${other.games.length} free games</a><a class="button-line" href="/free-games#free-dlc">${other.loot.length} free DLC and items</a></p>
       </section>` : ""}
       <section class="given">
         <h2>Latest free games</h2>
@@ -257,18 +257,17 @@ const showMore = (items, shown, render, list) =>
         </ul>${items.length > shown ? `
         <details class="show-more"><summary>Show all ${items.length}</summary><ul class="${list}">${items.slice(shown).map(render).join("")}
         </ul></details>` : ""}`;
-const GAMERPOWER = `<a href="https://www.gamerpower.com" target="_blank" rel="noopener">GamerPower</a>`;
 const otherSections = ({ games, loot }) =>
   (games.length ? `
       <section class="other" id="other-stores">
         <h2 class="every">More free PC games</h2>
-        <p>Giveaways from other stores and from developers, like itch.io, IndieGala and Epic giveaway codes. ${games.length} right now, newest first. List from ${GAMERPOWER}.</p>
+        <p>Giveaways from other stores and from developers, like itch.io, IndieGala and Epic giveaway codes. ${games.length} right now, newest first.</p>
         ${showMore(games, SHOW_GAMES, otherTile, "tiles")}
       </section>` : "") +
   (loot.length ? `
       <section class="other" id="free-dlc">
         <h2 class="every">Free DLC and in-game items</h2>
-        <p>Free add-ons, skins and item packs. Most need the game itself, or an account with it. ${loot.length} right now, newest first. List from ${GAMERPOWER}.</p>
+        <p>Free add-ons, skins and item packs. Most need the game itself, or an account with it. ${loot.length} right now, newest first.</p>
         ${showMore(loot, SHOW_LOOT, lootRow, "games loot")}
       </section>` : "");
 

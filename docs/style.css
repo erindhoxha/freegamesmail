@@ -313,8 +313,14 @@ small.price, .live small { display: flex; flex-wrap: wrap; align-items: center; 
 .cards + .other .tiles { margin-top: 16px; }
 .free { padding: 1px 7px; border-radius: 4px; background: #2fd27a; color: #03200e; font-size: 11px; font-style: normal; font-weight: 800; letter-spacing: 0.04em; line-height: 1.5; text-transform: uppercase; white-space: nowrap; }
 .claim { display: block; margin-top: auto; padding-top: 10px; color: #2fd27a; font-size: 14px; font-weight: 700; }
-.live .claim { padding-top: 4px; }
 .free-now .tiles .claim { padding-top: 6px; }
+.button-line { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid #29334a; border-radius: 8px; color: #d5dce6; font-size: 14px; font-weight: 600; text-decoration: none; }
+.button-line::after { content: "\2192" / ""; }
+.button-line:hover { border-color: #5d6b85; color: #fff; }
+.see-all { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+footer .credit { margin-top: -16px; color: #7886a0; font-size: 13px; }
+footer .credit a { color: inherit; }
+.live .claim { padding-top: 4px; }
 a:hover .claim { text-decoration: underline; }
 .other > p.see-all { margin-top: 16px; }
 .other > h2 { margin-bottom: 4px; }
