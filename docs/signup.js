@@ -46,7 +46,7 @@
       var names = boxes.filter(function (box) { return box.checked; }).map(function (box) { return box.dataset.name; });
       var picked = document.getElementById("picked");
       email.disabled = !names.length;
-      email.placeholder = names.length ? placeholder : "Select a store first";
+      email.placeholder = names.length ? placeholder : "Pick a newsletter first";
       button.disabled = busy || !names.length;
       picked.classList.toggle("warn", !names.length);
       if (names.length) {
@@ -57,8 +57,8 @@
           store.textContent = name;
           picked.append(i === 0 ? "" : i === names.length - 1 ? " and " : ", ", store);
         });
-        picked.append(". Click a store below to change that.");
-      } else picked.textContent = "Select at least one store below to sign up.";
+        picked.append(".");
+      } else picked.textContent = "Pick at least one newsletter to sign up.";
       status.textContent = "";
     };
     boxes.forEach(function (box) { box.addEventListener("change", showPicked); });
@@ -69,7 +69,7 @@
       var data = new FormData(form);
       var stores = data.getAll("store");
       var turnstile = data.get("cf-turnstile-response");
-      if (!stores.length) return void (status.textContent = "Pick at least one store.");
+      if (!stores.length) return void (status.textContent = "Pick at least one newsletter.");
       if (!turnstile)
         return void (status.textContent = window.turnstile
           ? "The spam check is still running. Try again in a few seconds."

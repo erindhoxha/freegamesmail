@@ -6,6 +6,7 @@ const path = require("path");
 const { esc } = require("./layout");
 const { browser, yearPages, SCRIPT } = require("./gamelist");
 const { SIGNUP_API, TURNSTILE_SITE_KEY, SUBSCRIBERS } = require("./config");
+const { OWN_STORES } = require("./gamerpower");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -46,6 +47,8 @@ const STORES = [
 // The stores' own logos, as drawn by Simple Icons (simpleicons.org). style.css uses the same files in the game list.
 const LOGOS = Object.fromEntries(STORES.map((s) => [s.id, fs.readFileSync(path.join(__dirname, "docs", "img", "stores", `${s.id}.svg`), "utf8").match(/<path[^>]*>/)[0]]));
 const logo = (s) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${LOGOS[s.id]}</svg>`;
+// For the stores Simple Icons has no logo for, and the weekly roundup.
+const GIFT = '<path d="M5 11h6v9H5zm8 0h6v9h-6zM3 7h8v3H3zm10 0h8v3h-8zm-1 0c-1-3-5-4-5-1.5C7 7 12 7 12 7zm0 0c1-3 5-4 5-1.5C17 7 12 7 12 7z"/>';
 
 // In the corner of a free game. What it sends; docs/share.js opens the share menu.
 function shareButton(g) {
@@ -116,22 +119,16 @@ const givenTile = (g) => {
           <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`;
 };
 
+// The newsletters to pick at signup: the three stores, on until unticked, and the weekly roundup of
+// the other stores' free games (roundup.js), off until ticked. data-name is how the form names them.
+const CHOICES = [
+  ...STORES.map((s) => ({ id: s.id, name: s.short, when: s.id === "epic" ? "Every Thursday" : "When a game goes free", icon: logo(s), on: true })),
+  { id: "roundup", name: "Any other game", label: "other games", when: "Sundays: itch.io, IndieGala and more", icon: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${GIFT}</svg>`, on: false },
+];
+const choice = (c) => `
+              <label class="option"><input type="checkbox" name="store" value="${c.id}" data-name="${c.label || c.name}"${c.on ? " checked" : ""} /><span class="check" aria-hidden="true"></span>${c.icon}<strong>${c.name}</strong><small>${c.when}</small></label>`;
+
 function home({ live, given, other }) {
-  const cards = STORES.map((s) => `
-        <article class="card ${s.id}" id="${s.id}">
-          <header>
-            ${logo(s)}
-            <h2><label for="pick-${s.id}">${s.name}</label></h2>
-            <label class="pick"><input type="checkbox" class="switch" role="switch" id="pick-${s.id}" name="store" value="${s.id}" data-name="${s.short}" form="signup-form" aria-label="${s.name} emails" checked /></label>
-          </header>
-          <p class="when">${s.when}</p>
-          <p>${s.desc}</p>
-          <h3>Free ${s.short} games right now</h3>
-          ${live[s.id].length && live[s.id].length < 3 ? `<ul class="tiles">${live[s.id].map(tile).join("")}
-          </ul>` : liveList(s, live[s.id])}
-          <a class="more" href="/free-games?store=${s.short}#games">All ${s.short} giveaways</a>
-          <a class="visit" href="${s.site}">Visit ${s.mail}</a>
-        </article>`).join("");
   return {
     slug: "", name: "Home",
     title: "Free Games on Epic, Steam and GOG by Email | Free Games Mail",
@@ -147,6 +144,11 @@ function home({ live, given, other }) {
             <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
             <button class="button">Sign up</button>
           </div>
+          <fieldset class="choose">
+            <legend>Get emails for</legend>
+            <div class="options">${CHOICES.map(choice).join("")}
+            </div>
+          </fieldset>
           <div class="cf-turnstile" data-sitekey="${TURNSTILE_SITE_KEY}" data-theme="dark" data-appearance="interaction-only"></div>
           <p role="status"></p>
           <ul class="numbers">
@@ -154,7 +156,7 @@ function home({ live, given, other }) {
             <li><strong>${SUBSCRIBERS}</strong> subscribers</li>
             <li><strong>${given.count}</strong> giveaways<span class="long"> in 12 months</span></li>
           </ul>
-          <p class="picked" id="picked" aria-live="polite">You'll get emails for ${STORES.map((s, i) => `${["", ", ", " and "][i]}<span data-on="${s.short}">${s.short}</span>`).join("")}. Click a store below to change that.</p>
+          <p class="picked" id="picked" aria-live="polite">You'll get emails for ${STORES.map((s, i) => `${["", ", ", " and "][i]}<span data-on="${s.short}">${s.short}</span>`).join("")}.</p>
           <p class="small">By signing up you agree to get these emails. Unsubscribe any time. <a href="/privacy-policy">Privacy policy</a></p>
           <noscript><p>The form needs JavaScript. You can also sign up at ${STORES.map((s) => `<a href="${s.site}">${s.mail}</a>`).join(", ")}.</p></noscript>
         </form>
@@ -164,7 +166,10 @@ function home({ live, given, other }) {
           <p class="small">Can't find it? Look in your spam folder. If you already get all the newsletters you picked, you won't get one.</p>
         </div>
       </section>
-      <section class="cards" aria-label="Stores">${cards}
+      <section class="live-now">
+        <h2>Free right now</h2>
+        <div class="free-now">${STORES.map((s) => freeNow(s, live[s.id])).join("")}
+        </div>
       </section>${other.games.length ? `
       <section class="other">
         <h2>More free PC games</h2>
@@ -203,7 +208,7 @@ function home({ live, given, other }) {
     faq: [
       ["Can I change which stores I get later?", "Yes. To drop one, use the unsubscribe link in that newsletter: the others keep coming. To add one, sign up again with that store selected and confirm it by email."],
       ["Do I keep the games?", `Yes, if you claim them while they're free. Steam's free weekends are the exception: you can play for a few days, but the game isn't yours to keep. <a href="/free-to-keep-vs-free-weekend">What the difference means</a>.`],
-      ["How many emails will I get?", "Epic sends one a week, and more during its daily holiday giveaways. Steam and GOG send one only when something is free, at most once a day each."],
+      ["How many emails will I get?", "Epic sends one a week, and more during its daily holiday giveaways. Steam and GOG send one only when something is free, at most once a day each. The weekly roundup, if you pick it, is one email on Sundays."],
       ["Does it cost anything?", "No. All three are free, and you can unsubscribe from any email."],
     ],
     script: SIGNUP_SCRIPT + SHARE_SCRIPT + `
@@ -241,7 +246,6 @@ const SHOW_LOOT = 12;
 // The store's logo next to its name. Stores Simple Icons has no logo for get a gift; a game's own
 // launcher ("PC") gets a screen.
 const ITCH = fs.readFileSync(path.join(__dirname, "docs", "img", "stores", "itchio.svg"), "utf8").match(/<path[^>]*>/)[0];
-const GIFT = '<path d="M5 11h6v9H5zm8 0h6v9h-6zM3 7h8v3H3zm10 0h8v3h-8zm-1 0c-1-3-5-4-5-1.5C7 7 12 7 12 7zm0 0c1-3 5-4 5-1.5C17 7 12 7 12 7z"/>';
 const SCREEN = '<path fill-rule="evenodd" d="M2 4h20v12H2zm2 2v8h16V6z"/><path d="M8 18h8v2H8z"/>';
 const STORE_ICONS = { Epic: LOGOS.epic, Steam: LOGOS.steam, GOG: LOGOS.gog, "itch.io": ITCH, PC: SCREEN };
 const storeIcon = (store) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${STORE_ICONS[store] || GIFT}</svg>`;
@@ -496,7 +500,7 @@ const privacy = () => ({
       </div>
       <section class="text">
         <h2>When you sign up</h2>
-        <p>The form sends your address and the stores you picked to a small service we run on Cloudflare. It sends you an email with a confirmation link, and adds you to the newsletters you picked once you use it. Mailjet stores your address with the date you signed up, and sends the emails for us. If someone else entered your address, ignore that email and you won't be added. Each newsletter has its own policy: ${STORES.map((s) => `<a href="${s.site}/privacy-policy">${s.short}</a>`).join(", ")}.</p>
+        <p>The form sends your address and the stores you picked to a small service we run on Cloudflare. It sends you an email with a confirmation link, and adds you to the newsletters you picked once you use it. Mailjet stores your address with the date you signed up, and sends the emails for us. If someone else entered your address, ignore that email and you won't be added. Each newsletter has its own policy: ${STORES.map((s) => `<a href="${s.site}/privacy-policy">${s.short}</a>`).join(", ")}. The weekly roundup comes from Free Games Mail itself, so this policy covers it: Mailjet keeps your address on its list, and every roundup has a link to unsubscribe.</p>
         <h2>When you visit</h2>
         <p>This site doesn't use analytics or set its own cookies. Some parts come from other companies, which receive your IP address as they would for any web request:</p>
         <ul>
@@ -527,6 +531,7 @@ const linkPage = (slug, text) => () => ({
         <p>${text.list}</p>
         <ul>${STORES.map((s) => `
           <li data-store="${s.id}">${s.mail}</li>`).join("")}
+          <li data-store="roundup">The Free Games Mail weekly roundup</li>
         </ul>
         <p>${text.after}</p>
       </div>`,

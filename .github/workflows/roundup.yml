@@ -1,0 +1,26 @@
+name: Weekly roundup draft
+
+# Makes the weekly roundup (roundup.js) a Mailjet campaign draft for the FreeGamesMail list and
+# emails a test copy to TEST_RECIPIENT. Nothing reaches subscribers until the draft is sent by
+# hand in Mailjet > Campaigns > Drafts.
+on:
+  schedule:
+    - cron: "17 14 * * 0" # Sundays 14:17 UTC (odd minute: GitHub delays or drops :00/:30 runs)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node roundup.js --draft
+        env:
+          MJ_APIKEY_PUBLIC: ${{ secrets.MJ_APIKEY_PUBLIC }}
+          MJ_APIKEY_PRIVATE: ${{ secrets.MJ_APIKEY_PRIVATE }}
+          TEST_RECIPIENT: ${{ vars.TEST_RECIPIENT }}

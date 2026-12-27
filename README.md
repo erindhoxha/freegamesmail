@@ -34,3 +34,9 @@ To set it up (Wrangler needs Node 22):
 5. Put the worker's URL and the Turnstile site key in `config.js` and run `npm run build`.
 
 `npm test` checks the worker with Mailjet and Turnstile faked.
+
+## Weekly roundup
+
+A fourth newsletter, picked at signup on freegamesmail.com only ("Any other game"): one email on Sundays with the free PC games on stores without a newsletter of their own, like itch.io and IndieGala, from GamerPower (`gamerpower.js`). Epic, Steam and GOG games are left out, since their own newsletters have them. It goes to the FreeGamesMail list in Mailjet (10609833) from hello@freegamesmail.com.
+
+`.github/workflows/roundup.yml` runs `roundup.js --draft` on Sundays at 14:17 UTC: it makes a Mailjet campaign draft and emails a test copy to `TEST_RECIPIENT` (a repository variable). Nothing reaches subscribers until the draft is sent by hand in Mailjet > Campaigns > Drafts. `node roundup.js` alone writes `roundup-preview.html` and sends nothing. The workflow needs the secrets `MJ_APIKEY_PUBLIC` and `MJ_APIKEY_PRIVATE`.

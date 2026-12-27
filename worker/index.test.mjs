@@ -5,7 +5,7 @@ import worker, { createToken, readToken } from "./index.js";
 
 const STEAM_SITE = "https://steamfreegamesmail.com";
 const env = { SITE: "https://freegamesmail.com", STORE_SITES: { epic: "https://epicfreegamesmail.com", steam: STEAM_SITE }, FROM_EMAIL: "from@example.com", SIGNING_SECRET: "test", MJ_APIKEY_PUBLIC: "a", MJ_APIKEY_PRIVATE: "b", TURNSTILE_SECRET: "c", LIMITER: { limit: async () => ({ success: true }) } };
-const EPIC = 10422731, STEAM = 10597921, GOG = 10608265;
+const EPIC = 10422731, STEAM = 10597921, GOG = 10608265, ROUNDUP = 10609833;
 let lists, emails, human, known, failing, sentToday;
 test.beforeEach(() => { lists = []; emails = []; human = true; known = null; failing = ""; sentToday = 0; });
 globalThis.fetch = async (url, init) => {
@@ -135,4 +135,15 @@ test("the backup form works for someone who left or is only on another list, and
   assert.equal(emails.length, 2);
   failing = "/send";
   assert.equal((await request()).status, 502);
+});
+
+test("the weekly roundup can be picked with stores or on its own, and joins its own list", async () => {
+  assert.equal((await post("/subscribe", { ...signup, stores: ["roundup", "steam"] })).status, 200);
+  assert.equal(lists.length, 0);
+  assert.match(emails[0].TextPart, /Free Games Mail weekly roundup: every Sunday/);
+  assert.equal((await post("/confirm", { token: tokenIn("confirm") })).status, 200);
+  assert.deepEqual(lists, [[STEAM, "addforce", who], [ROUNDUP, "addforce", who]]);
+  emails = [];
+  assert.equal((await post("/subscribe", { ...signup, stores: ["roundup"] })).status, 200);
+  assert.equal(emails.length, 1);
 });

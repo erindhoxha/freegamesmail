@@ -177,6 +177,7 @@ input:focus-visible, button:focus-visible { outline: 2px solid #6ea8ff; outline-
 [data-on="Epic"], [data-store="Epic"] { --logo: url("/img/stores/epic.svg"); }
 [data-on="Steam"], [data-store="Steam"] { --logo: url("/img/stores/steam.svg"); }
 [data-on="GOG"], [data-store="GOG"] { --logo: url("/img/stores/gog.svg"); }
+[data-on="other games"] { --logo: url("/img/stores/gift.svg"); }
 .on[data-on] { flex: none; color: #98a4b6; font-size: 13px; font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { .month *, .month summary::after, .month::details-content { transition: none; } }
 @media (max-width: 860px) { .month ul, .free-now { grid-template-columns: minmax(0, 1fr); } }
@@ -308,9 +309,9 @@ footer p, footer .coffee { grid-column: 1 / -1; }
 small.price, .live small { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 4px; color: #98a4b6; font-size: 14px; }
 .price s, .live small s { color: #7886a0; }
 /* On the home page, between the store cards and the latest games. */
-.cards + .other { margin: 56px 0; }
-.cards + .other h2 { font-size: 22px; line-height: 1.3; }
-.cards + .other .tiles { margin-top: 16px; }
+.live-now + .other { margin: 56px 0; }
+.live-now + .other h2 { font-size: 22px; line-height: 1.3; }
+.live-now + .other .tiles { margin-top: 16px; }
 .free { padding: 1px 7px; border-radius: 4px; background: #2fd27a; color: #03200e; font-size: 11px; font-style: normal; font-weight: 800; letter-spacing: 0.04em; line-height: 1.5; text-transform: uppercase; white-space: nowrap; }
 .claim { display: block; margin-top: auto; padding-top: 10px; color: #2fd27a; font-size: 14px; font-weight: 700; }
 .free-now .tiles .claim, .card .tiles .claim { padding-top: 6px; }
@@ -342,3 +343,24 @@ a:hover .claim { text-decoration: underline; }
 .show-more .tiles { margin-top: 24px; }
 .show-more .loot { margin-top: 0; }
 @media (max-width: 860px) { .loot { grid-template-columns: minmax(0, 1fr); } }
+
+/* The newsletters to pick at signup: a tile each, with a check when it's picked. */
+.choose { margin: 16px 0; padding: 0; border: 0; min-width: 0; }
+.choose legend { margin-bottom: 8px; padding: 0; color: #d5dce6; font-weight: 600; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.option { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 12px; align-items: center; padding: 12px 44px 12px 14px; border: 1px solid #29334a; border-radius: 10px; background: #0e1424; color: #98a4b6; cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+.option:hover { border-color: #5d6b85; }
+.option input { position: absolute; opacity: 0; pointer-events: none; }
+.option svg { grid-row: 1 / 3; width: 24px; height: 24px; color: #98a4b6; }
+.option strong { grid-column: 2; align-self: end; color: #d5dce6; font-size: 15px; line-height: 1.3; }
+.option small { grid-column: 2; align-self: start; font-size: 13px; line-height: 1.35; }
+.option .check { position: absolute; top: 50%; right: 14px; width: 18px; height: 18px; margin-top: -9px; border: 1.5px solid #5d6b85; border-radius: 50%; }
+.option:has(:checked) { border-color: #2f6fe0; background: #15214a; }
+.option:has(:checked) svg, .option:has(:checked) strong { color: #fff; }
+.option:has(:checked) .check { border-color: #2f6fe0; background: #2f6fe0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.option:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+.option:has(:disabled) { cursor: default; opacity: 0.6; }
+.live-now { margin-top: 48px; }
+.live-now > h2 { font-size: 22px; line-height: 1.3; }
+.live-now .free-now { margin-top: 16px; }
+@media (max-width: 440px) { .options { grid-template-columns: minmax(0, 1fr); } }
