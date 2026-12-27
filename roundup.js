@@ -62,9 +62,13 @@ const subjectOf = (games) => {
   return games.length === 1 ? `Free now: ${names[0]}` : `${games.length} new free games: ${names.join(", ")}${games.length > 2 ? " and more" : ""}`;
 };
 
+// "$29.99 FREE", then the store as a badge with its logo and the deadline. The logos are PNGs on
+// the site: email apps don't show SVG. Stores without a logo of their own get a gift.
+const ICONS = { "itch.io": "itchio" };
 const priceLine = (g) =>
-  [g.worth ? `<s style="color:#8a93a6">$${g.worth.toFixed(2)}</s>` : "", `<strong style="color:#14804a">FREE</strong>`, esc(g.store), g.until ? `until ${day(g.until)}` : "while it lasts"]
-    .filter(Boolean).join(" &middot; ");
+  `${g.worth ? `<s style="color:#8a93a6">$${g.worth.toFixed(2)}</s>&nbsp; ` : ""}<span style="display:inline-block;padding:1px 7px;border-radius:4px;background:#2fd27a;color:#03200e;font-size:11px;font-weight:800;letter-spacing:0.04em;vertical-align:1px">FREE</span>`;
+const storeLine = (g) =>
+  `<span style="display:inline-block;padding:2px 8px 2px 6px;border-radius:999px;background:#eef1f6;color:#3b4558;font-size:12px;font-weight:600;line-height:18px"><img src="${SITE}/img/email/${ICONS[g.store] || "gift"}.png" width="14" height="14" alt="" style="display:inline-block;width:14px;height:14px;border:0;vertical-align:-3px;margin-right:4px">${esc(g.store)}</span>&nbsp; <span style="color:#5b6579">${g.until ? `Until ${day(g.until)}` : "While it lasts"}</span>`;
 
 // A compact row per game: the picture at its own size on the left, the rest beside it.
 const gameRow = (g) => `
@@ -72,7 +76,8 @@ const gameRow = (g) => `
             <td width="180" valign="top" style="width:180px;padding-right:14px"><a href="${esc(g.url)}"><img src="${esc(g.image)}" width="180" alt="${esc(g.title)}" style="display:block;width:180px;height:auto;border:0;border-radius:6px"></a></td>
             <td valign="top">
               <p style="margin:0 0 3px;font-size:16px;font-weight:700;line-height:1.3"><a href="${esc(g.url)}" style="color:#1a2233;text-decoration:none">${esc(g.title)}</a></p>
-              <p style="margin:0 0 8px;font-size:13px;line-height:1.4;color:#5b6579">${priceLine(g)}</p>
+              <p style="margin:0 0 6px;font-size:13px;line-height:1.4;color:#5b6579">${priceLine(g)}</p>
+              <p style="margin:0 0 10px;font-size:13px;line-height:1.4">${storeLine(g)}</p>
               <a href="${esc(g.url)}" style="display:inline-block;padding:6px 12px;border-radius:6px;background:#2f6fe0;color:#ffffff;font-size:13px;font-weight:600;text-decoration:none">Get it free</a>
             </td>
           </tr></table></td></tr>`;
