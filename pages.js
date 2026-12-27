@@ -131,11 +131,11 @@ const choice = (c) => `
 function home({ live, given, other }) {
   return {
     slug: "", name: "Home",
-    title: "Free Games on Epic, Steam and GOG by Email | Free Games Mail",
-    description: "See which games are free on Epic, Steam and GOG right now, and get an email when new ones drop. Pick one store or all three. Free, no spam.",
+    title: "Free PC Games by Email: Epic, Steam, GOG and More | Free Games Mail",
+    description: "See which PC games are free right now on Epic, Steam, GOG, itch.io and more, and get an email when new ones drop. Pick the newsletters you want. Free, no spam.",
     body: `<div class="intro">
-        <h1>Free games on Epic, Steam and GOG</h1>
-        <p>All three stores give away paid games. Free Games Mail emails you when they do. Pick one store or all three: each is its own newsletter, so you can leave one and keep the others.</p>
+        <h1>Free PC games on Epic, Steam, GOG and more</h1>
+        <p>Epic, Steam and GOG give away paid games, and so do itch.io, IndieGala and other stores. Free Games Mail emails you when they do. Pick what you want: each is its own newsletter, so you can leave one and keep the others.</p>
       </div>
       <section class="signup" id="subscribe" aria-label="Sign up">
         <form id="signup-form" action="${SIGNUP_API}/subscribe" method="post">
@@ -156,7 +156,7 @@ function home({ live, given, other }) {
             <li><strong>${SUBSCRIBERS}</strong> subscribers</li>
             <li><strong>${given.count}</strong> giveaways<span class="long"> in 12 months</span></li>
           </ul>
-          <p class="picked" id="picked" aria-live="polite">You'll get emails for ${STORES.map((s) => `<span data-on="${s.short}">${s.short}</span>, `).join("")}and <span data-on="other games">other games</span>.</p>
+          <p class="picked" id="picked" aria-live="polite">You'll get emails for ${STORES.map((s) => `<span data-on="${s.short}">${s.short}</span>`).join(", ")} and <span data-on="other games">other games</span>.</p>
           <p class="small">By signing up you agree to get these emails. Unsubscribe any time. <a href="/privacy-policy">Privacy policy</a></p>
           <noscript><p>The form needs JavaScript. You can also sign up at ${STORES.map((s) => `<a href="${s.site}">${s.mail}</a>`).join(", ")}.</p></noscript>
         </form>
