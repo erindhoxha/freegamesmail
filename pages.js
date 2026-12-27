@@ -219,18 +219,47 @@ const steamAnswer = (games) => {
   ].join(" ").trim();
 };
 
-function freeGames({ live, all }) {
+// The giveaways from GamerPower: games as pictures, DLC as a compact list. The first few show;
+// the rest open with a click.
+const SHOW_GAMES = 8;
+const SHOW_LOOT = 12;
+const otherDetail = (g) =>
+  [g.until ? `Until ${day(g.until)}` : "While it lasts", g.worth ? `normally $${g.worth.toFixed(2)}` : ""].filter(Boolean).join(", ");
+const otherTile = (g) => `
+          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}<em class="store">${esc(g.store)}</em></span><strong>${esc(g.title)}</strong><small>${otherDetail(g)}</small></a></li>`;
+const lootRow = (g) => row(g, `${esc(g.store)} · ${otherDetail(g)}`, false);
+const showMore = (items, shown, render, list) =>
+  `<ul class="${list}">${items.slice(0, shown).map(render).join("")}
+        </ul>${items.length > shown ? `
+        <details class="show-more"><summary>Show all ${items.length}</summary><ul class="${list}">${items.slice(shown).map(render).join("")}
+        </ul></details>` : ""}`;
+const GAMERPOWER = `<a href="https://www.gamerpower.com" target="_blank" rel="noopener">GamerPower</a>`;
+const otherSections = ({ games, loot }) =>
+  (games.length ? `
+      <section class="other" id="other-stores">
+        <h2 class="every">More free PC games</h2>
+        <p>Giveaways from other stores and from developers, like itch.io, IndieGala and Epic giveaway codes. ${games.length} right now, newest first. List from ${GAMERPOWER}.</p>
+        ${showMore(games, SHOW_GAMES, otherTile, "tiles")}
+      </section>` : "") +
+  (loot.length ? `
+      <section class="other" id="free-dlc">
+        <h2 class="every">Free DLC and in-game items</h2>
+        <p>Free add-ons, skins and item packs. Most need the game itself, or an account with it. ${loot.length} right now, newest first. List from ${GAMERPOWER}.</p>
+        ${showMore(loot, SHOW_LOOT, lootRow, "games loot")}
+      </section>` : "");
+
+function freeGames({ live, all, other }) {
   return {
     slug: "free-games", name: "Free games right now",
     title: "Free PC Games Right Now: Today's Epic, Steam and GOG Giveaways",
-    description: "Every paid PC game that's free today on the Epic Games Store, Steam and GOG, plus every past giveaway by year and platform.",
+    description: "Every paid PC game that's free today on the Epic Games Store, Steam and GOG, plus itch.io, IndieGala and free DLC, and every past giveaway by year.",
     script: SCRIPT + SHARE_SCRIPT,
     body: `<div class="intro">
         <h1>Free PC games right now</h1>
         <p>Paid games that are currently free on Epic, Steam and GOG. Games that are always free to play aren't listed.</p>
       </div>
       <div class="free-now">${STORES.map((s) => freeNow(s, live[s.id])).join("")}
-      </div>
+      </div>${otherSections(other)}
       <h2 class="every" id="games">Every free game so far</h2>
       <p>${all.length.toLocaleString("en-US")} giveaways and free weekends. Pick a platform or a year, or search them all.</p>
       ${browser(all)}`,
@@ -238,6 +267,7 @@ function freeGames({ live, all }) {
       ["What free Epic games are there right now?", `${names(live.epic) || "None at the moment"}. Epic changes its free games every Thursday at 11 AM Eastern, and often daily around Christmas.`],
       ["Are there any free Steam games right now?", steamAnswer(live.steam)],
       ["Is GOG giving away a free game right now?", live.gog.length ? `Yes: ${names(live.gog)}. Claim it before the offer ends and it's yours to keep.` : "Not at the moment. GOG giveaways come at random and usually last a few days."],
+      ...(other.games.length ? [["Where else can I get free PC games?", `Smaller stores and developers give games away too, on itch.io, IndieGala and elsewhere. There are ${other.games.length} right now in <a href="#other-stores">More free PC games</a>, and ${other.loot.length} free DLC and in-game items.`]] : []),
       ["Are these games really free?", `Yes. They're paid games you can get for nothing for a limited time. Free weekends are the exception: you can play, but not keep them. You need a free account on the store. <a href="/how-to-claim-free-games">How to claim them</a>.`],
     ],
   };

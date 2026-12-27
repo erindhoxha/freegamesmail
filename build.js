@@ -23,6 +23,9 @@ const SOURCES = {
   gogPast: `${RAW}/gogfreegamesmail/master/data/past.json`,
   // Steam's older free weekends, only for the full list.
   steamWeekends: `${RAW}/steamfreegamesmail/master/data/past-weekends.json`,
+  // Other stores' giveaways and free DLC. GamerPower's API is free with a link back to them
+  // (https://www.gamerpower.com/api-read), which the free games page shows.
+  gamerpower: "https://www.gamerpower.com/api/giveaways?platform=pc",
 };
 
 // raw.githubusercontent.com now and then answers 503 or drops the connection for a moment, so
@@ -68,6 +71,42 @@ const fromChecks = (store, games, now) =>
       until: g.endsAt, from: g.firstSeen, to: g.lastSeen,
       live: g.lastSeen >= dayOf(now - DAY_MS) && (!g.endsAt || g.endsAt > now),
     }));
+
+// GamerPower's PC giveaways, apart from the ones the Epic, Steam and GOG lists already have.
+// Full games and DLC only: no playtests or betas, and nothing that has ended. Newest first, so the
+// page only changes when a giveaway starts or ends.
+const STORE_NAMES = { "epic games": "Epic", steam: "Steam", gog: "GOG", "itch.io": "itch.io", itchio: "itch.io", indiegala: "IndieGala", stove: "Stove" };
+// Only PC stores: a DLC that's also on consoles lists them as well.
+const PLATFORM_NAMES = { "Epic Games Store": "Epic", Steam: "Steam", GOG: "GOG", "Itch.io": "itch.io" };
+const storeOf = (g) => {
+  const named = STORE_NAMES[g.title.match(/\(([^)]+)\)/)?.[1].toLowerCase()];
+  const platform = g.platforms.split(", ").find((p) => PLATFORM_NAMES[p]);
+  return named || PLATFORM_NAMES[platform] || "PC";
+};
+// "Dwarven Realms (Steam) Key Giveaway" -> "Dwarven Realms"
+const cleanTitle = (title) =>
+  title
+    .replace(/\s*\([^)]*\)/g, "")
+    .replace(/\s+(?:Steam\s+)?(?:Keys?\s+)?Giveaway$/i, "")
+    .replace(/\s+(?:Steam\s+)?Keys?$/i, "")
+    .trim();
+const sameTitle = (a) => a.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const gamerPowerDate = (text) => (/^\d{4}-\d{2}-\d{2}/.test(text) ? new Date(`${text.replace(" ", "T")}Z`) : null);
+
+function fromGamerPower(giveaways, covered, now) {
+  const known = new Set(covered.map((g) => sameTitle(g.title)));
+  const items = giveaways
+    .filter((g) => ["Game", "DLC"].includes(g.type) && g.status === "Active")
+    .map((g) => ({
+      kind: g.type === "Game" ? "game" : "loot",
+      title: cleanTitle(g.title), store: storeOf(g), url: g.open_giveaway_url, image: g.thumbnail,
+      worth: /^\$\d/.test(g.worth) ? Number(g.worth.replace(/[$,]/g, "")) : null,
+      until: gamerPowerDate(g.end_date), posted: g.published_date,
+    }))
+    .filter((g) => (!g.until || g.until > now) && !known.has(sameTitle(g.title)))
+    .sort((a, b) => b.posted.localeCompare(a.posted));
+  return { games: items.filter((g) => g.kind === "game"), loot: items.filter((g) => g.kind === "loot") };
+}
 
 // The home page's numbers and latest games: everything that was free to keep (no free weekends).
 // The value only counts games we have a normal price for, so it's a minimum.
@@ -123,8 +162,15 @@ async function main() {
   const gog = fromChecks("GOG", [...gogRaw, ...gogPast], now);
 
   const liveOf = (games) => games.filter((g) => g.live).sort((a, b) => a.weekend - b.weekend);
+  // Optional: without it the free games page is built without the other giveaways.
+  const gamerpower = await read("gamerpower").catch((err) => {
+    console.warn(`::warning::${err.message}. Building without the other giveaways.`);
+    return [];
+  });
+  const live = { epic: liveOf(epic), steam: liveOf(steam), gog: liveOf(gog) };
   const data = {
-    live: { epic: liveOf(epic), steam: liveOf(steam), gog: liveOf(gog) },
+    live,
+    other: fromGamerPower(gamerpower, [...live.epic, ...live.steam, ...live.gog], now),
     all: [...epic, ...steam, ...fromChecks("Steam", steamWeekends, now), ...gog],
     stats: epicStats(epic, now),
     given: giveaways([...epic, ...steam, ...gog], now),

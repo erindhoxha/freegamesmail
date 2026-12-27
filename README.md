@@ -3,7 +3,7 @@
 One page for the three newsletters: what's free now on Epic, Steam and GOG, and one signup form for all of them. For freegamesmail.com, served by GitHub Pages from `/docs` on `master`.
 
 - `pages.js` holds the content of every page and `layout.js` the shared metadata, nav and footer. `build.js` writes them to `docs/`, with `sitemap.xml` and `llms.txt`. Don't edit the HTML in `docs/`.
-- The games come from the data files in `epicfreegamesmail`, `steamfreegamesmail` and `gogfreegamesmail`. The workflow rebuilds twice an hour. Those repos must stay public and keep those file paths.
+- The games come from the data files in `epicfreegamesmail`, `steamfreegamesmail` and `gogfreegamesmail`. The free games page also lists other stores' giveaways and free DLC from [GamerPower's API](https://www.gamerpower.com/api-read), which is free as long as the page links back to GamerPower. If it can't be read, the page is built without them. The workflow rebuilds twice an hour. Those repos must stay public and keep those file paths.
 - Pages here cover all three stores. Anything about a single store belongs on that store's own site, so the sites don't compete in search.
 
 ```bash
