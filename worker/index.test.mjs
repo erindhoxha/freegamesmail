@@ -162,3 +162,14 @@ test("invite links need the key, and work like a confirmation link", async () =>
   assert.equal((await post("/confirm", { token: url.split("#")[1] }, keyed)).status, 200);
   assert.deepEqual(lists, [[ROUNDUP, "addforce", who]]);
 });
+
+test("signing up on a page in another language links to /confirm in that language", async () => {
+  assert.equal((await request({ email: who, lang: "es" })).status, 200);
+  assert.ok(emails[0].TextPart.includes(`${STEAM_SITE}/es/confirm#${tokenIn("confirm")}`));
+  emails = [];
+  assert.equal((await post("/subscribe", { ...signup, lang: "ja" })).status, 200);
+  assert.ok(emails[0].TextPart.includes(`https://freegamesmail.com/ja/confirm#${tokenIn("confirm")}`));
+  emails = [];
+  assert.equal((await post("/subscribe", { ...signup, lang: "../evil" })).status, 200);
+  assert.ok(emails[0].TextPart.includes(`https://freegamesmail.com/confirm#${tokenIn("confirm")}`));
+});

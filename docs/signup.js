@@ -3,11 +3,13 @@
   // Pages in other languages hand over their words (layout.js); English is the default.
   var W = window.FGM_WORDS || {};
   function say(key, english) { return W[key] || english; }
+  // The page's language (es in /es/...): the emailed link then opens /es/confirm.
+  var LANG = (/^\/(es|pt-br|de|tr|pl|ru|ar|hi|zh|ja)\//.exec(location.pathname) || [])[1];
   async function send(url, data) {
     try {
       var res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       var body = await res.json();
-      return { ok: res.ok, message: body.message, stores: body.stores };
+      return { ok: res.ok, status: res.status, message: body.message, stores: body.stores };
     } catch (err) {
       return { ok: false, message: say("unreachable", "We couldn't reach the signup service. Check your connection, or try without your ad blocker.") };
     }
@@ -87,7 +89,7 @@
       var endBusy = showBusy(button, say("signingUp", "Signing up..."));
       busy = true;
       status.textContent = "";
-      var result = await send(form.action, { email: data.get("email"), stores: stores, turnstile: turnstile });
+      var result = await send(form.action, { email: data.get("email"), stores: stores, turnstile: turnstile, lang: LANG });
       endBusy();
       busy = false;
       showPicked();
@@ -115,7 +117,7 @@
       linkStatus.textContent = "";
       var result = await send(link.dataset.api, { token: location.hash.slice(1) });
       endBusy();
-      if (!result.ok) return void (linkStatus.textContent = result.message);
+      if (!result.ok) return void (linkStatus.textContent = result.status === 400 ? say("linkExpired", result.message) : result.message);
       var done = document.getElementById("link-done");
       done.querySelectorAll("li").forEach(function (li) {
         li.hidden = result.stores.indexOf(li.dataset.store) < 0;

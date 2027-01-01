@@ -552,12 +552,13 @@ const linkPage = (slug, text) => () => ({
         <h1>${text.done}</h1>
         <p>${text.list}</p>
         <ul>${STORES.map((s) => `
-          <li data-store="${s.id}">${s.mail}</li>`).join("")}
+          <li data-store="${s.id}" translate="no">${s.mail}</li>`).join("")}
           <li data-store="roundup">Free Games Mail: any other game</li>
         </ul>
         <p>${text.after}</p>
       </div>`,
   script: SIGNUP_SCRIPT,
+  words: { linkExpired: "This link has expired or isn't complete." }, // the signup service's answer, for signup.js
 });
 const confirmPage = linkPage("confirm", {
   title: "Confirm your subscription", intro: "One click and the free games are on their way.", button: "Confirm", busy: "Confirming...",
@@ -599,8 +600,10 @@ function localPage(page, lang) {
     if (found == null) MISSING.add(key);
     return found ?? null;
   };
+  // The newsletter sites' home and privacy pages are in every language too.
   const fixTag = (tag) =>
-    tag.replace(/\bhref="(\/[^"#?]*)([^"]*)"/g, (m, p, rest) => (inEveryLanguage(p) ? `href="${t.prefix}${p === "/" ? "/" : p}${rest}"` : `${m} hreflang="en"`));
+    tag.replace(/\bhref="(https:\/\/(?:epic|steam|gog)freegamesmail\.com)(\/privacy-policy|\/?)"/g, (m, site, p) => `href="${site}${t.prefix}${p || "/"}"`)
+      .replace(/\bhref="(\/[^"#?]*)([^"]*)"/g, (m, p, rest) => (inEveryLanguage(p) ? `href="${t.prefix}${p === "/" ? "/" : p}${rest}"` : `${m} hreflang="en"`));
   const tr = (html) => (html ? pageI18n.translate(html, lookup, fixTag) : html);
   const legal = page.legal ? `<p class="small">${DICT.__legal?.[lang] ?? ""}</p>\n        ` : "";
   return {
@@ -608,9 +611,10 @@ function localPage(page, lang) {
     title: tr(page.title), description: tr(page.description), name: tr(page.name),
     body: tr(page.body).replace(/(<\/h1>\s*)/, `$1${legal}`),
     faq: page.faq?.map(([q, a]) => [tr(q), tr(a)]),
+    ...(page.words && { js: { ...jsWords(lang), ...Object.fromEntries(Object.entries(page.words).map(([k, v]) => [k, tr(v)])) } }),
   };
 }
 
-const TRANSLATED = (data, lang) => [home(data, lang), freeGames(data, lang), ...yearPages(data, lang), ...OTHER.map((f) => localPage(f(data), lang))];
+const TRANSLATED = (data, lang) => [home(data, lang), freeGames(data, lang), ...yearPages(data, lang), ...[...OTHER, confirmPage].map((f) => localPage(f(data), lang))];
 
 module.exports = { PAGES, TRANSLATED, DAY_MS, MISSING, inEveryLanguage };

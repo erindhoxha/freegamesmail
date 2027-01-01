@@ -102,7 +102,7 @@ async function requestConfirmation(env, request) {
   if (!email) return [400, "Check your email address."];
   if (input.website) return [200, "ok"]; // people can't see that field
   if (await tooMany(env, request.headers.get("CF-Connecting-IP") || "unknown", email)) return TOO_MANY;
-  return sendConfirmation(env, email, [store], storeEmail(env, store));
+  return sendConfirmation(env, email, [store], { ...storeEmail(env, store), lang: langIn(input) });
 }
 
 async function subscribe(env, request) {
@@ -116,7 +116,7 @@ async function subscribe(env, request) {
   if (typeof input.turnstile !== "string" || !(await isHuman(env, input.turnstile, ip)))
     return [400, "The spam check didn't pass. Try again."];
   if (await tooMany(env, ip, email)) return TOO_MANY;
-  return sendConfirmation(env, email, stores, sharedEmail(env));
+  return sendConfirmation(env, email, stores, { ...sharedEmail(env), lang: langIn(input) });
 }
 
 // Emails a link that adds the address to the lists it isn't on yet (or has left).
@@ -132,6 +132,11 @@ async function sendConfirmation(env, email, stores, style) {
   return [200, "ok"];
 }
 
+// The language of the page someone signed up on (its prefix, as in /es/confirm), if the sites
+// have that language; the link opens /confirm in it. The email itself is in English.
+const LANGS = ["es", "pt-br", "de", "tr", "pl", "ru", "ar", "hi", "zh", "ja"];
+export const langIn = (input) => (LANGS.includes(input?.lang) ? input.lang : "");
+
 // Whose name the confirmation email is in, and whose /confirm page its link opens.
 const storeEmail = (env, store) => {
   const { name, from, sender, color } = LISTS[store];
@@ -139,9 +144,9 @@ const storeEmail = (env, store) => {
 };
 const sharedEmail = (env) => ({ name: "Free Games Mail", from: env.FROM_EMAIL, sender: "Free Games Mail", color: "#2f6fe0", site: env.SITE, listed: true });
 
-async function confirmation(env, email, stores, { name, from, sender, color, site, listed }) {
+async function confirmation(env, email, stores, { name, from, sender, color, site, listed, lang }) {
   const token = await createToken(env, "confirm", email, stores, Date.now() + CONFIRM_DAYS * 86400000);
-  const url = `${site}/confirm#${token}`;
+  const url = `${site}${lang ? `/${lang}` : ""}/confirm#${token}`;
   const subject = `Confirm your subscription to ${name}`;
   const intro = listed ? "Click to confirm and you'll get:" : `Click to confirm and you'll get an email ${LISTS[stores[0]].when}.`;
   const items = listed ? stores.map((id) => [LISTS[id].name, LISTS[id].when]) : [];
