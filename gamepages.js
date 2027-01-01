@@ -1,0 +1,275 @@
+// A page for each game that was free more than once on Epic, Steam or GOG (free weekends count),
+// at /game/<slug>, for people searching "is <game> free". It answers that first, for every store,
+// then lists every time the game was free and links to the game's page on the store's own site.
+// What the game is comes from the three newsletter repos (their game-info.json files). A game
+// none of them has a page for (free once on Epic and once on Steam, say) is looked up on Steam
+// here, once, and saved in data/game-info.json. A game free only once would be a thin page with
+// nothing on it the lists don't show, so it has none.
+const fs = require("fs");
+const path = require("path");
+const { esc } = require("./layout");
+
+const OWN_INFO = path.join(__dirname, "data", "game-info.json");
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const STORES = ["Epic", "Steam", "GOG"];
+const STORE_SITE = { Epic: "https://epicfreegamesmail.com", Steam: "https://steamfreegamesmail.com", GOG: "https://gogfreegamesmail.com" };
+const OTHERS = 6; // fills the grid on phones (2 across) and wider screens (3 across)
+
+// The same rule as the newsletter repos, so a game's page has the same address on every site.
+const slugify = (title) =>
+  title
+    .replace(/[®™]/g, "")
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/(\d),(\d)/g, "$1$2")
+    .replace(/&/g, " and ")
+    .replace(/\+/g, " plus ")
+    .replace(/['’.]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const simple = (title) => title.replace(/[®™]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const clean = (title) => title.replace(/[®™]/g, "").replace(/\s+/g, " ").trim();
+const times = (n) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const and = (parts) => (parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0] || "");
+const monthYear = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+
+// "Dec 5, 2026", "Dec 14 – 17, 2026" or "Dec 31, 2025 – Jan 1, 2026" (as in gamelist.js)
+function dates(g) {
+  const [a, b] = [g.from, g.to].map((d) => ({ y: d.slice(0, 4), m: MONTHS[Number(d.slice(5, 7)) - 1], d: Number(d.slice(8, 10)) }));
+  if (g.from.slice(0, 10) === g.to.slice(0, 10)) return `${a.m} ${a.d}, ${a.y}`;
+  if (a.y !== b.y) return `${a.m} ${a.d}, ${a.y} – ${b.m} ${b.d}, ${b.y}`;
+  return `${a.m} ${a.d} – ${a.m === b.m ? "" : `${b.m} `}${b.d}, ${b.y}`;
+}
+
+// Bigger pictures than the lists' thumbnails, for the top of the page and the cards.
+const picture = (url = "") => {
+  if (/^https:\/\/cdn1\.epicgames\.com\/[^?]+$/.test(url)) return `${url}?h=300&w=640&resize=1`;
+  return url.replace(/^(https:\/\/images\.gog-statics\.com\/[0-9a-f]{64})(?:_[a-z0-9_]+)?\.(?:png|jpe?g|webp)$/, "$1_product_card_v2_mobile_slider_639.webp");
+};
+
+// Map of game key -> { slug, path, title, giveaways (newest first) } for games free more than once.
+function gamePages(all) {
+  const byGame = new Map();
+  for (const g of all) {
+    if (!byGame.has(simple(g.title))) byGame.set(simple(g.title), []);
+    byGame.get(simple(g.title)).push(g);
+  }
+  const pages = new Map();
+  const slugs = new Set();
+  for (const [key, list] of byGame) {
+    if (list.length < 2) continue;
+    const giveaways = [...list].sort((a, b) => b.from.localeCompare(a.from));
+    let slug = slugify(giveaways[0].title) || key;
+    if (slugs.has(slug)) slug = `${slug}-${pages.size}`;
+    slugs.add(slug);
+    pages.set(key, { key, slug, path: `/game/${slug}`, title: giveaways[0].title, giveaways });
+  }
+  return pages;
+}
+const pageFor = (pages, g) => pages.get(simple(g.title));
+
+// What the game is, from whichever store's site has looked it up: Epic's are saved by page
+// address, Steam's by app id and GOG's by product id (or title, for old entries).
+function aboutGame(page, info) {
+  for (const g of page.giveaways) {
+    const entry =
+      g.store === "Epic" ? info.Epic?.[slugify(g.title)] :
+      g.store === "Steam" ? info.Steam?.[g.id] :
+      info.GOG?.[g.id || `title:${g.title.toLowerCase().replace(/[^a-z0-9]/g, "")}`];
+    if (entry?.description) return { ...entry, from: g.store === "Epic" ? (entry.source === "steam" ? "Steam" : "the Epic Games Store") : g.store };
+  }
+  const own = info.own?.[page.slug];
+  return own?.description ? { ...own, from: "Steam" } : null;
+}
+
+const tidy = (s = "") =>
+  s.replace(/<[^>]*>/g, " ").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+
+// Looks up on Steam, by app id, the games whose page has no description from the store sites,
+// and saves them in data/game-info.json by page address. Each game is looked up once; one
+// Steam doesn't have is tried again a month later. Never fails the build.
+async function fillInfo(all, info, now = Date.now()) {
+  const own = fs.existsSync(OWN_INFO) ? JSON.parse(fs.readFileSync(OWN_INFO, "utf8")) : {};
+  info.own = own;
+  let changed = false;
+  for (const page of all.values()) {
+    if (aboutGame(page, info)) continue;
+    const saved = own[page.slug];
+    if (saved && now - new Date(saved.checked).getTime() < 30 * DAY_MS) continue;
+    const appId = page.giveaways.find((g) => g.store === "Steam" && g.id)?.id;
+    if (!appId) continue;
+    let found = null;
+    try {
+      const res = await fetch(`https://store.steampowered.com/api/appdetails?appids=${appId}&cc=us&l=en`);
+      const data = res.ok ? (await res.json())[appId]?.data : null;
+      if (data?.short_description)
+        found = { description: tidy(data.short_description), developer: tidy((data.developers || []).join(", ")), publisher: tidy((data.publishers || []).join(", ")) };
+    } catch {
+      found = null;
+    }
+    own[page.slug] = found || { checked: new Date(now).toISOString().slice(0, 10) };
+    changed = true;
+  }
+  if (changed) {
+    const sorted = Object.fromEntries(Object.entries(own).sort(([a], [b]) => a.localeCompare(b)));
+    fs.mkdirSync(path.dirname(OWN_INFO), { recursive: true });
+    fs.writeFileSync(OWN_INFO, `${JSON.stringify(sorted, null, 2)}\n`);
+  }
+}
+
+// "4 giveaways on Epic, 1 on GOG and 2 free weekends on Steam"
+function tally(list) {
+  const parts = [];
+  for (const store of STORES) {
+    const keep = list.filter((g) => g.store === store && !g.weekend).length;
+    if (keep) parts.push(`${plural(keep, "giveaway", "giveaways")} on ${store}`);
+  }
+  const weekends = list.filter((g) => g.weekend).length;
+  if (weekends) parts.push(`${plural(weekends, "free weekend", "free weekends")} on Steam`);
+  return and(parts);
+}
+
+const kind = (g) => (g.weekend ? "a free weekend on Steam" : `a giveaway on ${g.store}`);
+
+function answer(page, name) {
+  const live = page.giveaways.filter((g) => g.live);
+  const notNow = `<strong>Not right now.</strong> ${name} has had ${tally(page.giveaways)}. The last was ${kind(page.giveaways[0])}, ${esc(dates(page.giveaways[0]))}.`;
+  if (!live.length) return `<p class="gp-answer">${notNow}</p>`;
+  const what = live.map((g) => (g.weekend ? "free to play on Steam this weekend (not to keep)" : `free to keep on ${g.store}`));
+  const until = live.find((g) => g.until)?.until;
+  const then = live.every((g) => g.weekend) ? "Play it before the weekend ends." : "Claim it before the offer ends and it's yours to keep.";
+  return `<p class="gp-answer"${until ? ` data-until="${new Date(until).toISOString()}"` : ""}><strong>Yes, it's ${and(what)} right now.</strong> ${then}</p>${until ? `
+      <p class="gp-answer" data-after hidden>${notNow}</p>` : ""}`;
+}
+
+function longestGap(list) {
+  let longest = 0;
+  for (let i = 1; i < list.length; i++) longest = Math.max(longest, new Date(list[i - 1].from) - new Date(list[i].to));
+  const months = Math.floor(longest / (30.44 * DAY_MS));
+  if (months >= 24) return `over ${Math.floor(months / 12)} years`;
+  return months >= 1 ? plural(months, "month", "months") : "";
+}
+
+const badge = (store) => `<span class="on" data-on="${store}">${store}</span>`;
+
+function dateRow(g) {
+  const what = [g.weekend ? "Free weekend" : "Free to keep", !g.weekend && g.price && `normally $${g.price.toFixed(2)}`].filter(Boolean).join(" · ");
+  return `
+          <li><span><strong>${esc(dates(g))}</strong><small>${esc(what)}</small></span>${badge(g.store)}</li>`;
+}
+
+function card(p, info) {
+  const name = clean(p.title);
+  const image = p.giveaways.find((g) => g.image)?.image;
+  const blurb = aboutGame(p, info)?.description;
+  const stores = STORES.filter((s) => p.giveaways.some((g) => g.store === s));
+  return `
+          <a class="gp-card" href="${p.path}">
+            <span class="gp-pic" aria-hidden="true">${esc((name.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase())}${image ? `<img src="${esc(picture(image))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>
+            <span class="gp-body">
+              <strong>${esc(name)}</strong>${blurb ? `
+              <span class="gp-blurb">${esc(blurb)}</span>` : ""}
+              <small>Free ${times(p.giveaways.length)} on ${and(stores)} · last ${monthYear(p.giveaways[0].from)}</small>
+            </span>
+          </a>`;
+}
+
+const HEAD = `<style>
+      .gp { max-width: 640px; }
+      .gp-answer { margin: 0 0 12px; color: #d5dce6; font-size: 18px; }
+      .gp-answer strong { color: #fff; }
+      .gp-hero { display: block; width: 100%; aspect-ratio: 460 / 215; margin: 20px 0 12px; border-radius: 10px; background: #131b2e; object-fit: cover; }
+      .gp-by { margin: 6px 0 0; font-size: 14px; color: #8593ab; }
+      .gp h2 { margin: 36px 0 12px; font-size: 20px; }
+      .gp p + p { margin-top: 8px; }
+      .gp-dates { list-style: none; overflow: hidden; border: 1px solid #1f2a44; border-radius: 12px; background: #131b2e; }
+      .gp-dates li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+      .gp-dates li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+      .gp-dates strong, .gp-dates small { display: block; }
+      .gp-dates small { font-size: 14px; }
+      .gp-stores { list-style: none; }
+      .gp-stores li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 0; }
+      .gp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+      .gp-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #1f2a44; border-radius: 10px; background: #131b2e; color: inherit; text-decoration: none; transition: border-color 0.15s, background-color 0.15s; }
+      .gp-card:hover { border-color: #6ea8ff; background: #17223a; }
+      .gp-pic { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 460 / 215; background: #17223a; color: #8593ab; font-size: 24px; font-weight: 700; }
+      .gp-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .gp-body { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 12px 14px 14px; }
+      .gp-body strong { line-height: 1.3; }
+      .gp-card:hover strong { color: #6ea8ff; }
+      .gp-blurb { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+      .gp-body small { margin-top: auto; padding-top: 6px; font-size: 13px; color: #8593ab; }
+    </style>`;
+
+// When a "yes" is past its end, show the "not right now" answer instead: the site is rebuilt
+// every 30 minutes, not the moment an offer ends.
+const SCRIPT = `
+    <script>
+      var yes = document.querySelector("[data-until]");
+      var after = document.querySelector("[data-after]");
+      if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+    </script>`;
+
+// data.gamePages (from build.js), data.info (the three repos' game-info.json) and
+// data.storePages (the game page addresses each store's site lists in its sitemap).
+function pages({ gamePages: all, info, storePages }) {
+  const byNewest = [...all.values()].sort((a, b) => b.giveaways[0].from.localeCompare(a.giveaways[0].from) || a.slug.localeCompare(b.slug));
+  return byNewest.map((page, at) => {
+    const name = clean(page.title);
+    const n = page.giveaways.length;
+    const stores = STORES.filter((s) => page.giveaways.some((g) => g.store === s));
+    const about = aboutGame(page, info);
+    const image = page.giveaways.find((g) => g.image)?.image;
+    const gap = longestGap(page.giveaways);
+    const others = [...byNewest.slice(at + 1), ...byNewest.slice(0, at)].slice(0, OTHERS);
+    const by = about ? and([about.developer && `By ${about.developer}`, about.publisher && about.publisher !== about.developer && `published by ${about.publisher}`].filter(Boolean)) : "";
+    // Per store: its page for the game on that store's own newsletter site if there is one, and the store.
+    const links = stores.map((store) => {
+      const latest = page.giveaways.find((g) => g.store === store);
+      const own = [...new Set(page.giveaways.filter((g) => g.store === store).map((g) => `${STORE_SITE[store]}/game/${slugify(g.title)}`))].find((u) => storePages.has(u));
+      return `
+          <li>${badge(store)} ${own ? `<a href="${own}">Every time ${esc(name)} was free on ${store}</a>` : ""}${own && latest.url ? " · " : ""}${latest.url ? `<a href="${esc(latest.url)}" target="_blank" rel="noopener">${store === "Epic" ? "Epic Games Store" : store} page</a>` : ""}</li>`;
+    });
+    return {
+      slug: page.path.slice(1),
+      name: name,
+      game: true,
+      modified: page.giveaways[0].from.slice(0, 10),
+      title: `Is ${name} Free? Every Time It Was Free on ${and(stores)}`,
+      description: `${name} has had ${tally(page.giveaways)}: ${page.giveaways.slice(0, 3).map(dates).join("; ")}${n > 3 ? " and more" : ""}. Whether it's free now, and every date it was free.`,
+      about: { "@type": "VideoGame", name, ...(about?.description && { description: about.description }), ...(about?.developer && { author: { "@type": "Organization", name: about.developer } }), ...(about?.publisher && { publisher: { "@type": "Organization", name: about.publisher } }) },
+      head: HEAD,
+      script: SCRIPT,
+      body: `<div class="gp">
+        <h1>Is ${esc(name)} free?</h1>
+        ${answer(page, esc(name))}
+        ${image ? `<img class="gp-hero" src="${esc(picture(image))}" alt="${esc(name)}" decoding="async" onerror="this.remove()">` : ""}
+        ${about ? `<p>${esc(about.description)}</p>
+        <p class="gp-by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}Description from ${about.from}.</p>` : ""}
+
+        <h2>Every time ${esc(name)} was free</h2>
+        <ul class="gp-dates">${page.giveaways.map(dateRow).join("")}
+        </ul>
+
+        <h2>On each store</h2>
+        <ul class="gp-stores">${links.join("")}
+        </ul>
+
+        <h2>Will it be free again?</h2>
+        <p>No store says which games it will give away again, or when. ${esc(name)} has been free ${times(n)}${gap ? `, and the longest wait between two of those was ${gap}` : ""}.${page.giveaways.some((g) => g.weekend) ? " Games with a free weekend on Steam often get another, usually alongside a sale or an update." : ""}</p>
+
+        <h2>More games that were free more than once</h2>
+        <div class="gp-grid">${others.map((p) => card(p, info)).join("")}
+        </div>
+        <p style="margin-top: 16px"><a href="/free-games">See every free game</a></p>
+      </div>`,
+    };
+  });
+}
+
+module.exports = { gamePages, pageFor, pages, fillInfo, slugify };

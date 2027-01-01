@@ -9,6 +9,7 @@ const { PAGES, DAY_MS } = require("./pages");
 const { searchIndex } = require("./gamelist");
 const { ready } = require("./config");
 const { fromGamerPower, API: GAMERPOWER_API } = require("./gamerpower");
+const games = require("./gamepages");
 
 // Normal US prices (looked up on Steam and GOG on Dec 18, 2026) for giveaways that have none in the data.
 const PRICES = require("./prices.json");
@@ -27,6 +28,14 @@ const SOURCES = {
   // Other stores' giveaways and free DLC. GamerPower's API is free with a link back to them
   // (https://www.gamerpower.com/api-read), which the free games page shows.
   gamerpower: GAMERPOWER_API,
+  // What each game is (description, developer), for the game pages, and the game pages each
+  // store's site has, to link to. Optional: without them the pages are built without those.
+  epicInfo: `${RAW}/epicfreegamesmail/master/free-games/game-info.json`,
+  steamInfo: `${RAW}/steamfreegamesmail/master/data/game-info.json`,
+  gogInfo: `${RAW}/gogfreegamesmail/master/data/game-info.json`,
+  epicSitemap: `${RAW}/epicfreegamesmail/master/sitemap.xml`,
+  steamSitemap: `${RAW}/steamfreegamesmail/master/docs/sitemap.xml`,
+  gogSitemap: `${RAW}/gogfreegamesmail/master/docs/sitemap.xml`,
 };
 
 // raw.githubusercontent.com now and then answers 503 or drops the connection for a moment, so
@@ -37,7 +46,7 @@ async function read(id) {
     let problem;
     try {
       const res = await fetch(SOURCES[id]);
-      if (res.ok) return await res.json();
+      if (res.ok) return SOURCES[id].endsWith(".xml") ? await res.text() : await res.json();
       problem = `HTTP ${res.status}`;
       if (res.status < 500 && res.status !== 429) tries = TRIES;
     } catch (err) {
@@ -67,7 +76,7 @@ const fromChecks = (store, games, now) =>
   games
     .filter((g) => g.kind !== "demo")
     .map((g) => ({
-      store, title: g.title, url: g.url, image: g.image, weekend: g.kind === "weekend",
+      store, id: g.appId || g.productId || null, title: g.title, url: g.url, image: g.image, weekend: g.kind === "weekend",
       price: /^\$\d/.test(g.price) ? Number(g.price.replace(/[$,]/g, "")) : PRICES[g.title] || null,
       until: g.endsAt, from: g.firstSeen, to: g.lastSeen,
       live: g.lastSeen >= dayOf(now - DAY_MS) && (!g.endsAt || g.endsAt > now),
@@ -132,11 +141,22 @@ async function main() {
     console.warn(`::warning::${err.message}. Building without the other giveaways.`);
     return [];
   });
+  const optional = (id, empty) =>
+    read(id).catch((err) => {
+      console.warn(`::warning::${err.message}. Building the game pages without it.`);
+      return empty;
+    });
+  const [epicInfo, steamInfo, gogInfo, ...sitemaps] = await Promise.all([
+    ...["epicInfo", "steamInfo", "gogInfo"].map((id) => optional(id, {})),
+    ...["epicSitemap", "steamSitemap", "gogSitemap"].map((id) => optional(id, "")),
+  ]);
   const live = { epic: liveOf(epic), steam: liveOf(steam), gog: liveOf(gog) };
   const data = {
     live,
     other: fromGamerPower(gamerpower, [...live.epic, ...live.steam, ...live.gog], now),
     all: [...epic, ...steam, ...fromChecks("Steam", steamWeekends, now), ...gog],
+    info: { Epic: epicInfo, Steam: steamInfo, GOG: gogInfo },
+    storePages: new Set(sitemaps.flatMap((xml) => [...xml.matchAll(/<loc>([^<]*\/game\/[^<]*)<\/loc>/g)].map((m) => m[1]))),
     stats: epicStats(epic, now),
     given: giveaways([...epic, ...steam, ...gog], now),
     holiday: lastHoliday(epic, now),
@@ -144,13 +164,17 @@ async function main() {
 
   // For the sitemap: the pages that list games last changed when the newest game appeared.
   const newest = [...epic, ...steam, ...gog].map((g) => g.from.slice(0, 10)).sort().pop();
-  const pages = PAGES.flatMap((page) => page(data));
+  // Past giveaways of a game with its own page link there in the lists; live ones link to the store.
+  data.gamePages = games.gamePages(data.all);
+  for (const g of data.all) if (!g.live && games.pageFor(data.gamePages, g)) g.page = games.pageFor(data.gamePages, g).path;
+  await games.fillInfo(data.gamePages, data.info, now);
+  const pages = [...PAGES.flatMap((page) => page(data)), ...games.pages(data)];
   for (const p of pages) if (["", "free-games"].includes(p.slug)) p.modified = newest;
   const listed = pages.filter((p) => !p.noindex);
   const files = pages.map((p) => [`${p.slug || "index"}.html`, layout(p, pages)]);
   files.push(["sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${listed.map((p) => `  <url><loc>${urlOf(p)}</loc>${["", "free-games"].includes(p.slug) ? `<lastmod>${newest}</lastmod>` : ""}</url>`).join("\n")}
+${listed.map((p) => `  <url><loc>${urlOf(p)}</loc>${["", "free-games"].includes(p.slug) ? `<lastmod>${newest}</lastmod>` : p.game ? `<lastmod>${p.modified}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>
 `]);
   files.push(["games-index.json", searchIndex(data.all)]);
@@ -160,7 +184,7 @@ ${listed.map((p) => `  <url><loc>${urlOf(p)}</loc>${["", "free-games"].includes(
 
 ## Pages
 
-${listed.filter((p) => !p.year).map((p) => `- [${p.name}](${urlOf(p)}): ${p.description}`).join("\n")}
+${listed.filter((p) => !p.year && !p.game).map((p) => `- [${p.name}](${urlOf(p)}): ${p.description}`).join("\n")}
 
 ## Newsletters
 
@@ -168,6 +192,10 @@ ${listed.filter((p) => !p.year).map((p) => `- [${p.name}](${urlOf(p)}): ${p.desc
 - [Steam Free Games Mail](https://steamfreegamesmail.com/llms.txt)
 - [GOG Free Games Mail](https://gogfreegamesmail.com/llms.txt)
 `]);
+  // Game pages of games that no longer have one are removed.
+  fs.mkdirSync(path.join(DOCS, "game"), { recursive: true });
+  const written = new Set(files.map(([name]) => name));
+  for (const file of fs.readdirSync(path.join(DOCS, "game"))) if (!written.has(`game/${file}`)) fs.unlinkSync(path.join(DOCS, "game", file));
   for (const [name, content] of files) fs.writeFileSync(path.join(DOCS, name), content);
   console.log(`Built ${pages.length} pages`);
   if (!ready) console.warn("The signup form only works on localhost: set config.js before launch");

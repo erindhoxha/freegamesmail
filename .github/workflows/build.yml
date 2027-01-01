@@ -25,13 +25,13 @@ jobs:
       - run: node build.js
       - name: Commit if the list changed
         run: |
-          if git diff --quiet -- docs; then
+          if git diff --quiet -- docs && git diff --quiet -- data/game-info.json; then
             echo "Nothing changed"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs
+          git add docs data/game-info.json
           git commit -m "Update free games"
           git pull --rebase --autostash
           git push
