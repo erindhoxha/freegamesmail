@@ -7,6 +7,7 @@ const { esc } = require("./layout");
 const { browser, yearPages, SCRIPT } = require("./gamelist");
 const { SIGNUP_API, TURNSTILE_SITE_KEY, SUBSCRIBERS } = require("./config");
 const { OWN_STORES } = require("./gamerpower");
+const { liveSummary, liveItemList, topLinks } = require("./gamepages");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -128,11 +129,17 @@ const CHOICES = [
 const choice = (c) => `
               <label class="option"><input type="checkbox" name="store" value="${c.id}" data-name="${c.label || c.name}"${c.on ? " checked" : ""} /><span class="check" aria-hidden="true"></span>${c.icon}<strong>${c.name}</strong><small>${c.when}</small></label>`;
 
-function home({ live, given, other }) {
+// The home and free games pages' descriptions name what's free now (gamepages.js), so search
+// results show it, and their structured data lists those games as $0 offers.
+function home({ live, given, other, gamePages }) {
+  const now = liveSummary(live);
   return {
     slug: "", name: "Home",
     title: "Free PC Games by Email: Epic, Steam, GOG and More | Free Games Mail",
-    description: "See which PC games are free right now on Epic, Steam, GOG, itch.io and more, and get an email when new ones drop. Pick the newsletters you want. Free, no spam.",
+    description: now
+      ? `${now} See what's free on Epic, Steam, GOG and more, and get an email when new ones drop.`
+      : "See which PC games are free right now on Epic, Steam, GOG, itch.io and more, and get an email when new ones drop. Pick the newsletters you want. Free, no spam.",
+    itemList: liveItemList(live),
     body: `<div class="intro">
         <h1>Free PC games on Epic, Steam, GOG and more</h1>
         <p>Epic, Steam and GOG give away paid games, and so do itch.io, IndieGala and other stores. Free Games Mail emails you when they do. Pick what you want: each is its own newsletter, so you can leave one and keep the others.</p>
@@ -204,7 +211,8 @@ function home({ live, given, other }) {
           <li>Click the link in the email we send you, to confirm it's your address. Check spam if it isn't there.</li>
           <li>Get an email when that store has a free game, with a link to claim it.</li>
         </ol>
-      </section>`,
+      </section>
+      ${topLinks(gamePages)}`,
     faq: [
       ["Can I change which stores I get later?", "Yes. To drop one, use the unsubscribe link in that newsletter: the others keep coming. To add one, sign up again with that store selected and confirm it by email."],
       ["Do I keep the games?", `Yes, if you claim them while they're free. Steam's free weekends are the exception: you can play for a few days, but the game isn't yours to keep. <a href="/free-to-keep-vs-free-weekend">What the difference means</a>.`],
@@ -278,10 +286,14 @@ const otherSections = ({ games, loot }) =>
       </section>` : "");
 
 function freeGames({ live, all, other }) {
+  const now = liveSummary(live);
   return {
     slug: "free-games", name: "Free games right now",
     title: "Free PC Games Right Now: Today's Epic, Steam and GOG Giveaways",
-    description: "Every paid PC game that's free today on the Epic Games Store, Steam and GOG, plus itch.io, IndieGala and free DLC, and every past giveaway by year.",
+    description: now
+      ? `${now} Every paid PC game free today on Epic, Steam and GOG, and every past giveaway by year.`
+      : "Every paid PC game that's free today on the Epic Games Store, Steam and GOG, plus itch.io, IndieGala and free DLC, and every past giveaway by year.",
+    itemList: liveItemList(live),
     script: SCRIPT + SHARE_SCRIPT,
     body: `<div class="intro">
         <h1>Free PC games right now</h1>

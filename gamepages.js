@@ -272,4 +272,60 @@ function pages({ gamePages: all, info, storePages }) {
   });
 }
 
-module.exports = { gamePages, pageFor, pages, fillInfo, slugify };
+// ---- The home and free games pages -------------------------------------------------------
+
+// "Free right now: PAYDAY 3 on Epic and Anna's Quest on GOG." Games to keep only (free weekends
+// aren't yours to keep), at most three, or "" when nothing is free.
+function liveSummary(live) {
+  const keep = [...live.epic, ...live.steam, ...live.gog].filter((g) => !g.weekend);
+  if (!keep.length) return "";
+  const named = keep.slice(0, 3).map((g) => `${clean(g.title)} on ${g.store}`);
+  return `Free to keep right now: ${and(named)}${keep.length > 3 ? ` and ${keep.length - 3} more` : ""}.`;
+}
+
+// Structured data for the games free to keep right now: each a $0 offer, with when it ends.
+function liveItemList(live) {
+  const keep = [...live.epic, ...live.steam, ...live.gog].filter((g) => !g.weekend && g.url);
+  if (!keep.length) return null;
+  return {
+    "@type": "ItemList",
+    name: "PC games free to keep right now",
+    numberOfItems: keep.length,
+    itemListElement: keep.map((g, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "VideoGame",
+        name: clean(g.title),
+        url: g.url,
+        ...(g.image && { image: picture(g.image) }),
+        gamePlatform: "PC",
+        offers: {
+          "@type": "Offer",
+          price: "0.00",
+          priceCurrency: "USD",
+          url: g.url,
+          availability: "https://schema.org/InStock",
+          validFrom: new Date(g.from).toISOString(),
+          ...(g.until && { validThrough: new Date(g.until).toISOString() }),
+        },
+      },
+    })),
+  };
+}
+
+// On the home page: links to the pages of the games free most often, so search engines reach them.
+function topLinks(all, n = 8) {
+  const top = [...all.values()]
+    .sort((a, b) => b.giveaways.length - a.giveaways.length || b.giveaways[0].from.localeCompare(a.giveaways[0].from))
+    .slice(0, n);
+  return `<section class="text">
+        <h2>Free more than once</h2>
+        <p>Some games come back again and again. Each page has every date it was free, on every store.</p>
+        <ul>${top.map((p) => `
+          <li><a href="${p.path}">${esc(clean(p.title))}</a>: ${esc(tally(p.giveaways))}</li>`).join("")}
+        </ul>
+      </section>`;
+}
+
+module.exports = { gamePages, pageFor, pages, fillInfo, slugify, liveSummary, liveItemList, topLinks };

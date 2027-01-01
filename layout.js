@@ -42,6 +42,7 @@ function structuredData(page) {
       "@type": "BreadcrumbList",
       itemListElement: [["Home", `${SITE}/`], ...trail].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
     });
+  if (page.itemList) graph.push(page.itemList);
   if (page.faq)
     graph.push({
       "@type": "FAQPage",
