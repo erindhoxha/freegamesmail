@@ -122,15 +122,17 @@ async function fillInfo(all, info, now = Date.now()) {
   }
 }
 
-// "4 giveaways on Epic, 1 on GOG and 2 free weekends on Steam"
+// "4 giveaways on Epic and 2 on GOG", "1 giveaway and 8 free weekends on Steam", or with both,
+// "2 giveaways on Epic, plus 1 giveaway and 5 free weekends on Steam"
 function tally(list) {
   const parts = [];
   for (const store of STORES) {
     const keep = list.filter((g) => g.store === store && !g.weekend).length;
-    if (keep) parts.push(`${plural(keep, "giveaway", "giveaways")} on ${store}`);
+    const weekends = list.filter((g) => g.store === store && g.weekend).length;
+    const what = [keep && plural(keep, "giveaway", "giveaways"), weekends && plural(weekends, "free weekend", "free weekends")].filter(Boolean);
+    if (what.length) parts.push(`${and(what)} on ${store}`);
   }
-  const weekends = list.filter((g) => g.weekend).length;
-  if (weekends) parts.push(`${plural(weekends, "free weekend", "free weekends")} on Steam`);
+  if (parts.length > 1 && parts.some((p) => p.includes(" and "))) return `${parts.slice(0, -1).join(", ")}, plus ${parts[parts.length - 1]}`;
   return and(parts);
 }
 
