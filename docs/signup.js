@@ -1,12 +1,15 @@
 // The signup form on the home page and the buttons on /confirm, /unsubscribe and /rejoin. All talk to worker/index.js.
 (function () {
+  // Pages in other languages hand over their words (layout.js); English is the default.
+  var W = window.FGM_WORDS || {};
+  function say(key, english) { return W[key] || english; }
   async function send(url, data) {
     try {
       var res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       var body = await res.json();
       return { ok: res.ok, message: body.message, stores: body.stores };
     } catch (err) {
-      return { ok: false, message: "We couldn't reach the signup service. Check your connection, or try without your ad blocker." };
+      return { ok: false, message: say("unreachable", "We couldn't reach the signup service. Check your connection, or try without your ad blocker.") };
     }
   }
 
@@ -49,22 +52,23 @@
     var busy = false;
     // Says which emails you'll get. With no store selected, the form is off until you select one.
     var showPicked = function () {
-      var names = boxes.filter(function (box) { return box.checked; }).map(function (box) { return box.dataset.name; });
+      var picks = boxes.filter(function (box) { return box.checked; });
+      var names = picks.map(function (box) { return box.dataset.name; });
       var picked = document.getElementById("picked");
       email.disabled = !names.length;
-      email.placeholder = names.length ? placeholder : "Pick a newsletter first";
+      email.placeholder = names.length ? placeholder : say("pickFirst", "Pick a newsletter first");
       button.disabled = busy || !names.length;
       picked.classList.toggle("warn", !names.length);
       if (names.length) {
-        picked.textContent = "You'll get emails for ";
+        picked.textContent = say("youllGet", "You'll get emails for ");
         names.forEach(function (name, i) {
           var store = document.createElement("span"); // style.css adds the logo
           store.dataset.on = name;
-          store.textContent = name;
-          picked.append(i === 0 ? "" : i === names.length - 1 ? " and " : ", ", store);
+          store.textContent = picks[i].dataset.label || name;
+          picked.append(i === 0 ? "" : i === names.length - 1 ? say("and", " and ") : ", ", store);
         });
         picked.append(".");
-      } else picked.textContent = "Pick at least one newsletter to sign up.";
+      } else picked.textContent = say("pickOne", "Pick at least one newsletter to sign up.");
       status.textContent = "";
     };
     boxes.forEach(function (box) { box.addEventListener("change", showPicked); });
@@ -75,12 +79,12 @@
       var data = new FormData(form);
       var stores = data.getAll("store");
       var turnstile = data.get("cf-turnstile-response");
-      if (!stores.length) return void (status.textContent = "Pick at least one newsletter.");
+      if (!stores.length) return void (status.textContent = say("pickAtLeast", "Pick at least one newsletter."));
       if (!turnstile)
         return void (status.textContent = window.turnstile
-          ? "The spam check is still running. Try again in a few seconds."
-          : "The spam check didn't load, probably because of an ad blocker. Turn it off for this site and reload.");
-      var endBusy = showBusy(button, "Signing up...");
+          ? say("spamRunning", "The spam check is still running. Try again in a few seconds.")
+          : say("spamBlocked", "The spam check didn't load, probably because of an ad blocker. Turn it off for this site and reload."));
+      var endBusy = showBusy(button, say("signingUp", "Signing up..."));
       busy = true;
       status.textContent = "";
       var result = await send(form.action, { email: data.get("email"), stores: stores, turnstile: turnstile });

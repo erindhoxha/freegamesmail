@@ -8,6 +8,7 @@
 const fs = require("fs");
 const path = require("path");
 const { esc } = require("./layout");
+const i18n = require("./i18n");
 
 const OWN_INFO = path.join(__dirname, "data", "game-info.json");
 
@@ -124,16 +125,17 @@ async function fillInfo(all, info, now = Date.now()) {
 
 // "4 giveaways on Epic and 2 on GOG", "1 giveaway and 8 free weekends on Steam", or with both,
 // "2 giveaways on Epic, plus 1 giveaway and 5 free weekends on Steam"
-function tally(list) {
+function tally(list, lang = "en") {
+  const t = i18n.LANGS[lang];
   const parts = [];
   for (const store of STORES) {
     const keep = list.filter((g) => g.store === store && !g.weekend).length;
     const weekends = list.filter((g) => g.store === store && g.weekend).length;
-    const what = [keep && plural(keep, "giveaway", "giveaways"), weekends && plural(weekends, "free weekend", "free weekends")].filter(Boolean);
-    if (what.length) parts.push(`${and(what)} on ${store}`);
+    const what = [keep && t.keeps(keep), weekends && t.weekendsN(weekends)].filter(Boolean);
+    if (what.length) parts.push(t.onStore(i18n.and(what, t.and), store));
   }
-  if (parts.length > 1 && parts.some((p) => p.includes(" and "))) return `${parts.slice(0, -1).join(", ")}, plus ${parts[parts.length - 1]}`;
-  return and(parts);
+  if (parts.length > 1 && parts.some((p) => p.includes(` ${t.and} `))) return `${parts.slice(0, -1).join(", ")}, ${t.plus} ${parts[parts.length - 1]}`;
+  return i18n.and(parts, t.and);
 }
 
 const kind = (g) => (g.weekend ? "a free weekend on Steam" : `a giveaway on ${g.store}`);
@@ -278,20 +280,21 @@ function pages({ gamePages: all, info, storePages }) {
 
 // "Free right now: PAYDAY 3 on Epic and Anna's Quest on GOG." Games to keep only (free weekends
 // aren't yours to keep), at most three, or "" when nothing is free.
-function liveSummary(live) {
+function liveSummary(live, lang = "en") {
+  const t = i18n.LANGS[lang];
   const keep = [...live.epic, ...live.steam, ...live.gog].filter((g) => !g.weekend);
   if (!keep.length) return "";
-  const named = keep.slice(0, 3).map((g) => `${clean(g.title)} on ${g.store}`);
-  return `Free to keep right now: ${and(named)}${keep.length > 3 ? ` and ${keep.length - 3} more` : ""}.`;
+  const named = keep.slice(0, 3).map((g) => t.onStore(clean(g.title), g.store));
+  return t.liveNow(i18n.and(named, t.and), keep.length > 3 ? keep.length - 3 : 0);
 }
 
 // Structured data for the games free to keep right now: each a $0 offer, with when it ends.
-function liveItemList(live) {
+function liveItemList(live, lang = "en") {
   const keep = [...live.epic, ...live.steam, ...live.gog].filter((g) => !g.weekend && g.url);
   if (!keep.length) return null;
   return {
     "@type": "ItemList",
-    name: "PC games free to keep right now",
+    name: i18n.LANGS[lang].listName,
     numberOfItems: keep.length,
     itemListElement: keep.map((g, i) => ({
       "@type": "ListItem",
@@ -317,15 +320,16 @@ function liveItemList(live) {
 }
 
 // On the home page: links to the pages of the games free most often, so search engines reach them.
-function topLinks(all, n = 8) {
+function topLinks(all, n = 8, lang = "en") {
+  const t = i18n.LANGS[lang];
   const top = [...all.values()]
     .sort((a, b) => b.giveaways.length - a.giveaways.length || b.giveaways[0].from.localeCompare(a.giveaways[0].from))
     .slice(0, n);
   return `<section class="text">
-        <h2>Free more than once</h2>
-        <p>Some games come back again and again. Each page has every date it was free, on every store.</p>
+        <h2>${esc(t.topTitle)}</h2>
+        <p>${esc(t.topText)}</p>
         <ul>${top.map((p) => `
-          <li><a href="${p.path}">${esc(clean(p.title))}</a>: ${esc(tally(p.giveaways))}</li>`).join("")}
+          <li><a href="${p.path}"${lang === "en" ? "" : ' hreflang="en"'}>${t.dir === "rtl" ? `<bdi>${esc(clean(p.title))}</bdi>` : esc(clean(p.title))}</a>: ${esc(tally(p.giveaways, lang))}</li>`).join("")}
         </ul>
       </section>`;
 }

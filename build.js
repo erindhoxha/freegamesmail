@@ -5,7 +5,8 @@
 const fs = require("fs");
 const path = require("path");
 const { layout, urlOf } = require("./layout");
-const { PAGES, DAY_MS } = require("./pages");
+const { PAGES, TRANSLATED, DAY_MS } = require("./pages");
+const i18n = require("./i18n");
 const { searchIndex } = require("./gamelist");
 const { ready } = require("./config");
 const { fromGamerPower, API: GAMERPOWER_API } = require("./gamerpower");
@@ -168,13 +169,15 @@ async function main() {
   data.gamePages = games.gamePages(data.all);
   for (const g of data.all) if (!g.live && games.pageFor(data.gamePages, g)) g.page = games.pageFor(data.gamePages, g).path;
   await games.fillInfo(data.gamePages, data.info, now);
-  const pages = [...PAGES.flatMap((page) => page(data)), ...games.pages(data)];
-  for (const p of pages) if (["", "free-games"].includes(p.slug)) p.modified = newest;
+  const translated = i18n.CODES.filter((c) => c !== "en").flatMap((lang) => TRANSLATED(data, lang));
+  const pages = [...PAGES.flatMap((page) => page(data)), ...translated, ...games.pages(data)];
+  for (const p of pages) if (["/", "/free-games"].includes(p.path)) p.modified = newest;
   const listed = pages.filter((p) => !p.noindex);
-  const files = pages.map((p) => [`${p.slug || "index"}.html`, layout(p, pages)]);
+  // A home page in another language is es/index.html, so it's at /es/.
+  const files = pages.map((p) => [p.home && p.slug ? `${p.slug}/index.html` : `${p.slug || "index"}.html`, layout(p, pages)]);
   files.push(["sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${listed.map((p) => `  <url><loc>${urlOf(p)}</loc>${["", "free-games"].includes(p.slug) ? `<lastmod>${newest}</lastmod>` : p.game ? `<lastmod>${p.modified}</lastmod>` : ""}</url>`).join("\n")}
+${listed.map((p) => `  <url><loc>${urlOf(p)}</loc>${["/", "/free-games"].includes(p.path) ? `<lastmod>${newest}</lastmod>` : p.game ? `<lastmod>${p.modified}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>
 `]);
   files.push(["games-index.json", searchIndex(data.all)]);
@@ -184,7 +187,7 @@ ${listed.map((p) => `  <url><loc>${urlOf(p)}</loc>${["", "free-games"].includes(
 
 ## Pages
 
-${listed.filter((p) => !p.year && !p.game).map((p) => `- [${p.name}](${urlOf(p)}): ${p.description}`).join("\n")}
+${listed.filter((p) => !p.year && !p.game && (!p.lang || p.lang === "en")).map((p) => `- [${p.name}](${urlOf(p)}): ${p.description}`).join("\n")}
 
 ## Newsletters
 
@@ -196,6 +199,7 @@ ${listed.filter((p) => !p.year && !p.game).map((p) => `- [${p.name}](${urlOf(p)}
   fs.mkdirSync(path.join(DOCS, "game"), { recursive: true });
   const written = new Set(files.map(([name]) => name));
   for (const file of fs.readdirSync(path.join(DOCS, "game"))) if (!written.has(`game/${file}`)) fs.unlinkSync(path.join(DOCS, "game", file));
+  for (const code of i18n.CODES.filter((c) => c !== "en")) fs.mkdirSync(path.join(DOCS, i18n.LANGS[code].prefix.slice(1)), { recursive: true });
   for (const [name, content] of files) fs.writeFileSync(path.join(DOCS, name), content);
   console.log(`Built ${pages.length} pages`);
   if (!ready) console.warn("The signup form only works on localhost: set config.js before launch");

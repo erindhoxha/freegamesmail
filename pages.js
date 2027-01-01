@@ -8,6 +8,7 @@ const { browser, yearPages, SCRIPT } = require("./gamelist");
 const { SIGNUP_API, TURNSTILE_SITE_KEY, SUBSCRIBERS } = require("./config");
 const { OWN_STORES } = require("./gamerpower");
 const { liveSummary, liveItemList, topLinks } = require("./gamepages");
+const i18n = require("./i18n");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -51,59 +52,61 @@ const logo = (s) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="t
 // For the stores Simple Icons has no logo for, and "Any other game".
 const GIFT = '<path d="M5 11h6v9H5zm8 0h6v9h-6zM3 7h8v3H3zm10 0h8v3h-8zm-1 0c-1-3-5-4-5-1.5C7 7 12 7 12 7zm0 0c1-3 5-4 5-1.5C17 7 12 7 12 7z"/>';
 
+// Words for the pages in other languages (i18n.js); English is the same words as before.
+const T = (lang) => i18n.LANGS[lang];
+const dayIn = (date, lang) => (lang === "en" ? day(date) : i18n.dayIn(lang, date));
+const whenIn = (date, lang) => (lang === "en" ? when(date) : i18n.whenIn(lang, date));
+const usd = (n, lang) => (lang === "en" ? `$${n.toFixed(2)}` : i18n.moneyIn(lang, n));
+const arrow = (lang) => (T(lang).dir === "rtl" ? "&larr;" : "&rarr;");
+const gameTitle = (g, lang) => (T(lang).dir === "rtl" ? `<bdi>${esc(g.title)}</bdi>` : esc(g.title));
+
 // In the corner of a free game. What it sends; docs/share.js opens the share menu.
-function shareButton(g) {
-  const text = `${g.title} is free to ${g.weekend ? "play" : "keep"} on ${g.store === "Epic" ? "the Epic Games Store" : g.store} ${g.until ? `until ${day(g.until)}` : "right now"}.`;
-  return `<button type="button" data-share="${esc(text)}" data-url="https://freegamesmail.com/free-games?utm_source=share" aria-label="Share ${esc(g.title)}" hidden></button>`;
+function shareButton(g, lang = "en") {
+  const text = T(lang).share(g.title, g.weekend, g.store, g.until ? dayIn(g.until, lang) : "");
+  return `<button type="button" data-share="${esc(text)}" data-url="https://freegamesmail.com${T(lang).prefix}/free-games?utm_source=share" aria-label="Share ${esc(g.title)}" hidden></button>`;
 }
 
 // detail: HTML. share: adds the Share button.
-function row(g, detail, share, after = "") {
+function row(g, detail, share, after = "", lang = "en") {
   const image = g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : "";
-  const text = `<span class="thumb">${image}</span><span><strong>${esc(g.title)}</strong><small>${detail}</small>${after}</span>`;
+  const text = `<span class="thumb">${image}</span><span><strong>${gameTitle(g, lang)}</strong><small>${detail}</small>${after}</span>`;
   return `
-            <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${text}</a>` : `<div>${text}</div>`}${share ? shareButton(g) : ""}</li>`;
+            <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${text}</a>` : `<div>${text}</div>`}${share ? shareButton(g, lang) : ""}</li>`;
 }
 // A game as a large picture with its name below, for the list page and the home page's cards.
 // Near the top of both, so it loads straight away: it's usually the page's largest picture.
-const tile = (g) => `
-          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" fetchpriority="high" onerror="this.remove()" />` : ""}</span><strong>${esc(g.title)}</strong><small class="price">${liveDetail(g)}</small>${liveClaim(g)}</a>${shareButton(g)}</li>`;
+const tile = (g, lang = "en") => `
+          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" fetchpriority="high" onerror="this.remove()" />` : ""}</span><strong>${gameTitle(g, lang)}</strong><small class="price">${liveDetail(g, lang)}</small>${liveClaim(g, lang)}</a>${shareButton(g, lang)}</li>`;
 // "$27.99 FREE Claim by Dec 27, 5 PM GMT", with the normal price struck out. A free weekend isn't
 // yours to keep, so it shows no price. docs/times.js changes the time to the visitor's own time zone.
-const liveDetail = (g) => {
-  const time = g.until ? ` <time datetime="${new Date(g.until).toISOString()}" data-local>${when(g.until)}</time>` : "";
+const liveDetail = (g, lang = "en") => {
+  const t = T(lang);
+  const time = g.until ? ` <time datetime="${new Date(g.until).toISOString()}" data-local>${whenIn(g.until, lang)}</time>` : "";
   return g.weekend
-    ? `<em class="free">Free weekend</em><span>${time ? `Play until${time}` : "Play for free"}</span>`
-    : `${g.price ? `<s>$${g.price.toFixed(2)}</s> ` : ""}<em class="free">Free</em><span>${time ? `Claim by${time}` : "Yours to keep"}</span>`;
+    ? `<em class="free">${esc(t.freeWeekend)}</em><span>${time ? t.playUntil(time) : esc(t.playFree)}</span>`
+    : `${g.price ? `<s>${usd(g.price, lang)}</s> ` : ""}<em class="free">${esc(t.free)}</em><span>${time ? t.claimBy(time) : esc(t.yoursToKeep)}</span>`;
 };
-const liveClaim = (g) => `<span class="claim">${g.weekend ? "Play free" : "Claim"} on ${esc(g.store)} <span aria-hidden="true">&rarr;</span></span>`;
-const liveList = (store, live) =>
+const liveClaim = (g, lang = "en") => `<span class="claim">${esc(g.weekend ? T(lang).playFreeOn(g.store) : T(lang).claimOn(g.store))} <span aria-hidden="true">${arrow(lang)}</span></span>`;
+const liveList = (store, live, lang = "en") =>
   live.length
-    ? `<ul class="games live">${live.map((g) => row(g, liveDetail(g), true, liveClaim(g))).join("")}
+    ? `<ul class="games live">${live.map((g) => row(g, liveDetail(g, lang), true, liveClaim(g, lang), lang)).join("")}
           </ul>`
-    : `<p>${store.none}</p>`;
+    : `<p>${esc(T(lang).storeNone[store.id])}</p>`;
 
 const SHARE_SCRIPT = `
     <script src="/share.js" defer></script>
     <script src="/times.js" defer></script>`;
 
-// Each row: the question, then the Epic, Steam and GOG answers. A * marks the answer that sets a
-// store apart, which gets that store's colour. The roles keep it a table for screen readers when
-// the phone layout changes its display.
-const COMPARISON_ROWS = [
-  ["How often", "*Every week", "At random", "At random"],
-  ["Day", "*Thursday, 11 AM Eastern", "No fixed day", "No fixed day"],
-  ["Time to claim", "Usually a week, or a day in the holidays", "Often a day or two", "Usually a few days"],
-  ["Who picks the game", "Epic", "The game's publisher", "GOG"],
-  ["Free weekends", "Rare", "*Common", "Rare"],
-  ["DRM", "Depends on the game", "Depends on the game", "*None"],
-];
-const COMPARISON = `<div class="table compare"><table role="table">
+// Each row: the question, then the Epic, Steam and GOG answers (i18n.js). A * marks the answer that
+// sets a store apart, which gets that store's colour. The roles keep it a table for screen readers
+// when the phone layout changes its display.
+const comparison = (lang = "en") => `<div class="table compare"><table role="table">
           <thead role="rowgroup"><tr role="row"><td role="cell"></td>${STORES.map((s) => `<th scope="col" role="columnheader" class="${s.id}"><span>${logo(s)}${s.short}</span></th>`).join("")}</tr></thead>
-          <tbody role="rowgroup">${COMPARISON_ROWS.map(([label, ...answers]) => `
+          <tbody role="rowgroup">${T(lang).compareRows.map(([label, ...answers]) => `
             <tr role="row"><th scope="row" role="rowheader">${label}</th>${answers.map((a, i) => `<td role="cell" class="${STORES[i].id}">${a.startsWith("*") ? `<strong>${a.slice(1)}</strong>` : a}</td>`).join("")}</tr>`).join("")}
           </tbody>
         </table></div>`;
+const COMPARISON = comparison();
 
 const SIGNUP_SCRIPT = `
     <script src="/signup.js" defer></script>`;
@@ -114,137 +117,143 @@ const small = (url) => {
   return url.replace(/^(https:\/\/images\.gog-statics\.com\/[0-9a-f]{64})\.(?:png|jpe?g|webp)$/, "$1_product_card_v2_mobile_slider_639.webp");
 };
 // One of the latest giveaways on the home page, with a badge while it's still free.
-const givenTile = (g) => {
-  const inner = `<span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}${g.live ? '<em class="now">Free</em>' : ""}</span><strong>${esc(g.title)}</strong><small>${day(g.from)}${g.price ? `, normally $${g.price.toFixed(2)}` : ""}</small>`;
+const givenTile = (g, lang = "en") => {
+  const t = T(lang);
+  const inner = `<span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}${g.live ? `<em class="now">${esc(t.free)}</em>` : ""}</span><strong>${gameTitle(g, lang)}</strong><small>${esc(dayIn(g.from, lang))}${g.price ? esc(t.normallyAfter(usd(g.price, lang))) : ""}</small>`;
   return `
           <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`;
 };
 
 // The newsletters to pick at signup: the three stores and "Any other game", the other stores' free
-// games (roundup.js), all on until unticked. data-name is how the form names them.
-const CHOICES = [
-  ...STORES.map((s) => ({ id: s.id, name: s.short, when: s.id === "epic" ? "Every Thursday" : "When a game goes free", icon: logo(s), on: true })),
-  { id: "roundup", name: "Any other game", label: "other games", when: "itch.io, IndieGala and more", icon: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${GIFT}</svg>`, on: true },
-];
+// games (roundup.js), all on until unticked. data-name is how the form names them (and which logo
+// style.css shows); data-label is the name in the page's language.
+const choices = (lang = "en") => {
+  const t = T(lang);
+  return [
+    ...STORES.map((s) => ({ id: s.id, name: s.short, when: s.id === "epic" ? t.everyThursday : t.whenFree, icon: logo(s), on: true })),
+    { id: "roundup", name: t.anyOther, label: "other games", shown: t.otherGames, when: t.anyOtherWhen, icon: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${GIFT}</svg>`, on: true },
+  ];
+};
 const choice = (c) => `
-              <label class="option"><input type="checkbox" name="store" value="${c.id}" data-name="${c.label || c.name}"${c.on ? " checked" : ""} /><span class="check" aria-hidden="true"></span>${c.icon}<strong>${c.name}</strong><small>${c.when}</small></label>`;
+              <label class="option"><input type="checkbox" name="store" value="${c.id}" data-name="${c.label || c.name}"${c.shown ? ` data-label="${esc(c.shown)}"` : ""}${c.on ? " checked" : ""} /><span class="check" aria-hidden="true"></span>${c.icon}<strong>${esc(c.name)}</strong><small>${esc(c.when)}</small></label>`;
+
+// The words docs/signup.js and docs/games.js show, on pages in other languages (layout.js hands them over).
+// forms: "# games" for each plural form the language has (Intl.PluralRules), found by trying numbers.
+function jsWords(lang) {
+  if (lang === "en") return null;
+  const t = T(lang);
+  const rules = new Intl.PluralRules(t.locale);
+  const forms = {};
+  for (let n = 0; n <= 200; n++) if (!forms[rules.select(n)]) forms[rules.select(n)] = t.games(n).replace(n.toLocaleString(t.locale), "#");
+  return { ...t.js, forms, locale: t.locale, freeWeekend: t.freeWeekend, normally: t.normally("{price}") };
+}
 
 // The home and free games pages' descriptions name what's free now (gamepages.js), so search
 // results show it, and their structured data lists those games as $0 offers.
-function home({ live, given, other, gamePages }) {
-  const now = liveSummary(live);
+function home({ live, given, other, gamePages }, lang = "en") {
+  const t = T(lang);
+  const p = t.prefix;
+  const now = liveSummary(live, lang);
+  const picked = [...STORES.map((s) => `<span data-on="${s.short}">${s.short}</span>`), `<span data-on="other games">${esc(t.otherGames)}</span>`];
   return {
-    slug: "", name: "Home",
-    title: "Free PC Games by Email: Epic, Steam, GOG and More | Free Games Mail",
-    description: now
-      ? `${now} See what's free on Epic, Steam, GOG and more, and get an email when new ones drop.`
-      : "See which PC games are free right now on Epic, Steam, GOG, itch.io and more, and get an email when new ones drop. Pick the newsletters you want. Free, no spam.",
-    itemList: liveItemList(live),
+    slug: p.slice(1), path: "/", lang, home: true, name: t.home,
+    title: t.homeTitle,
+    description: now ? t.homeDescNow(now) : t.homeDesc,
+    itemList: liveItemList(live, lang),
+    js: jsWords(lang),
     body: `<div class="intro">
-        <h1>Free PC games on Epic, Steam, GOG and more</h1>
-        <p>Epic, Steam and GOG give away paid games, and so do itch.io, IndieGala and other stores. Free Games Mail emails you when they do. Pick what you want: each is its own newsletter, so you can leave one and keep the others.</p>
+        <h1>${esc(t.homeH1)}</h1>
+        <p>${esc(t.homeIntro)}</p>
       </div>
-      <section class="signup" id="subscribe" aria-label="Sign up">
+      <section class="signup" id="subscribe" aria-label="${esc(t.signupAria)}">
         <form id="signup-form" action="${SIGNUP_API}/subscribe" method="post">
-          <label for="email">Email address</label>
+          <label for="email">${esc(t.email)}</label>
           <div class="field">
             <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
-            <button class="button">Sign up</button>
+            <button class="button"${lang === "en" ? "" : ` data-sending="${esc(t.js.signingUp)}"`}>${esc(t.signUp)}</button>
           </div>
           <fieldset class="choose">
-            <legend>Get emails for</legend>
-            <div class="options">${CHOICES.map(choice).join("")}
+            <legend>${esc(t.legend)}</legend>
+            <div class="options">${choices(lang).map(choice).join("")}
             </div>
           </fieldset>
           <div class="cf-turnstile" data-sitekey="${TURNSTILE_SITE_KEY}" data-theme="dark" data-appearance="interaction-only"></div>
           <p role="status"></p>
           <ul class="numbers">
-            <li><strong>$${(Math.floor(given.value / 10) * 10).toLocaleString("en-US")}+</strong> <span class="long">in free games</span><span class="short">saved</span></li>
-            <li><strong>${SUBSCRIBERS}</strong> subscribers</li>
-            <li><strong>${given.count}</strong> giveaways<span class="long"> in 12 months</span></li>
+            <li><strong>${lang === "en" ? `$${(Math.floor(given.value / 10) * 10).toLocaleString("en-US")}+` : `${i18n.moneyIn(lang, Math.floor(given.value / 10) * 10).replace(/[.,]00(?=\D*$)/, "")}+`}</strong> <span class="long">${esc(t.inFree)}</span><span class="short">${esc(t.saved)}</span></li>
+            <li><strong>${SUBSCRIBERS}</strong> ${esc(t.subscribers)}</li>
+            <li><strong>${given.count}</strong> ${esc(t.giveawaysWord)}<span class="long">${esc(t.in12)}</span></li>
           </ul>
-          <p class="picked" id="picked" aria-live="polite">You'll get emails for ${STORES.map((s) => `<span data-on="${s.short}">${s.short}</span>`).join(", ")} and <span data-on="other games">other games</span>.</p>
-          <p class="small">By signing up you agree to get these emails. Unsubscribe any time. <a href="/privacy-policy">Privacy policy</a></p>
-          <noscript><p>The form needs JavaScript. You can also sign up at ${STORES.map((s) => `<a href="${s.site}">${s.mail}</a>`).join(", ")}.</p></noscript>
+          <p class="picked" id="picked" aria-live="polite">${t.picked(i18n.and(picked, t.and))}</p>
+          <p class="small">${esc(t.consent)} <a href="/privacy-policy"${lang === "en" ? "" : ' hreflang="en"'}>${esc(t.privacyPolicy)}</a></p>
+          <noscript><p>${t.noscript(STORES.map((s) => `<a href="${s.site}${p}/">${s.mail}</a>`).join(", "))}</p></noscript>
         </form>
         <div id="signup-done" tabindex="-1" hidden>
-          <h2>Almost done! Check your email.</h2>
-          <p>We've sent a confirmation link to <strong></strong>. Click it to start getting free games.</p>
-          <p class="small">Can't find it? Look in your spam folder. If you already get all the newsletters you picked, you won't get one.</p>
+          <h2>${esc(t.doneTitle)}</h2>
+          <p>${t.doneText("<strong></strong>")}</p>
+          <p class="small">${esc(t.doneSmall)}</p>
         </div>
       </section>
       <section class="live-now">
-        <h2>Free right now</h2>
-        <div class="free-now">${STORES.map((s) => freeNow(s, live[s.id])).join("")}
+        <h2>${esc(t.freeRightNow)}</h2>
+        <div class="free-now">${STORES.map((s) => freeNow(s, live[s.id], lang)).join("")}
         </div>
       </section>${other.games.length ? `
       <section class="other">
-        <h2>More free PC games</h2>
-        <p>Free on itch.io, IndieGala and from developers right now.</p>
-        <ul class="tiles">${other.games.slice(0, 4).map(otherTile).join("")}
+        <h2>${esc(t.moreTitle)}</h2>
+        <p>${esc(t.moreText)}</p>
+        <ul class="tiles">${other.games.slice(0, 4).map((g) => otherTile(g, lang)).join("")}
         </ul>
-        <p class="see-all"><a class="button-line" href="/free-games#other-stores">See all ${other.games.length} free games</a><a class="button-line" href="/free-games#free-dlc">${other.loot.length} free DLC and items</a></p>
+        <p class="see-all"><a class="button-line" href="${p}/free-games#other-stores">${esc(t.seeAll(other.games.length))}</a><a class="button-line" href="${p}/free-games#free-dlc">${esc(t.dlc(other.loot.length))}</a></p>
       </section>` : ""}
       <section class="given">
-        <h2>Latest free games</h2>
-        <p>Paid games the three stores gave away to keep. Some are over: sign up and you won't miss the next ones.</p>${STORES.map((s) => `
+        <h2>${esc(t.latestTitle)}</h2>
+        <p>${esc(t.latestText)}</p>${STORES.map((s) => `
         <div class="box ${s.id}">
           <header>
             ${logo(s)}
             <h3>${s.name}</h3>
-            <a href="/free-games?store=${s.short}#games">All ${s.short} giveaways</a>
+            <a href="${p}/free-games?store=${s.short}#games">${esc(t.allGiveaways(s.short))}</a>
           </header>
-          <ul class="tiles">${given.latest(s.short).map(givenTile).join("")}
+          <ul class="tiles">${given.latest(s.short).map((g) => givenTile(g, lang)).join("")}
           </ul>
         </div>`).join("")}
       </section>
       <section class="text wide">
-        <h2>How the three stores compare</h2>
-        <p>Epic is the only one with a schedule. Steam and GOG giveaways can start any day, so they're the easiest to miss.</p>
-        ${COMPARISON}
-        <p><a href="/epic-vs-steam-vs-gog">More on how Epic, Steam and GOG giveaways differ</a></p>
+        <h2>${esc(t.compareTitle)}</h2>
+        <p>${esc(t.compareText)}</p>
+        ${comparison(lang)}
+        <p><a href="/epic-vs-steam-vs-gog"${lang === "en" ? "" : ' hreflang="en"'}>${esc(t.compareMore)}</a></p>
       </section>
       <section class="text">
-        <h2>How it works</h2>
-        <ol>
-          <li>Pick the stores you want and enter your email.</li>
-          <li>Click the link in the email we send you, to confirm it's your address. Check spam if it isn't there.</li>
-          <li>Get an email when that store has a free game, with a link to claim it.</li>
+        <h2>${esc(t.howTitle)}</h2>
+        <ol>${t.how.map((step) => `
+          <li>${esc(step)}</li>`).join("")}
         </ol>
       </section>
-      ${topLinks(gamePages)}`,
-    faq: [
-      ["Can I change which stores I get later?", "Yes. To drop one, use the unsubscribe link in that newsletter: the others keep coming. To add one, sign up again with that store selected and confirm it by email."],
-      ["Do I keep the games?", `Yes, if you claim them while they're free. Steam's free weekends are the exception: you can play for a few days, but the game isn't yours to keep. <a href="/free-to-keep-vs-free-weekend">What the difference means</a>.`],
-      ["How many emails will I get?", "Epic sends one a week, and more during its daily holiday giveaways. Steam and GOG send one only when something is free, at most once a day each. Any other game, if you pick it, is at most one email a day too."],
-      ["Does it cost anything?", "No. All three are free, and you can unsubscribe from any email."],
-    ],
+      ${topLinks(gamePages, 8, lang)}`,
+    faq: t.homeFaq,
     script: SIGNUP_SCRIPT + SHARE_SCRIPT + `
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`,
   };
 }
 
 // "A", "A and B" or "A, B and C"
-const names = (games) => {
-  const titles = games.map((g) => esc(g.title));
-  return titles.length > 1 ? `${titles.slice(0, -1).join(", ")} and ${titles[titles.length - 1]}` : titles[0] || "";
-};
+const names = (games, lang = "en") => i18n.and(games.map((g) => esc(g.title)), T(lang).and);
 // What's free now on one store: one or two games as large pictures, more as a compact list, or an empty box.
-const freeNow = (s, games) => `
+const freeNow = (s, games, lang = "en") => `
         <section class="box ${s.id}" id="${s.id}">
-          <header>${logo(s)}<h2>${s.name}</h2>${games.length ? `<span class="count">${games.length} free</span>` : ""}</header>
-          ${!games.length ? `<p class="idle"><strong>Nothing free right now</strong><a href="/#email">Get an email when there is</a></p>`
-            : games.length < 3 ? `<ul class="tiles">${games.map(tile).join("")}
-          </ul>` : liveList(s, games)}
+          <header>${logo(s)}<h2>${s.name}</h2>${games.length ? `<span class="count">${esc(T(lang).nFree(games.length))}</span>` : ""}</header>
+          ${!games.length ? `<p class="idle"><strong>${esc(T(lang).nothingFree)}</strong><a href="${T(lang).prefix}/#email">${esc(T(lang).getEmail)}</a></p>`
+            : games.length < 3 ? `<ul class="tiles">${games.map((g) => tile(g, lang)).join("")}
+          </ul>` : liveList(s, games, lang)}
         </section>`;
-const steamAnswer = (games) => {
+const steamAnswer = (games, lang = "en") => {
+  const f = T(lang).fgFaq;
   const keep = games.filter((g) => !g.weekend);
   const weekend = games.filter((g) => g.weekend);
-  if (!games.length) return "Not at the moment. Steam giveaways come at random and often last only a day or two.";
-  return [
-    keep.length ? `Free to keep: ${names(keep)}.` : "There are none to keep at the moment.",
-    weekend.length ? `Free to play for a few days: ${names(weekend)}.` : "",
-  ].join(" ").trim();
+  if (!games.length) return f.steamNone;
+  return [keep.length ? f.steamKeep(names(keep, lang)) : f.steamNoKeep, weekend.length ? f.steamWeekend(names(weekend, lang)) : ""].join(" ").trim();
 };
 
 // The giveaways from GamerPower: games as pictures, DLC as a compact list. The first few show;
@@ -259,57 +268,58 @@ const STORE_ICONS = { Epic: LOGOS.epic, Steam: LOGOS.steam, GOG: LOGOS.gog, "itc
 const storeIcon = (store) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${STORE_ICONS[store] || GIFT}</svg>`;
 const storeLabel = (g) => `<span class="store">${storeIcon(g.store)}${esc(g.store)}</span>`;
 // "$5.99 FREE · Until Jan 5", with the old price struck through.
-const otherPrice = (g) =>
-  `${g.worth ? `<s>$${g.worth.toFixed(2)}</s> ` : ""}<em class="free">Free</em><span class="ends">${g.until ? `Until ${day(g.until)}` : "While it lasts"}</span>`;
-const claimText = (g) => (g.kind === "loot" ? "Claim" : ["itch.io", "IndieGala"].includes(g.store) ? "Download free" : "Claim free");
-const otherTile = (g) => `
-          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}${storeLabel(g)}</span><strong>${esc(g.title)}</strong><small class="price">${otherPrice(g)}</small><span class="claim">${claimText(g)} <span aria-hidden="true">&rarr;</span></span></a></li>`;
-const lootRow = (g) => `
-            <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</span><span><strong>${esc(g.title)}</strong><small class="price">${storeLabel(g)}${otherPrice(g)}</small></span><span class="claim">${claimText(g)}</span></a></li>`;
-const showMore = (items, shown, render, list) =>
-  `<ul class="${list}">${items.slice(0, shown).map(render).join("")}
+const otherPrice = (g, lang = "en") =>
+  `${g.worth ? `<s>${usd(g.worth, lang)}</s> ` : ""}<em class="free">${esc(T(lang).free)}</em><span class="ends">${esc(g.until ? T(lang).until(dayIn(g.until, lang)) : T(lang).whileLasts)}</span>`;
+const claimText = (g, lang = "en") => T(lang)[g.kind === "loot" ? "claim" : ["itch.io", "IndieGala"].includes(g.store) ? "downloadFree" : "claimFree"];
+const otherTile = (g, lang = "en") => `
+          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}${storeLabel(g)}</span><strong>${gameTitle(g, lang)}</strong><small class="price">${otherPrice(g, lang)}</small><span class="claim">${esc(claimText(g, lang))} <span aria-hidden="true">${arrow(lang)}</span></span></a></li>`;
+const lootRow = (g, lang = "en") => `
+            <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</span><span><strong>${gameTitle(g, lang)}</strong><small class="price">${storeLabel(g)}${otherPrice(g, lang)}</small></span><span class="claim">${esc(claimText(g, lang))}</span></a></li>`;
+const showMore = (items, shown, render, list, lang = "en") =>
+  `<ul class="${list}">${items.slice(0, shown).map((g) => render(g, lang)).join("")}
         </ul>${items.length > shown ? `
-        <details class="show-more"><summary>Show all ${items.length}</summary><ul class="${list}">${items.slice(shown).map(render).join("")}
+        <details class="show-more"><summary>${esc(T(lang).showAll(items.length))}</summary><ul class="${list}">${items.slice(shown).map((g) => render(g, lang)).join("")}
         </ul></details>` : ""}`;
-const otherSections = ({ games, loot }) =>
+const otherSections = ({ games, loot }, lang = "en") =>
   (games.length ? `
       <section class="other" id="other-stores">
-        <h2 class="every">More free PC games</h2>
-        <p>Giveaways from other stores and from developers, like itch.io, IndieGala and Epic giveaway codes. ${games.length} right now, newest first.</p>
-        ${showMore(games, SHOW_GAMES, otherTile, "tiles")}
+        <h2 class="every">${esc(T(lang).otherTitle)}</h2>
+        <p>${esc(T(lang).otherText(games.length))}</p>
+        ${showMore(games, SHOW_GAMES, otherTile, "tiles", lang)}
       </section>` : "") +
   (loot.length ? `
       <section class="other" id="free-dlc">
-        <h2 class="every">Free DLC and in-game items</h2>
-        <p>Free add-ons, skins and item packs. Most need the game itself, or an account with it. ${loot.length} right now, newest first.</p>
-        ${showMore(loot, SHOW_LOOT, lootRow, "games loot")}
+        <h2 class="every">${esc(T(lang).dlcTitle)}</h2>
+        <p>${esc(T(lang).dlcText(loot.length))}</p>
+        ${showMore(loot, SHOW_LOOT, lootRow, "games loot", lang)}
       </section>` : "");
 
-function freeGames({ live, all, other }) {
-  const now = liveSummary(live);
+function freeGames({ live, all, other }, lang = "en") {
+  const t = T(lang);
+  const f = t.fgFaq;
+  const now = liveSummary(live, lang);
   return {
-    slug: "free-games", name: "Free games right now",
-    title: "Free PC Games Right Now: Today's Epic, Steam and GOG Giveaways",
-    description: now
-      ? `${now} Every paid PC game free today on Epic, Steam and GOG, and every past giveaway by year.`
-      : "Every paid PC game that's free today on the Epic Games Store, Steam and GOG, plus itch.io, IndieGala and free DLC, and every past giveaway by year.",
-    itemList: liveItemList(live),
+    slug: `${t.prefix.slice(1)}${t.prefix ? "/" : ""}free-games`, path: "/free-games", lang, name: t.fgName,
+    title: t.fgTitle,
+    description: now ? t.fgDescNow(now) : t.fgDesc,
+    itemList: liveItemList(live, lang),
+    js: jsWords(lang),
     script: SCRIPT + SHARE_SCRIPT,
     body: `<div class="intro">
-        <h1>Free PC games right now</h1>
-        <p>Paid games that are currently free on Epic, Steam and GOG. Games that are always free to play aren't listed.</p>
+        <h1>${esc(t.fgH1)}</h1>
+        <p>${esc(t.fgIntro)}</p>
       </div>
-      <div class="free-now">${STORES.map((s) => freeNow(s, live[s.id])).join("")}
-      </div>${otherSections(other)}
-      <h2 class="every" id="games">Every free game so far</h2>
-      <p>${all.length.toLocaleString("en-US")} giveaways and free weekends. Pick a platform or a year, or search them all.</p>
-      ${browser(all)}`,
+      <div class="free-now">${STORES.map((s) => freeNow(s, live[s.id], lang)).join("")}
+      </div>${otherSections(other, lang)}
+      <h2 class="every" id="games">${esc(t.everyTitle)}</h2>
+      <p>${esc(t.everyText(all.length.toLocaleString(t.locale)))}</p>
+      ${browser(all, undefined, lang)}`,
     faq: [
-      ["What free Epic games are there right now?", `${names(live.epic) || "None at the moment"}. Epic changes its free games every Thursday at 11 AM Eastern, and often daily around Christmas.`],
-      ["Are there any free Steam games right now?", steamAnswer(live.steam)],
-      ["Is GOG giving away a free game right now?", live.gog.length ? `Yes: ${names(live.gog)}. Claim it before the offer ends and it's yours to keep.` : "Not at the moment. GOG giveaways come at random and usually last a few days."],
-      ...(other.games.length ? [["Where else can I get free PC games?", `Smaller stores and developers give games away too, on itch.io, IndieGala and elsewhere. There are ${other.games.length} right now in <a href="#other-stores">More free PC games</a>, and ${other.loot.length} free DLC and in-game items.`]] : []),
-      ["Are these games really free?", `Yes. They're paid games you can get for nothing for a limited time. Free weekends are the exception: you can play, but not keep them. You need a free account on the store. <a href="/how-to-claim-free-games">How to claim them</a>.`],
+      [f.epicQ, f.epicA(names(live.epic, lang))],
+      [f.steamQ, steamAnswer(live.steam, lang)],
+      [f.gogQ, live.gog.length ? f.gogYes(names(live.gog, lang)) : f.gogNo],
+      ...(other.games.length ? [[f.otherQ, f.otherA(other.games.length, `<a href="#other-stores">${esc(t.otherTitle)}</a>`, other.loot.length)]] : []),
+      [f.realQ, f.realA],
     ],
   };
 }
@@ -570,4 +580,8 @@ const notFound = () => ({
 
 const PAGES = [home, freeGames, yearPages, schedule, claim, weekends, compare, statistics, about, privacy, confirmPage, unsubscribePage, rejoinPage, notFound];
 
-module.exports = { PAGES, DAY_MS };
+// The pages that are also in other languages (i18n.js), by language: the home page, the free
+// games list and the year pages.
+const TRANSLATED = (data, lang) => [home(data, lang), freeGames(data, lang), ...yearPages(data, lang)];
+
+module.exports = { PAGES, TRANSLATED, DAY_MS };

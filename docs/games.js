@@ -20,7 +20,29 @@
   box.querySelector(".find").hidden = false;
 
   function fits(s, weekend) { return (!store || s === store) && (weekends.checked || !weekend); }
-  function plural(n) { return n + (n === 1 ? " game" : " games"); }
+  // Pages in other languages hand over their words (layout.js); English is the default.
+  var W = window.FGM_WORDS;
+  var rules = W && window.Intl && Intl.PluralRules ? new Intl.PluralRules(W.locale) : null;
+  function plural(n) {
+    if (!W) return n + (n === 1 ? " game" : " games");
+    return (W.forms[rules ? rules.select(n) : "other"] || W.forms.other).replace("#", n.toLocaleString(W.locale));
+  }
+  function words(key, english, values) {
+    var text = W ? W[key] : english;
+    Object.keys(values || {}).forEach(function (k) { text = text.split("{" + k + "}").join(values[k]); });
+    return text;
+  }
+  // A result's details in the page's language, from the raw dates and price in the index.
+  function details(g) {
+    if (!W || !g.f) return g.i;
+    try {
+      var fmt = new Intl.DateTimeFormat(W.locale, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+      var from = new Date(g.f + "T12:00:00Z"), to = new Date(g.e + "T12:00:00Z");
+      var when = g.f === g.e || !fmt.formatRange ? fmt.format(from) : fmt.formatRange(from, to);
+      var price = g.c ? W.normally.replace("{price}", new Intl.NumberFormat(W.locale, { style: "currency", currency: "USD" }).format(g.c)) : "";
+      return [when, g.w ? W.freeWeekend : "", price].filter(Boolean).join(" · ");
+    } catch (e) { return g.i; }
+  }
   function say(text) { none.textContent = text; none.hidden = !text; }
 
   function filter() {
@@ -60,7 +82,7 @@
     initial.setAttribute("aria-hidden", "true");
     thumb.appendChild(initial);
     about.appendChild(el("strong", "", g.t));
-    about.appendChild(el("small", "", g.i));
+    about.appendChild(el("small", "", details(g)));
     on.dataset.on = g.s;
     [thumb, about, on].forEach(function (x) { a.appendChild(x); });
     li.appendChild(a);
@@ -88,7 +110,7 @@
     list.hidden = !!term;
     results.hidden = true;
     var total = filter();
-    if (!term) return say(total ? "" : "No " + (store ? store + " " : "") + "games here. Try another year.");
+    if (!term) return say(total ? "" : words("noGames", "No {store}games here. Try another year.", { store: store ? store + " " : "" }));
     load().then(function (games) {
       if (q.value.trim().toLowerCase() !== term) return;
       var found = games.filter(function (g) { return fits(g.s, g.w) && g.t.toLowerCase().indexOf(term) !== -1; });
@@ -96,10 +118,10 @@
       ul.textContent = "";
       found.slice(0, MAX).forEach(function (g) { ul.appendChild(row(g)); });
       results.hidden = !found.length;
-      say(!found.length ? "No " + (store ? store + " " : "") + "games match that search."
-        : found.length > MAX ? "The newest " + MAX + " of " + plural(found.length) + ". Type more to narrow it down."
-        : plural(found.length) + " found, from every year.");
-    }).catch(function () { say("Search isn't working right now. Please try again."); });
+      say(!found.length ? words("noMatch", "No {store}games match that search.", { store: store ? store + " " : "" })
+        : found.length > MAX ? words("newest", "The newest {max} of {n}. Type more to narrow it down.", { max: MAX, n: plural(found.length) })
+        : words("found", "{n} found, from every year.", { n: plural(found.length) }));
+    }).catch(function () { say(words("broken", "Search isn't working right now. Please try again.")); });
   }
 
   buttons.forEach(function (b) { b.addEventListener("click", function () { store = b.dataset.store; update(); }); });
