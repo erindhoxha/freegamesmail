@@ -162,7 +162,7 @@ function home({ live, given, other, gamePages }, lang = "en") {
     itemList: liveItemList(live, lang),
     js: jsWords(lang),
     body: `<div class="intro">
-        <h1>${esc(t.homeH1)}</h1>
+        <h1>${esc(t.homeH1).replace(esc(t.homeFree), (w) => `<mark class="hero-free">${w}</mark>`)}</h1>
         <p>${esc(t.homeIntro)}</p>
         <p class="intro-action"><a class="button-line" href="${p}/free-games">${esc(t.viewFree)}</a></p>
       </div>

@@ -96,7 +96,7 @@ function layout(page, pages) {
   <body>
     <nav class="site-nav" aria-label="Main">
       <div>
-        <a class="brand" href="${p}/"${page.home ? ' aria-current="page"' : ""}><img src="/favicon.svg" alt="" width="24" height="24" /><span><b class="brand-free">Free</b> Games Mail</span></a>
+        <a class="brand" href="${p}/"${page.home ? ' aria-current="page"' : ""}><img src="/favicon.svg" alt="" width="24" height="24" /><span>Free Games Mail</span></a>
         <div class="links">
           <a href="${p}/free-games"${page.path === "/free-games" || page.year || page.game ? ' aria-current="page"' : ""}>${esc(t.navFree)}</a>
           <a class="cta" href="${p}/#email">${esc(t.signUp)}</a>${page.path ? `

@@ -246,7 +246,6 @@ th small { color: #98a4b6; font-weight: 400; }
 .site-nav > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; max-width: 1120px; margin: 0 auto; padding: 12px 16px; }
 .site-nav a { color: #98a4b6; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .site-nav .brand { display: flex; align-items: center; gap: 8px; color: #d5dce6; font-weight: 700; }
-.site-nav .brand-free { color: #6ea8ff; font-weight: inherit; } /* "Free" in the name */
 .links { display: flex; align-items: center; gap: 4px; }
 .links a { padding: 6px 10px; border-radius: 6px; }
 .links a:hover, .links a[aria-current] { background: #17223a; color: #d5dce6; }
@@ -323,6 +322,8 @@ small.price, .live small { display: flex; flex-wrap: wrap; align-items: center; 
 .button-line::after { content: "\2192" / ""; }
 .button-line:hover { border-color: #5d6b85; color: #fff; }
 .intro-action { margin-top: 16px; }
+/* "Free" in the home page's heading, marked like selected text. */
+.hero-free { padding: 0 0.12em; border-radius: 3px; background: #2f6fe0; color: #fff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 [dir="rtl"] .button-line::after { content: "\2190" / ""; }
 .see-all { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 footer .credit { margin-top: -16px; color: #7886a0; font-size: 13px; }
