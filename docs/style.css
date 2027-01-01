@@ -323,7 +323,7 @@ small.price, .live small { display: flex; flex-wrap: wrap; align-items: center; 
 .button-line:hover { border-color: #5d6b85; color: #fff; }
 .intro-action { margin-top: 16px; }
 /* "Free" in the home page's heading, marked like selected text. */
-.hero-free { padding: 0 0.12em; border-radius: 3px; background: #2f6fe0; color: #fff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hero-free { padding: 0 0.12em; border-radius: 3px; background: #facc15; color: #0e1424; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 [dir="rtl"] .button-line::after { content: "\2190" / ""; }
 .see-all { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 footer .credit { margin-top: -16px; color: #7886a0; font-size: 13px; }
