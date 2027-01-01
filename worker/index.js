@@ -13,6 +13,8 @@
 //   POST /rejoin       { token }                     December 2026, so those keep working
 // The links carry the address and stores, signed, so there's no database.
 // Settings are in wrangler.toml; secrets are listed in README.md.
+import { WORDS } from "./words.js";
+
 const LISTS = {
   epic: { id: 10422731, name: "Epic Free Games Mail", when: "every Thursday, and often daily over the holidays", from: "hello@epicfreegamesmail.com", sender: "EFGM Newsletter", color: "#2f6fe0" },
   steam: { id: 10597921, name: "Steam Free Games Mail", when: "when a paid game goes free, at most once a day", from: "hello@steamfreegamesmail.com", sender: "Steam Free Games Mail", color: "#5c7e10" },
@@ -144,23 +146,29 @@ const storeEmail = (env, store) => {
 };
 const sharedEmail = (env) => ({ name: "Free Games Mail", from: env.FROM_EMAIL, sender: "Free Games Mail", color: "#2f6fe0", site: env.SITE, listed: true });
 
+// In English, or in the language of the page someone signed up on (words.js).
 async function confirmation(env, email, stores, { name, from, sender, color, site, listed, lang }) {
   const token = await createToken(env, "confirm", email, stores, Date.now() + CONFIRM_DAYS * 86400000);
   const url = `${site}${lang ? `/${lang}` : ""}/confirm#${token}`;
-  const subject = `Confirm your subscription to ${name}`;
-  const intro = listed ? "Click to confirm and you'll get:" : `Click to confirm and you'll get an email ${LISTS[stores[0]].when}.`;
-  const items = listed ? stores.map((id) => [LISTS[id].name, LISTS[id].when]) : [];
+  const w = WORDS[lang];
+  const when = (id) => (w ? w.when[id] : LISTS[id].when);
+  const title = (id) => (w && id === "roundup" ? w.roundup : LISTS[id].name);
+  const subject = w ? w.subject(name) : `Confirm your subscription to ${name}`;
+  const intro = listed ? (w ? w.intro : "Click to confirm and you'll get:") : w ? w.introOne(when(stores[0])) : `Click to confirm and you'll get an email ${when(stores[0])}.`;
+  const items = listed ? stores.map((id) => [title(id), when(id)]) : [];
   const textList = items.map(([title, when]) => `\n- ${title}: ${when}`).join("");
   const htmlList = items.length ? `<ul>${items.map(([title, when]) => `<li style="margin-top:6px"><strong>${title}</strong>: ${when}</li>`).join("")}</ul>` : "";
-  const note = `The link works for ${CONFIRM_DAYS} days. If you didn't sign up, ignore this email and you won't hear from us again.`;
+  const note = w ? `${w.note(CONFIRM_DAYS)} ${w.english}` : `The link works for ${CONFIRM_DAYS} days. If you didn't sign up, ignore this email and you won't hear from us again.`;
+  const button = w ? w.button : "Confirm subscription";
+  const langAttr = w ? ` lang="${lang}"${lang === "ar" ? ' dir="rtl"' : ""}` : "";
   return {
     From: { Email: from, Name: sender },
     To: [{ Email: email }],
     Subject: subject,
     CustomID: "confirm", // counted in sendConfirmation()
     TrackClicks: "disabled", // tracking rewrites links and could lose the part after "#"
-    TextPart: `${intro}${textList}\n\nConfirm: ${url}\n\n${note}`,
-    HTMLPart: `<div style="max-width:480px;margin:0 auto;padding:24px;font:16px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#1a2233"><h1 style="font-size:22px;margin:0 0 12px">${subject}</h1><p style="margin:0">${intro}</p>${htmlList}<p style="margin:20px 0"><a href="${url}" style="display:inline-block;padding:11px 20px;border-radius:8px;background:${color};color:#ffffff;font-weight:600;text-decoration:none">Confirm subscription</a></p><p style="font-size:14px;color:#5b6579">${note}</p></div>`,
+    TextPart: `${intro}${textList}\n\n${w ? w.confirm : "Confirm"}: ${url}\n\n${note}`,
+    HTMLPart: `<div${langAttr} style="max-width:480px;margin:0 auto;padding:24px;font:16px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#1a2233"><h1 style="font-size:22px;margin:0 0 12px">${subject}</h1><p style="margin:0">${intro}</p>${htmlList}<p style="margin:20px 0"><a href="${url}" style="display:inline-block;padding:11px 20px;border-radius:8px;background:${color};color:#ffffff;font-weight:600;text-decoration:none">${button}</a></p><p style="font-size:14px;color:#5b6579">${note}</p></div>`,
   };
 }
 

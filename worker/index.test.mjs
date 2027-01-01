@@ -173,3 +173,16 @@ test("signing up on a page in another language links to /confirm in that languag
   assert.equal((await post("/subscribe", { ...signup, lang: "../evil" })).status, 200);
   assert.ok(emails[0].TextPart.includes(`https://freegamesmail.com/confirm#${tokenIn("confirm")}`));
 });
+
+test("the confirmation email is in the language of the page someone signed up on", async () => {
+  await request({ email: who, lang: "es" });
+  assert.equal(emails[0].Subject, "Confirma tu suscripción a Steam Free Games Mail");
+  assert.ok(emails[0].HTMLPart.includes(">Confirmar suscripción</a>") && emails[0].HTMLPart.includes('lang="es"'));
+  assert.ok(emails[0].TextPart.includes("Los boletines están en inglés."));
+  emails = [];
+  await post("/subscribe", { ...signup, stores: ["epic", "roundup"], lang: "ar" });
+  assert.ok(emails[0].HTMLPart.includes('dir="rtl"') && emails[0].TextPart.includes("Free Games Mail: ألعاب أخرى"));
+  emails = [];
+  await request({ email: who });
+  assert.equal(emails[0].Subject, "Confirm your subscription to Steam Free Games Mail");
+});

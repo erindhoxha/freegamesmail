@@ -1,0 +1,86 @@
+// The confirmation email (index.js) in the sites' other languages, for someone who signed up on a
+// page in that language. The newsletters themselves are in English, so each one says so.
+// when: how often each list emails, as in LISTS. roundup: the name of the "any other game" list.
+
+export const WORDS = {
+  es: {
+    subject: (name) => `Confirma tu suscripción a ${name}`,
+    intro: "Haz clic para confirmar y recibirás:", introOne: (when) => `Haz clic para confirmar y recibirás un correo ${when}.`,
+    when: { epic: "cada jueves, y a menudo a diario en Navidad", steam: "cuando un juego de pago sea gratis, como mucho uno al día", gog: "cuando un juego de pago sea gratis, como mucho uno al día", roundup: "cuando haya juegos gratis nuevos en itch.io, IndieGala y otras tiendas, como mucho uno al día" },
+    roundup: "Free Games Mail: otros juegos", button: "Confirmar suscripción", confirm: "Confirmar",
+    note: (days) => `El enlace funciona durante ${days} días. Si no te suscribiste, ignora este correo y no volverás a saber de nosotros.`,
+    english: "Los boletines están en inglés.",
+  },
+  "pt-br": {
+    subject: (name) => `Confirme sua inscrição no ${name}`,
+    intro: "Clique para confirmar e você vai receber:", introOne: (when) => `Clique para confirmar e você vai receber um e-mail ${when}.`,
+    when: { epic: "toda quinta-feira, e muitas vezes todo dia no fim de ano", steam: "quando um jogo pago ficar grátis, no máximo um por dia", gog: "quando um jogo pago ficar grátis, no máximo um por dia", roundup: "quando houver jogos grátis novos na itch.io, IndieGala e outras lojas, no máximo um por dia" },
+    roundup: "Free Games Mail: outros jogos", button: "Confirmar inscrição", confirm: "Confirmar",
+    note: (days) => `O link funciona por ${days} dias. Se você não se inscreveu, ignore este e-mail e não falaremos mais com você.`,
+    english: "As newsletters são em inglês.",
+  },
+  de: {
+    subject: (name) => `Bestätige deine Anmeldung bei ${name}`,
+    intro: "Klick zum Bestätigen, dann bekommst du:", introOne: (when) => `Klick zum Bestätigen, dann bekommst du eine E-Mail ${when}.`,
+    when: { epic: "jeden Donnerstag, über die Feiertage oft täglich", steam: "wenn ein Kaufspiel gratis wird, höchstens einmal am Tag", gog: "wenn ein Kaufspiel gratis wird, höchstens einmal am Tag", roundup: "wenn es neue Gratis-Spiele bei itch.io, IndieGala und anderen Stores gibt, höchstens einmal am Tag" },
+    roundup: "Free Games Mail: andere Spiele", button: "Anmeldung bestätigen", confirm: "Bestätigen",
+    note: (days) => `Der Link gilt ${days} Tage. Wenn du dich nicht angemeldet hast, ignoriere diese E-Mail, dann hörst du nichts mehr von uns.`,
+    english: "Die Newsletter sind auf Englisch.",
+  },
+  tr: {
+    subject: (name) => `${name} aboneliğini onayla`,
+    intro: "Onaylamak için tıkla, şunları alacaksın:", introOne: (when) => `Onaylamak için tıkla, ${when} bir e-posta alacaksın.`,
+    when: { epic: "her perşembe, yılbaşında çoğu zaman her gün", steam: "ücretli bir oyun ücretsiz olduğunda, günde en fazla bir kez", gog: "ücretli bir oyun ücretsiz olduğunda, günde en fazla bir kez", roundup: "itch.io, IndieGala ve diğer mağazalarda yeni ücretsiz oyunlar olduğunda, günde en fazla bir kez" },
+    roundup: "Free Games Mail: diğer oyunlar", button: "Aboneliği onayla", confirm: "Onayla",
+    note: (days) => `Bağlantı ${days} gün geçerli. Kaydolmadıysan bu e-postayı yok say, bizden bir daha haber almazsın.`,
+    english: "Bültenler İngilizcedir.",
+  },
+  pl: {
+    subject: (name) => `Potwierdź subskrypcję ${name}`,
+    intro: "Kliknij, żeby potwierdzić, a będziesz dostawać:", introOne: (when) => `Kliknij, żeby potwierdzić, a dostaniesz maila ${when}.`,
+    when: { epic: "w każdy czwartek, a w święta często codziennie", steam: "gdy płatna gra stanie się darmowa, najwyżej raz dziennie", gog: "gdy płatna gra stanie się darmowa, najwyżej raz dziennie", roundup: "gdy pojawią się nowe darmowe gry na itch.io, IndieGala i w innych sklepach, najwyżej raz dziennie" },
+    roundup: "Free Games Mail: inne gry", button: "Potwierdź subskrypcję", confirm: "Potwierdź",
+    note: (days) => `Link działa przez ${days} dni. Jeśli się nie zapisywałeś, zignoruj tego maila, a więcej się nie odezwiemy.`,
+    english: "Newslettery są po angielsku.",
+  },
+  ru: {
+    subject: (name) => `Подтвердите подписку на ${name}`,
+    intro: "Нажмите, чтобы подтвердить, и вы будете получать:", introOne: (when) => `Нажмите, чтобы подтвердить, и вы будете получать письмо ${when}.`,
+    when: { epic: "каждый четверг, а в праздники часто каждый день", steam: "когда платная игра становится бесплатной, не чаще раза в день", gog: "когда платная игра становится бесплатной, не чаще раза в день", roundup: "когда появляются новые бесплатные игры на itch.io, IndieGala и в других магазинах, не чаще раза в день" },
+    roundup: "Free Games Mail: другие игры", button: "Подтвердить подписку", confirm: "Подтвердить",
+    note: (days) => `Ссылка действует ${days} дней. Если вы не подписывались, просто проигнорируйте это письмо, и мы больше не напишем.`,
+    english: "Рассылки приходят на английском.",
+  },
+  ar: {
+    subject: (name) => `أكّد اشتراكك في ${name}`,
+    intro: "انقر للتأكيد وستصلك:", introOne: (when) => `انقر للتأكيد وستصلك رسالة ${when}.`,
+    when: { epic: "كل خميس، وغالبًا كل يوم في الأعياد", steam: "حين تصبح لعبة مدفوعة مجانية، مرة واحدة في اليوم على الأكثر", gog: "حين تصبح لعبة مدفوعة مجانية، مرة واحدة في اليوم على الأكثر", roundup: "حين تتوفر ألعاب مجانية جديدة على itch.io وIndieGala ومتاجر أخرى، مرة واحدة في اليوم على الأكثر" },
+    roundup: "Free Games Mail: ألعاب أخرى", button: "تأكيد الاشتراك", confirm: "تأكيد",
+    note: (days) => `يعمل الرابط لمدة ${days} أيام. إن لم تشترك، فتجاهل هذه الرسالة ولن نراسلك مجددًا.`,
+    english: "النشرات باللغة الإنجليزية.",
+  },
+  hi: {
+    subject: (name) => `${name} का सब्सक्रिप्शन कन्फ़र्म करें`,
+    intro: "कन्फ़र्म करने के लिए क्लिक करें, आपको मिलेगा:", introOne: (when) => `कन्फ़र्म करने के लिए क्लिक करें, आपको ईमेल मिलेगा ${when}।`,
+    when: { epic: "हर गुरुवार, और छुट्टियों में अक्सर रोज़", steam: "जब कोई पेड गेम फ्री हो, दिन में ज़्यादा से ज़्यादा एक बार", gog: "जब कोई पेड गेम फ्री हो, दिन में ज़्यादा से ज़्यादा एक बार", roundup: "जब itch.io, IndieGala और दूसरे स्टोर पर नए फ्री गेम हों, दिन में ज़्यादा से ज़्यादा एक बार" },
+    roundup: "Free Games Mail: दूसरे गेम", button: "सब्सक्रिप्शन कन्फ़र्म करें", confirm: "कन्फ़र्म करें",
+    note: (days) => `लिंक ${days} दिन तक काम करता है। अगर आपने साइन अप नहीं किया, तो इस ईमेल को अनदेखा करें, हम आपसे फिर संपर्क नहीं करेंगे।`,
+    english: "न्यूज़लेटर अंग्रेज़ी में हैं।",
+  },
+  zh: {
+    subject: (name) => `确认订阅 ${name}`,
+    intro: "点击确认后，你将收到：", introOne: (when) => `点击确认后，你将收到邮件：${when}。`,
+    when: { epic: "每周四，节日期间通常每天", steam: "付费游戏免费时，每天最多一封", gog: "付费游戏免费时，每天最多一封", roundup: "itch.io、IndieGala 等商店有新的免费游戏时，每天最多一封" },
+    roundup: "Free Games Mail：其他游戏", button: "确认订阅", confirm: "确认",
+    note: (days) => `链接 ${days} 天内有效。如果你没有订阅，请忽略这封邮件，我们不会再联系你。`,
+    english: "邮件内容为英文。",
+  },
+  ja: {
+    subject: (name) => `${name} の登録を確認してください`,
+    intro: "クリックして確認すると、次のメールが届きます：", introOne: (when) => `クリックして確認すると、${when}メールが届きます。`,
+    when: { epic: "毎週木曜日に（ホリデー期間はほぼ毎日）", steam: "有料ゲームが無料になったときに（1日1通まで）", gog: "有料ゲームが無料になったときに（1日1通まで）", roundup: "itch.io、IndieGala などで新しい無料ゲームがあるときに（1日1通まで）" },
+    roundup: "Free Games Mail：その他のゲーム", button: "登録を確認する", confirm: "確認",
+    note: (days) => `リンクは${days}日間有効です。登録した覚えがない場合は、このメールを無視してください。今後ご連絡することはありません。`,
+    english: "ニュースレターは英語です。",
+  },
+};
