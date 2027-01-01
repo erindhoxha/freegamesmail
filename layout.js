@@ -9,11 +9,6 @@ const strip = (html) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()
 const urlOf = (page) => `${SITE}/${page.slug}${page.home && page.slug ? "/" : ""}`;
 const i18n = () => require("./i18n"); // i18n.js doesn't need this file, but keep the order loose
 
-const NAV = [
-  ["free-games", "Free games"],
-  ["when-are-games-free", "Schedule"],
-  ["how-to-claim-free-games", "How to claim"],
-];
 
 // The same Buy Me a Coffee button as on the three newsletter sites, also only on the home page.
 // The script writes the button where it stands, so it can't be deferred.
@@ -102,12 +97,8 @@ function layout(page, pages) {
     <nav class="site-nav" aria-label="Main">
       <div>
         <a class="brand" href="${p}/"${page.home ? ' aria-current="page"' : ""}><img src="/favicon.svg" alt="" width="24" height="24" /><span>Free Games Mail</span></a>
-        <div class="links">${NAV.map(([slug, label]) => {
-          const text = { "free-games": t.navFree, "when-are-games-free": t.navSchedule, "how-to-claim-free-games": t.navClaim }[slug] || label;
-          const current = page.path === `/${slug}` || ((page.year || page.game) && slug === "free-games");
-          return `
-          <a href="${p}/${slug}"${slug === "how-to-claim-free-games" ? ' class="wide"' : ""}${current ? ' aria-current="page"' : ""}>${esc(text)}</a>`;
-        }).join("")}
+        <div class="links">
+          <a href="${p}/free-games"${page.path === "/free-games" || page.year || page.game ? ' aria-current="page"' : ""}>${esc(t.navFree)}</a>
           <a class="cta" href="${p}/#email">${esc(t.signUp)}</a>${page.path ? `
           ${i18n().switcher(page.path, lang)}` : ""}
         </div>
