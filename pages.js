@@ -539,8 +539,9 @@ const privacy = () => ({
 // The pages behind the link in the confirmation email, and the two in the welcome emails sent until
 // December 2026. A button does the work, not the visit:
 // mail scanners open links too.
+// Opened from links in our emails, so not indexed; the language menu keeps the link's token.
 const linkPage = (slug, text) => () => ({
-  slug, name: text.title, hidden: true, noindex: true,
+  slug, path: `/${slug}`, name: text.title, hidden: true, noindex: true,
   title: `${text.title} | Free Games Mail`, description: text.title,
   body: `<div class="intro" id="link" data-api="${SIGNUP_API}/${slug}">
         <h1>${text.title}</h1>
@@ -591,7 +592,7 @@ const pageI18n = require("./page-i18n");
 const DICT = pageI18n.readDict(path.join(__dirname, "pages-i18n.json"));
 const OTHER = [schedule, claim, weekends, compare, statistics, about, privacy];
 const MISSING = new Set();
-const IN_EVERY_LANGUAGE = new Set(["/", "/free-games", "/when-are-games-free", "/how-to-claim-free-games", "/free-to-keep-vs-free-weekend", "/epic-vs-steam-vs-gog", "/epic-free-games-statistics", "/about", "/privacy-policy"]);
+const IN_EVERY_LANGUAGE = new Set(["/", "/free-games", "/when-are-games-free", "/how-to-claim-free-games", "/free-to-keep-vs-free-weekend", "/epic-vs-steam-vs-gog", "/epic-free-games-statistics", "/about", "/privacy-policy", "/confirm", "/unsubscribe", "/rejoin"]);
 const inEveryLanguage = (p) => IN_EVERY_LANGUAGE.has(p) || /^\/(game\/|free-games-\d{4}$)/.test(p);
 function localPage(page, lang) {
   const t = i18n.LANGS[lang];
@@ -615,6 +616,6 @@ function localPage(page, lang) {
   };
 }
 
-const TRANSLATED = (data, lang) => [home(data, lang), freeGames(data, lang), ...yearPages(data, lang), ...[...OTHER, confirmPage].map((f) => localPage(f(data), lang))];
+const TRANSLATED = (data, lang) => [home(data, lang), freeGames(data, lang), ...yearPages(data, lang), ...[...OTHER, confirmPage, unsubscribePage, rejoinPage].map((f) => localPage(f(data), lang))];
 
 module.exports = { PAGES, TRANSLATED, DAY_MS, MISSING, inEveryLanguage };

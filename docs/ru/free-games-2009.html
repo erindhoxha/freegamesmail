@@ -43,6 +43,8 @@
               var menu = document.currentScript.previousElementSibling;
               document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+              // On /confirm, /unsubscribe and /rejoin the part after "#" is the emailed link's token: keep it.
+              menu.addEventListener("click", function (e) { var a = e.target.closest("a"); if (a && location.hash && document.getElementById("link")) a.href = a.pathname + location.hash; });
             })();
           </script>
         </div>
