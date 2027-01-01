@@ -169,7 +169,7 @@ async function main() {
   data.gamePages = games.gamePages(data.all);
   for (const g of data.all) if (!g.live && games.pageFor(data.gamePages, g)) g.page = games.pageFor(data.gamePages, g).path;
   await games.fillInfo(data.gamePages, data.info, now);
-  const translated = i18n.CODES.filter((c) => c !== "en").flatMap((lang) => TRANSLATED(data, lang));
+  const translated = i18n.CODES.filter((c) => c !== "en").flatMap((lang) => [...TRANSLATED(data, lang), ...games.pages(data, lang)]);
   const pages = [...PAGES.flatMap((page) => page(data)), ...translated, ...games.pages(data)];
   for (const p of pages) if (["/", "/free-games"].includes(p.path)) p.modified = newest;
   const listed = pages.filter((p) => !p.noindex);
@@ -198,8 +198,12 @@ ${listed.filter((p) => !p.year && !p.game && (!p.lang || p.lang === "en")).map((
   // Game pages of games that no longer have one are removed.
   fs.mkdirSync(path.join(DOCS, "game"), { recursive: true });
   const written = new Set(files.map(([name]) => name));
-  for (const file of fs.readdirSync(path.join(DOCS, "game"))) if (!written.has(`game/${file}`)) fs.unlinkSync(path.join(DOCS, "game", file));
-  for (const code of i18n.CODES.filter((c) => c !== "en")) fs.mkdirSync(path.join(DOCS, i18n.LANGS[code].prefix.slice(1)), { recursive: true });
+  for (const code of i18n.CODES) {
+    const dir = `${i18n.LANGS[code].prefix.slice(1)}${code === "en" ? "" : "/"}game`;
+    fs.mkdirSync(path.join(DOCS, dir), { recursive: true });
+    for (const file of fs.readdirSync(path.join(DOCS, dir))) if (!written.has(`${dir}/${file}`)) fs.unlinkSync(path.join(DOCS, dir, file));
+  }
+  for (const code of i18n.CODES.filter((c) => c !== "en")) fs.mkdirSync(path.join(DOCS, i18n.LANGS[code].prefix.slice(1), "game"), { recursive: true });
   for (const [name, content] of files) fs.writeFileSync(path.join(DOCS, name), content);
   console.log(`Built ${pages.length} pages`);
   if (!ready) console.warn("The signup form only works on localhost: set config.js before launch");

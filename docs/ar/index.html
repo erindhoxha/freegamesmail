@@ -53,7 +53,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -201,14 +201,14 @@
         <h2>مجانية أكثر من مرة</h2>
         <p>تعود بعض الألعاب مرة بعد مرة. في كل صفحة كل تواريخ إتاحة اللعبة مجانًا، على كل المتاجر (باللغة الإنجليزية).</p>
         <ul>
-          <li><a href="/game/dead-by-daylight" hreflang="en"><bdi>Dead by Daylight</bdi></a>: هدية واحدة على Epic و 9 عطلات نهاية أسبوع مجانية على Steam</li>
-          <li><a href="/game/killing-floor-2" hreflang="en"><bdi>Killing Floor 2</bdi></a>: هديتان على Epic و 7 عطلات نهاية أسبوع مجانية على Steam</li>
-          <li><a href="/game/chivalry-medieval-warfare" hreflang="en"><bdi>Chivalry: Medieval Warfare</bdi></a>: هدية واحدة و 8 عطلات نهاية أسبوع مجانية على Steam</li>
-          <li><a href="/game/squad" hreflang="en"><bdi>Squad</bdi></a>: 8 عطلات نهاية أسبوع مجانية على Steam</li>
-          <li><a href="/game/ark-survival-evolved" hreflang="en"><bdi>Ark: Survival Evolved</bdi></a>: هديتان على Epic, إضافة إلى هدية واحدة و 5 عطلات نهاية أسبوع مجانية على Steam</li>
-          <li><a href="/game/squad-44" hreflang="en"><bdi>Squad 44</bdi></a>: 7 عطلات نهاية أسبوع مجانية على Steam</li>
-          <li><a href="/game/warhammer-vermintide-2" hreflang="en"><bdi>Warhammer: Vermintide 2</bdi></a>: هديتان و 5 عطلات نهاية أسبوع مجانية على Steam</li>
-          <li><a href="/game/tom-clancys-rainbow-six-siege" hreflang="en"><bdi>Tom Clancy&#39;s Rainbow Six Siege</bdi></a>: 7 عطلات نهاية أسبوع مجانية على Steam</li>
+          <li><a href="/ar/game/dead-by-daylight"><bdi>Dead by Daylight</bdi></a>: هدية واحدة على Epic و 9 عطلات نهاية أسبوع مجانية على Steam</li>
+          <li><a href="/ar/game/killing-floor-2"><bdi>Killing Floor 2</bdi></a>: هديتان على Epic و 7 عطلات نهاية أسبوع مجانية على Steam</li>
+          <li><a href="/ar/game/chivalry-medieval-warfare"><bdi>Chivalry: Medieval Warfare</bdi></a>: هدية واحدة و 8 عطلات نهاية أسبوع مجانية على Steam</li>
+          <li><a href="/ar/game/squad"><bdi>Squad</bdi></a>: 8 عطلات نهاية أسبوع مجانية على Steam</li>
+          <li><a href="/ar/game/ark-survival-evolved"><bdi>Ark: Survival Evolved</bdi></a>: هديتان على Epic, إضافة إلى هدية واحدة و 5 عطلات نهاية أسبوع مجانية على Steam</li>
+          <li><a href="/ar/game/squad-44"><bdi>Squad 44</bdi></a>: 7 عطلات نهاية أسبوع مجانية على Steam</li>
+          <li><a href="/ar/game/warhammer-vermintide-2"><bdi>Warhammer: Vermintide 2</bdi></a>: هديتان و 5 عطلات نهاية أسبوع مجانية على Steam</li>
+          <li><a href="/ar/game/tom-clancys-rainbow-six-siege"><bdi>Tom Clancy&#39;s Rainbow Six Siege</bdi></a>: 7 عطلات نهاية أسبوع مجانية على Steam</li>
         </ul>
       </section>
       <section class="text">

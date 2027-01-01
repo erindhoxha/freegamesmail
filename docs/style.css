@@ -368,7 +368,7 @@ a:hover .claim { text-decoration: underline; }
 /* Language menu (i18n.js switcher) in the nav: a globe and the current language's code, opening
    links to this page in every language. A <details>, so it works with a keyboard and without
    JavaScript. The same as on the Epic, Steam and GOG sites. */
-.lang-menu { position: relative; margin-inline-start: 8px; } /* apart from the Subscribe button before it */
+.lang-menu { position: relative; margin-inline-start: 4px; } /* as far from Subscribe as Subscribe is from the link before it */
 .lang-menu summary { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 6px; color: #98a4b6; font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; white-space: nowrap; }
 .lang-menu summary::-webkit-details-marker { display: none; }
 .lang-menu summary:hover, .lang-menu[open] summary { background: #17223a; color: #d5dce6; }
@@ -382,7 +382,6 @@ a:hover .claim { text-decoration: underline; }
 [dir="rtl"] .lang-menu ul { right: auto; left: 0; }
 [dir="rtl"] .links .cta { margin-left: 0; margin-right: 4px; }
 @media (max-width: 560px) {
-  .lang-menu { margin-inline-start: 6px; }
   .lang-menu summary { padding: 6px; }
   .lang-menu ul { position: fixed; top: 56px; right: 12px; left: 12px; width: auto; max-width: none; }
   [dir="rtl"] .lang-menu ul { right: 12px; left: 12px; }

@@ -53,7 +53,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -201,14 +201,14 @@
         <h2>Gratis más de una vez</h2>
         <p>Algunos juegos vuelven una y otra vez. Cada página tiene todas las fechas en que fue gratis, en todas las tiendas (en inglés).</p>
         <ul>
-          <li><a href="/game/dead-by-daylight" hreflang="en">Dead by Daylight</a>: 1 regalo en Epic y 9 fines de semana gratis en Steam</li>
-          <li><a href="/game/killing-floor-2" hreflang="en">Killing Floor 2</a>: 2 regalos en Epic y 7 fines de semana gratis en Steam</li>
-          <li><a href="/game/chivalry-medieval-warfare" hreflang="en">Chivalry: Medieval Warfare</a>: 1 regalo y 8 fines de semana gratis en Steam</li>
-          <li><a href="/game/squad" hreflang="en">Squad</a>: 8 fines de semana gratis en Steam</li>
-          <li><a href="/game/ark-survival-evolved" hreflang="en">Ark: Survival Evolved</a>: 2 regalos en Epic, y además 1 regalo y 5 fines de semana gratis en Steam</li>
-          <li><a href="/game/squad-44" hreflang="en">Squad 44</a>: 7 fines de semana gratis en Steam</li>
-          <li><a href="/game/warhammer-vermintide-2" hreflang="en">Warhammer: Vermintide 2</a>: 2 regalos y 5 fines de semana gratis en Steam</li>
-          <li><a href="/game/tom-clancys-rainbow-six-siege" hreflang="en">Tom Clancy&#39;s Rainbow Six Siege</a>: 7 fines de semana gratis en Steam</li>
+          <li><a href="/es/game/dead-by-daylight">Dead by Daylight</a>: 1 regalo en Epic y 9 fines de semana gratis en Steam</li>
+          <li><a href="/es/game/killing-floor-2">Killing Floor 2</a>: 2 regalos en Epic y 7 fines de semana gratis en Steam</li>
+          <li><a href="/es/game/chivalry-medieval-warfare">Chivalry: Medieval Warfare</a>: 1 regalo y 8 fines de semana gratis en Steam</li>
+          <li><a href="/es/game/squad">Squad</a>: 8 fines de semana gratis en Steam</li>
+          <li><a href="/es/game/ark-survival-evolved">Ark: Survival Evolved</a>: 2 regalos en Epic, y además 1 regalo y 5 fines de semana gratis en Steam</li>
+          <li><a href="/es/game/squad-44">Squad 44</a>: 7 fines de semana gratis en Steam</li>
+          <li><a href="/es/game/warhammer-vermintide-2">Warhammer: Vermintide 2</a>: 2 regalos y 5 fines de semana gratis en Steam</li>
+          <li><a href="/es/game/tom-clancys-rainbow-six-siege">Tom Clancy&#39;s Rainbow Six Siege</a>: 7 fines de semana gratis en Steam</li>
         </ul>
       </section>
       <section class="text">

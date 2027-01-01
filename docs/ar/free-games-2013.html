@@ -53,7 +53,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -90,7 +90,7 @@
           <details class="month" open>
             <summary><h3>ديسمبر 2013</h3><span class="count">لعبة واحدة</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/sonic-and-all-stars-racing-transformed-collection"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212480/header.jpg?t=1762752125" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong><bdi>Sonic &amp; All-Stars Racing Transformed Collection</bdi></strong><small>5 ديسمبر 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/sonic-and-all-stars-racing-transformed-collection"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212480/header.jpg?t=1762752125" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong><bdi>Sonic &amp; All-Stars Racing Transformed Collection</bdi></strong><small>5 ديسمبر 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month" open>
@@ -102,55 +102,55 @@
           <details class="month" open>
             <summary><h3>أكتوبر 2013</h3><span class="count">لعبتان</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/magicka"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong><bdi>Magicka</bdi></strong><small>31 أكتوبر 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong><bdi>Chivalry: Medieval Warfare</bdi></strong><small>17 أكتوبر 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/magicka"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong><bdi>Magicka</bdi></strong><small>31 أكتوبر 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong><bdi>Chivalry: Medieval Warfare</bdi></strong><small>17 أكتوبر 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>أغسطس 2013</h3><span class="count">لعبة واحدة</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/orion-prelude"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/104900/header.jpg?t=1795901740" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong><bdi>ORION: Prelude</bdi></strong><small>19 أغسطس 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/orion-prelude"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/104900/header.jpg?t=1795901740" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong><bdi>ORION: Prelude</bdi></strong><small>19 أغسطس 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>يوليو 2013</h3><span class="count">لعبتان</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/left-4-dead-2"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg?t=1772742214" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">L</b></span><span class="about"><strong><bdi>Left 4 Dead 2</bdi></strong><small>4 يوليو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/sonic-and-all-stars-racing-transformed-collection"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212480/header.jpg?t=1762752125" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong><bdi>Sonic &amp; All-Stars Racing Transformed Collection</bdi></strong><small>4 يوليو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/left-4-dead-2"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg?t=1772742214" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">L</b></span><span class="about"><strong><bdi>Left 4 Dead 2</bdi></strong><small>4 يوليو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/sonic-and-all-stars-racing-transformed-collection"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212480/header.jpg?t=1762752125" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong><bdi>Sonic &amp; All-Stars Racing Transformed Collection</bdi></strong><small>4 يوليو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>يونيو 2013</h3><span class="count">لعبتان</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/saints-row-iv-re-elected"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206420/header.jpg?t=1764670979" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong><bdi>Saints Row IV: Re-Elected</bdi></strong><small>6 يونيو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/saints-row-the-third"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/55230/header.jpg?t=1764671029" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong><bdi>Saints Row: The Third</bdi></strong><small>6 يونيو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/saints-row-iv-re-elected"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206420/header.jpg?t=1764670979" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong><bdi>Saints Row IV: Re-Elected</bdi></strong><small>6 يونيو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/saints-row-the-third"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/55230/header.jpg?t=1764671029" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong><bdi>Saints Row: The Third</bdi></strong><small>6 يونيو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>مايو 2013</h3><span class="count">3 ألعاب</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/orion-prelude"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/104900/header.jpg?t=1795901740" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong><bdi>ORION: Prelude</bdi></strong><small>31 مايو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong><bdi>Chivalry: Medieval Warfare</bdi></strong><small>23 مايو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/call-of-duty-black-ops-ii"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong><bdi>Call of Duty®: Black Ops II</bdi></strong><small>10 مايو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/orion-prelude"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/104900/header.jpg?t=1795901740" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong><bdi>ORION: Prelude</bdi></strong><small>31 مايو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong><bdi>Chivalry: Medieval Warfare</bdi></strong><small>23 مايو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/call-of-duty-black-ops-ii"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong><bdi>Call of Duty®: Black Ops II</bdi></strong><small>10 مايو 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>أبريل 2013</h3><span class="count">لعبة واحدة</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/35450/header.jpg?t=1789669516" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">R</b></span><span class="about"><strong><bdi>Red Orchestra 2: Heroes of Stalingrad with Rising Storm</bdi></strong><small>4 أبريل 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/35450/header.jpg?t=1789669516" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">R</b></span><span class="about"><strong><bdi>Red Orchestra 2: Heroes of Stalingrad with Rising Storm</bdi></strong><small>4 أبريل 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>فبراير 2013</h3><span class="count">لعبة واحدة</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/call-of-duty-black-ops-ii"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong><bdi>Call of Duty®: Black Ops II</bdi></strong><small>21 فبراير 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/call-of-duty-black-ops-ii"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong><bdi>Call of Duty®: Black Ops II</bdi></strong><small>21 فبراير 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>يناير 2013</h3><span class="count">لعبتان</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong><bdi>Chivalry: Medieval Warfare</bdi></strong><small>24 يناير 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/magicka"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong><bdi>Magicka</bdi></strong><small>17 يناير 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong><bdi>Chivalry: Medieval Warfare</bdi></strong><small>24 يناير 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ar/game/magicka"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong><bdi>Magicka</bdi></strong><small>17 يناير 2013 · عطلة نهاية أسبوع مجانية</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
         </div>

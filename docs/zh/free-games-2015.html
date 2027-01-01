@@ -53,7 +53,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -91,37 +91,37 @@
             <summary><h3>2015年12月</h3><span class="count">2 款游戏</span></summary>
             <ul>
               <li data-store="GOG"><a href="https://www.gog.com/en/game/worms_forts_under_siege" target="_blank" rel="noopener"><span class="thumb"><img src="https://images.gog-statics.com/f157398c6c8248ad5d17aca2a78b3eb718aa253e5b435b825cf47a554ffc9576_product_tile_256.webp" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">W</b></span><span class="about"><strong>Worms Forts: Under Siege</strong><small>2015年12月14日 – 12月19日</small></span><span class="on" data-on="GOG">GOG</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/killing-floor-2"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/232090/header.jpg?t=1774538987" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">K</b></span><span class="about"><strong>Killing Floor 2</strong><small>2015年12月10日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/killing-floor-2"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/232090/header.jpg?t=1774538987" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">K</b></span><span class="about"><strong>Killing Floor 2</strong><small>2015年12月10日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month" open>
             <summary><h3>2015年10月</h3><span class="count">2 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>2015年10月15日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/speedrunners"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/header.jpg?t=1785515932" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>SpeedRunners</strong><small>2015年10月1日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>2015年10月15日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/speedrunners"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207140/header.jpg?t=1785515932" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>SpeedRunners</strong><small>2015年10月1日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month" open>
             <summary><h3>2015年9月</h3><span class="count">4 款游戏</span></summary>
             <ul>
-              <li data-store="Steam"><a href="/game/oddworld-abes-oddysee"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/15700/header.jpg?t=1728644292" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong>Oddworld: Abe&#39;s Oddysee®</strong><small>2015年9月23日 – 9月24日</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam"><a href="/game/amnesia-the-dark-descent"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/57300/header.jpg?t=1751032707" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">A</b></span><span class="about"><strong>Amnesia: The Dark Descent</strong><small>2015年9月15日 – 9月16日</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>2015年9月3日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/killing-floor-2"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/232090/header.jpg?t=1774538987" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">K</b></span><span class="about"><strong>Killing Floor 2</strong><small>2015年9月3日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam"><a href="/zh/game/oddworld-abes-oddysee"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/15700/header.jpg?t=1728644292" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong>Oddworld: Abe&#39;s Oddysee®</strong><small>2015年9月23日 – 9月24日</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam"><a href="/zh/game/amnesia-the-dark-descent"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/57300/header.jpg?t=1751032707" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">A</b></span><span class="about"><strong>Amnesia: The Dark Descent</strong><small>2015年9月15日 – 9月16日</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>2015年9月3日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/killing-floor-2"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/232090/header.jpg?t=1774538987" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">K</b></span><span class="about"><strong>Killing Floor 2</strong><small>2015年9月3日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>2015年8月</h3><span class="count">3 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/ark-survival-evolved"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346110/header.jpg?t=1793226330" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">A</b></span><span class="about"><strong>ARK: Survival Evolved</strong><small>2015年8月27日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/mount-and-blade-warband"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48700/header.jpg?t=1750147149" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong>Mount &amp; Blade: Warband</strong><small>2015年8月27日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/payday-2"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/218620/c44949287e8ffa2518f01b5033b8431dd0f984e4/header.jpg?t=1796304878" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">P</b></span><span class="about"><strong>PAYDAY 2</strong><small>2015年8月20日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/ark-survival-evolved"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/346110/header.jpg?t=1793226330" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">A</b></span><span class="about"><strong>ARK: Survival Evolved</strong><small>2015年8月27日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/mount-and-blade-warband"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48700/header.jpg?t=1750147149" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong>Mount &amp; Blade: Warband</strong><small>2015年8月27日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/payday-2"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/218620/c44949287e8ffa2518f01b5033b8431dd0f984e4/header.jpg?t=1796304878" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">P</b></span><span class="about"><strong>PAYDAY 2</strong><small>2015年8月20日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>2015年7月</h3><span class="count">1 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/ultra-street-fighter-iv"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/45760/header.jpg?t=1793843026" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">U</b></span><span class="about"><strong>Ultra Street Fighter® IV</strong><small>2015年7月16日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/ultra-street-fighter-iv"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/45760/header.jpg?t=1793843026" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">U</b></span><span class="about"><strong>Ultra Street Fighter® IV</strong><small>2015年7月16日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
@@ -136,7 +136,7 @@
           <details class="month">
             <summary><h3>2015年5月</h3><span class="count">1 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/ultra-street-fighter-iv"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/45760/header.jpg?t=1793843026" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">U</b></span><span class="about"><strong>Ultra Street Fighter® IV</strong><small>2015年5月14日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/ultra-street-fighter-iv"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/45760/header.jpg?t=1793843026" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">U</b></span><span class="about"><strong>Ultra Street Fighter® IV</strong><small>2015年5月14日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
@@ -149,21 +149,21 @@
             <summary><h3>2015年3月</h3><span class="count">3 款游戏</span></summary>
             <ul>
               <li data-store="Steam" data-weekend><a href="https://store.steampowered.com/app/244450/" target="_blank" rel="noopener"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244450/04f4d7d098911ac8a0831b2c10ba09fe14711833/header.jpg?t=1773656231" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong>Men of War: Assault Squad 2</strong><small>2015年3月26日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/killing-floor"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1250/header.jpg?t=1789667388" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">K</b></span><span class="about"><strong>Killing Floor</strong><small>2015年3月19日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/killing-floor"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1250/header.jpg?t=1789667388" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">K</b></span><span class="about"><strong>Killing Floor</strong><small>2015年3月19日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
               <li data-store="GOG"><a href="https://www.gog.com/en/games?query=Rise%20of%20the%20Triad" target="_blank" rel="noopener"><span class="thumb"><img src="https://images.gog-statics.com/ef85f1a24e3e91ab320c864e705da06fe1956ab88609a667075b18acbd713c13_product_tile_256.webp" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">R</b></span><span class="about"><strong>Rise of the Triad</strong><small>2015年3月16日</small></span><span class="on" data-on="GOG">GOG</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>2015年2月</h3><span class="count">1 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/europa-universalis-iv"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236850/header.jpg?t=1790873960" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">E</b></span><span class="about"><strong>Europa Universalis IV</strong><small>2015年2月26日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/europa-universalis-iv"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236850/header.jpg?t=1790873960" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">E</b></span><span class="about"><strong>Europa Universalis IV</strong><small>2015年2月26日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>2015年1月</h3><span class="count">2 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/saints-row-iv-re-elected"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206420/header.jpg?t=1764670979" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Saints Row IV: Re-Elected</strong><small>2015年1月15日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/saints-row-the-third"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/55230/header.jpg?t=1764671029" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Saints Row: The Third</strong><small>2015年1月15日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/saints-row-iv-re-elected"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206420/header.jpg?t=1764670979" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Saints Row IV: Re-Elected</strong><small>2015年1月15日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/saints-row-the-third"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/55230/header.jpg?t=1764671029" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Saints Row: The Third</strong><small>2015年1月15日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
         </div>

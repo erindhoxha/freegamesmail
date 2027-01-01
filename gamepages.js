@@ -37,7 +37,10 @@ const clean = (title) => title.replace(/[®™]/g, "").replace(/\s+/g, " ").trim
 const times = (n) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const and = (parts) => (parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0] || "");
-const monthYear = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+const monthYear = (iso, lang = "en") =>
+  lang === "en" ? `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}` : new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString(i18n.LANGS[lang].locale, { month: "short", year: "numeric", timeZone: "UTC" });
+const { GF } = require("./game-i18n");
+const datesIn = (g, lang) => (lang === "en" ? dates(g) : i18n.datesIn(lang, g.from, g.to));
 
 // "Dec 5, 2026", "Dec 14 – 17, 2026" or "Dec 31, 2025 – Jan 1, 2026" (as in gamelist.js)
 function dates(g) {
@@ -76,16 +79,19 @@ const pageFor = (pages, g) => pages.get(simple(g.title));
 
 // What the game is, from whichever store's site has looked it up: Epic's are saved by page
 // address, Steam's by app id and GOG's by product id (or title, for old entries).
-function aboutGame(page, info) {
+// text: the description in the page's language where that store has one (entry.t), else English.
+function aboutGame(page, info, lang = "en") {
+  const src = GF[lang].src;
+  const inLang = (entry) => ({ text: (lang !== "en" && entry.t?.[lang]) || entry.description, english: lang !== "en" && !entry.t?.[lang] });
   for (const g of page.giveaways) {
     const entry =
       g.store === "Epic" ? info.Epic?.[slugify(g.title)] :
       g.store === "Steam" ? info.Steam?.[g.id] :
       info.GOG?.[g.id || `title:${g.title.toLowerCase().replace(/[^a-z0-9]/g, "")}`];
-    if (entry?.description) return { ...entry, from: g.store === "Epic" ? (entry.source === "steam" ? "Steam" : "the Epic Games Store") : g.store };
+    if (entry?.description) return { ...entry, ...inLang(entry), from: g.store === "Epic" ? (entry.source === "steam" ? src.steam : src.epic) : src[g.store.toLowerCase()] };
   }
   const own = info.own?.[page.slug];
-  return own?.description ? { ...own, from: "Steam" } : null;
+  return own?.description ? { ...own, ...inLang(own), from: src.steam } : null;
 }
 
 const tidy = (s = "") =>
@@ -138,47 +144,52 @@ function tally(list, lang = "en") {
   return i18n.and(parts, t.and);
 }
 
-const kind = (g) => (g.weekend ? "a free weekend on Steam" : `a giveaway on ${g.store}`);
+const kind = (g, lang = "en") => (g.weekend ? GF[lang].kindWeekend : GF[lang].kindGiveaway(g.store));
 
-function answer(page, name) {
+function answer(page, name, lang = "en") {
+  const w = GF[lang];
+  const t = i18n.LANGS[lang];
   const live = page.giveaways.filter((g) => g.live);
-  const notNow = `<strong>Not right now.</strong> ${name} has had ${tally(page.giveaways)}. The last was ${kind(page.giveaways[0])}, ${esc(dates(page.giveaways[0]))}.`;
+  const notNow = w.notNow(name, tally(page.giveaways, lang), kind(page.giveaways[0], lang), esc(datesIn(page.giveaways[0], lang)));
   if (!live.length) return `<p class="gp-answer">${notNow}</p>`;
-  const what = live.map((g) => (g.weekend ? "free to play on Steam this weekend (not to keep)" : `free to keep on ${g.store}`));
+  const what = live.map((g) => (g.weekend ? w.weekendNow : w.keepOn(g.store)));
   const until = live.find((g) => g.until)?.until;
-  const then = live.every((g) => g.weekend) ? "Play it before the weekend ends." : "Claim it before the offer ends and it's yours to keep.";
-  return `<p class="gp-answer"${until ? ` data-until="${new Date(until).toISOString()}"` : ""}><strong>Yes, it's ${and(what)} right now.</strong> ${then}</p>${until ? `
+  const then = live.every((g) => g.weekend) ? w.thenWeekend : w.thenKeep;
+  return `<p class="gp-answer"${until ? ` data-until="${new Date(until).toISOString()}"` : ""}>${w.yes(i18n.and(what, t.and))} ${then}</p>${until ? `
       <p class="gp-answer" data-after hidden>${notNow}</p>` : ""}`;
 }
 
-function longestGap(list) {
+function longestGap(list, lang = "en") {
   let longest = 0;
   for (let i = 1; i < list.length; i++) longest = Math.max(longest, new Date(list[i - 1].from) - new Date(list[i].to));
   const months = Math.floor(longest / (30.44 * DAY_MS));
-  if (months >= 24) return `over ${Math.floor(months / 12)} years`;
-  return months >= 1 ? plural(months, "month", "months") : "";
+  if (months >= 24) return GF[lang].years(Math.floor(months / 12));
+  return months >= 1 ? GF[lang].months(months) : "";
 }
 
 const badge = (store) => `<span class="on" data-on="${store}">${store}</span>`;
 
-function dateRow(g) {
-  const what = [g.weekend ? "Free weekend" : "Free to keep", !g.weekend && g.price && `normally $${g.price.toFixed(2)}`].filter(Boolean).join(" · ");
+function dateRow(g, lang = "en") {
+  const t = i18n.LANGS[lang];
+  const price = g.price && (lang === "en" ? `$${g.price.toFixed(2)}` : i18n.moneyIn(lang, g.price));
+  const what = [g.weekend ? t.freeWeekend : GF[lang].freeToKeep, !g.weekend && g.price && t.normally(price)].filter(Boolean).join(" · ");
   return `
-          <li><span><strong>${esc(dates(g))}</strong><small>${esc(what)}</small></span>${badge(g.store)}</li>`;
+          <li><span><strong>${esc(datesIn(g, lang))}</strong><small>${esc(what)}</small></span>${badge(g.store)}</li>`;
 }
 
-function card(p, info) {
+function card(p, info, lang = "en") {
+  const t = i18n.LANGS[lang];
   const name = clean(p.title);
   const image = p.giveaways.find((g) => g.image)?.image;
-  const blurb = aboutGame(p, info)?.description;
+  const about = aboutGame(p, info, lang);
   const stores = STORES.filter((s) => p.giveaways.some((g) => g.store === s));
   return `
-          <a class="gp-card" href="${p.path}">
+          <a class="gp-card" href="${t.prefix}${p.path}">
             <span class="gp-pic" aria-hidden="true">${esc((name.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase())}${image ? `<img src="${esc(picture(image))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>
             <span class="gp-body">
-              <strong>${esc(name)}</strong>${blurb ? `
-              <span class="gp-blurb">${esc(blurb)}</span>` : ""}
-              <small>Free ${times(p.giveaways.length)} on ${and(stores)} · last ${monthYear(p.giveaways[0].from)}</small>
+              <strong>${esc(name)}</strong>${about ? `
+              <span class="gp-blurb"${about.english ? ' lang="en"' : ""}>${esc(about.text)}</span>` : ""}
+              <small>${esc(GF[lang].cardWhen(p.giveaways.length, i18n.and(stores, t.and), monthYear(p.giveaways[0].from, lang)))}</small>
             </span>
           </a>`;
 }
@@ -221,56 +232,63 @@ const SCRIPT = `
 
 // data.gamePages (from build.js), data.info (the three repos' game-info.json) and
 // data.storePages (the game page addresses each store's site lists in its sitemap).
-function pages({ gamePages: all, info, storePages }) {
+// In English or another language (game-i18n.js), at /<prefix>/game/<slug>.
+function pages({ gamePages: all, info, storePages }, lang = "en") {
+  const t = i18n.LANGS[lang];
+  const w = GF[lang];
   const byNewest = [...all.values()].sort((a, b) => b.giveaways[0].from.localeCompare(a.giveaways[0].from) || a.slug.localeCompare(b.slug));
   return byNewest.map((page, at) => {
     const name = clean(page.title);
     const n = page.giveaways.length;
     const stores = STORES.filter((s) => page.giveaways.some((g) => g.store === s));
-    const about = aboutGame(page, info);
+    const about = aboutGame(page, info, lang);
     const image = page.giveaways.find((g) => g.image)?.image;
-    const gap = longestGap(page.giveaways);
+    const gap = longestGap(page.giveaways, lang);
     const others = [...byNewest.slice(at + 1), ...byNewest.slice(0, at)].slice(0, OTHERS);
-    const by = about ? and([about.developer && `By ${about.developer}`, about.publisher && about.publisher !== about.developer && `published by ${about.publisher}`].filter(Boolean)) : "";
+    const by = about ? w.by(about.developer, about.publisher !== about.developer && about.publisher) : "";
     // Per store: its page for the game on that store's own newsletter site if there is one, and the store.
     const links = stores.map((store) => {
       const latest = page.giveaways.find((g) => g.store === store);
+      // The store site's page in this language: it has one wherever it has the English one.
       const own = [...new Set(page.giveaways.filter((g) => g.store === store).map((g) => `${STORE_SITE[store]}/game/${slugify(g.title)}`))].find((u) => storePages.has(u));
+      const ownHere = own && own.replace("/game/", `${t.prefix}/game/`);
       return `
-          <li>${badge(store)} ${own ? `<a href="${own}">Every time ${esc(name)} was free on ${store}</a>` : ""}${own && latest.url ? " · " : ""}${latest.url ? `<a href="${esc(latest.url)}" target="_blank" rel="noopener">${store === "Epic" ? "Epic Games Store" : store} page</a>` : ""}</li>`;
+          <li>${badge(store)} ${own ? `<a href="${ownHere}">${esc(w.everyTimeOn(name, store))}</a>` : ""}${own && latest.url ? " · " : ""}${latest.url ? `<a href="${esc(latest.url)}" target="_blank" rel="noopener">${esc(w.storePage(store))}</a>` : ""}</li>`;
     });
     return {
-      slug: page.path.slice(1),
+      slug: `${t.prefix.slice(1)}${t.prefix ? "/" : ""}${page.path.slice(1)}`,
+      path: page.path,
+      lang,
       name: name,
       game: true,
       modified: page.giveaways[0].from.slice(0, 10),
-      title: `Is ${name} Free? Every Time It Was Free on ${and(stores)}`,
-      description: `${name} has had ${tally(page.giveaways)}: ${page.giveaways.slice(0, 3).map(dates).join("; ")}${n > 3 ? " and more" : ""}. Whether it's free now, and every date it was free.`,
-      about: { "@type": "VideoGame", name, ...(about?.description && { description: about.description }), ...(about?.developer && { author: { "@type": "Organization", name: about.developer } }), ...(about?.publisher && { publisher: { "@type": "Organization", name: about.publisher } }) },
+      title: w.title(name, i18n.and(stores, t.and)),
+      description: w.description(name, tally(page.giveaways, lang), page.giveaways.slice(0, 3).map((g) => datesIn(g, lang)).join("; "), n > 3),
+      about: { "@type": "VideoGame", name, ...(about?.text && { description: about.text }), ...(about?.developer && { author: { "@type": "Organization", name: about.developer } }), ...(about?.publisher && { publisher: { "@type": "Organization", name: about.publisher } }) },
       head: HEAD,
       script: SCRIPT,
       body: `<div class="gp">
-        <h1>Is ${esc(name)} free?</h1>
-        ${answer(page, esc(name))}
+        <h1>${esc(w.h1(name))}</h1>
+        ${answer(page, esc(name), lang)}
         ${image ? `<img class="gp-hero" src="${esc(picture(image))}" alt="${esc(name)}" decoding="async" onerror="this.remove()">` : ""}
-        ${about ? `<p>${esc(about.description)}</p>
-        <p class="gp-by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}Description from ${about.from}.</p>` : ""}
+        ${about ? `<p${about.english ? ' lang="en"' : ""}>${esc(about.text)}</p>
+        <p class="gp-by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}${esc(w.from(about.from))}</p>` : ""}
 
-        <h2>Every time ${esc(name)} was free</h2>
-        <ul class="gp-dates">${page.giveaways.map(dateRow).join("")}
+        <h2>${esc(w.everyTime(name))}</h2>
+        <ul class="gp-dates">${page.giveaways.map((g) => dateRow(g, lang)).join("")}
         </ul>
 
-        <h2>On each store</h2>
+        <h2>${esc(w.onEachStore)}</h2>
         <ul class="gp-stores">${links.join("")}
         </ul>
 
-        <h2>Will it be free again?</h2>
-        <p>No store says which games it will give away again, or when. ${esc(name)} has been free ${times(n)}${gap ? `, and the longest wait between two of those was ${gap}` : ""}.${page.giveaways.some((g) => g.weekend) ? " Games with a free weekend on Steam often get another, usually alongside a sale or an update." : ""}</p>
+        <h2>${esc(w.againTitle)}</h2>
+        <p>${esc(w.again(name, n, gap, page.giveaways.some((g) => g.weekend)))}</p>
 
-        <h2>More games that were free more than once</h2>
-        <div class="gp-grid">${others.map((p) => card(p, info)).join("")}
+        <h2>${esc(w.othersTitle)}</h2>
+        <div class="gp-grid">${others.map((p) => card(p, info, lang)).join("")}
         </div>
-        <p style="margin-top: 16px"><a href="/free-games">See every free game</a></p>
+        <p style="margin-top: 16px"><a href="${t.prefix}/free-games">${esc(w.seeEvery)}</a></p>
       </div>`,
     };
   });
@@ -329,7 +347,7 @@ function topLinks(all, n = 8, lang = "en") {
         <h2>${esc(t.topTitle)}</h2>
         <p>${esc(t.topText)}</p>
         <ul>${top.map((p) => `
-          <li><a href="${p.path}"${lang === "en" ? "" : ' hreflang="en"'}>${t.dir === "rtl" ? `<bdi>${esc(clean(p.title))}</bdi>` : esc(clean(p.title))}</a>: ${esc(tally(p.giveaways, lang))}</li>`).join("")}
+          <li><a href="${t.prefix}${p.path}">${t.dir === "rtl" ? `<bdi>${esc(clean(p.title))}</bdi>` : esc(clean(p.title))}</a>: ${esc(tally(p.giveaways, lang))}</li>`).join("")}
         </ul>
       </section>`;
 }

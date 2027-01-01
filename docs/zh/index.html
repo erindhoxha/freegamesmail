@@ -53,7 +53,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -201,14 +201,14 @@
         <h2>多次免费</h2>
         <p>有些游戏会反复免费。每个页面列出它在各商店免费的所有日期（英文）。</p>
         <ul>
-          <li><a href="/game/dead-by-daylight" hreflang="en">Dead by Daylight</a>: Epic 1 次赠送 和 Steam 9 次免费周末</li>
-          <li><a href="/game/killing-floor-2" hreflang="en">Killing Floor 2</a>: Epic 2 次赠送 和 Steam 7 次免费周末</li>
-          <li><a href="/game/chivalry-medieval-warfare" hreflang="en">Chivalry: Medieval Warfare</a>: Steam 1 次赠送 和 8 次免费周末</li>
-          <li><a href="/game/squad" hreflang="en">Squad</a>: Steam 8 次免费周末</li>
-          <li><a href="/game/ark-survival-evolved" hreflang="en">Ark: Survival Evolved</a>: Epic 2 次赠送, 以及 Steam 1 次赠送 和 5 次免费周末</li>
-          <li><a href="/game/squad-44" hreflang="en">Squad 44</a>: Steam 7 次免费周末</li>
-          <li><a href="/game/warhammer-vermintide-2" hreflang="en">Warhammer: Vermintide 2</a>: Steam 2 次赠送 和 5 次免费周末</li>
-          <li><a href="/game/tom-clancys-rainbow-six-siege" hreflang="en">Tom Clancy&#39;s Rainbow Six Siege</a>: Steam 7 次免费周末</li>
+          <li><a href="/zh/game/dead-by-daylight">Dead by Daylight</a>: Epic 1 次赠送 和 Steam 9 次免费周末</li>
+          <li><a href="/zh/game/killing-floor-2">Killing Floor 2</a>: Epic 2 次赠送 和 Steam 7 次免费周末</li>
+          <li><a href="/zh/game/chivalry-medieval-warfare">Chivalry: Medieval Warfare</a>: Steam 1 次赠送 和 8 次免费周末</li>
+          <li><a href="/zh/game/squad">Squad</a>: Steam 8 次免费周末</li>
+          <li><a href="/zh/game/ark-survival-evolved">Ark: Survival Evolved</a>: Epic 2 次赠送, 以及 Steam 1 次赠送 和 5 次免费周末</li>
+          <li><a href="/zh/game/squad-44">Squad 44</a>: Steam 7 次免费周末</li>
+          <li><a href="/zh/game/warhammer-vermintide-2">Warhammer: Vermintide 2</a>: Steam 2 次赠送 和 5 次免费周末</li>
+          <li><a href="/zh/game/tom-clancys-rainbow-six-siege">Tom Clancy&#39;s Rainbow Six Siege</a>: Steam 7 次免费周末</li>
         </ul>
       </section>
       <section class="text">

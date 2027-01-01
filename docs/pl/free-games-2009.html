@@ -41,7 +41,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -78,7 +78,7 @@
           <details class="month" open>
             <summary><h3>Październik 2009</h3><span class="count">1 gra</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/killing-floor"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1250/header.jpg?t=1789667388" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">K</b></span><span class="about"><strong>Killing Floor</strong><small>14 paź 2009 · Darmowy weekend</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/pl/game/killing-floor"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1250/header.jpg?t=1789667388" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">K</b></span><span class="about"><strong>Killing Floor</strong><small>14 paź 2009 · Darmowy weekend</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
         </div>

@@ -53,7 +53,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -90,7 +90,7 @@
           <details class="month" open>
             <summary><h3>Декабрь 2013 г.</h3><span class="count">1 игра</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/sonic-and-all-stars-racing-transformed-collection"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212480/header.jpg?t=1762752125" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Sonic &amp; All-Stars Racing Transformed Collection</strong><small>5 дек. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/sonic-and-all-stars-racing-transformed-collection"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212480/header.jpg?t=1762752125" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Sonic &amp; All-Stars Racing Transformed Collection</strong><small>5 дек. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month" open>
@@ -102,55 +102,55 @@
           <details class="month" open>
             <summary><h3>Октябрь 2013 г.</h3><span class="count">2 игры</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/magicka"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong>Magicka</strong><small>31 окт. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>17 окт. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/magicka"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong>Magicka</strong><small>31 окт. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>17 окт. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>Август 2013 г.</h3><span class="count">1 игра</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/orion-prelude"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/104900/header.jpg?t=1795901740" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong>ORION: Prelude</strong><small>19 авг. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/orion-prelude"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/104900/header.jpg?t=1795901740" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong>ORION: Prelude</strong><small>19 авг. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>Июль 2013 г.</h3><span class="count">2 игры</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/left-4-dead-2"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg?t=1772742214" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">L</b></span><span class="about"><strong>Left 4 Dead 2</strong><small>4 июл. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/sonic-and-all-stars-racing-transformed-collection"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212480/header.jpg?t=1762752125" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Sonic &amp; All-Stars Racing Transformed Collection</strong><small>4 июл. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/left-4-dead-2"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg?t=1772742214" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">L</b></span><span class="about"><strong>Left 4 Dead 2</strong><small>4 июл. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/sonic-and-all-stars-racing-transformed-collection"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212480/header.jpg?t=1762752125" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Sonic &amp; All-Stars Racing Transformed Collection</strong><small>4 июл. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>Июнь 2013 г.</h3><span class="count">2 игры</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/saints-row-iv-re-elected"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206420/header.jpg?t=1764670979" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Saints Row IV: Re-Elected</strong><small>6 июн. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/saints-row-the-third"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/55230/header.jpg?t=1764671029" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Saints Row: The Third</strong><small>6 июн. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/saints-row-iv-re-elected"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206420/header.jpg?t=1764670979" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Saints Row IV: Re-Elected</strong><small>6 июн. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/saints-row-the-third"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/55230/header.jpg?t=1764671029" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Saints Row: The Third</strong><small>6 июн. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>Май 2013 г.</h3><span class="count">3 игры</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/orion-prelude"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/104900/header.jpg?t=1795901740" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong>ORION: Prelude</strong><small>31 мая 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>23 мая 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/call-of-duty-black-ops-ii"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Call of Duty®: Black Ops II</strong><small>10 мая 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/orion-prelude"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/104900/header.jpg?t=1795901740" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong>ORION: Prelude</strong><small>31 мая 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>23 мая 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/call-of-duty-black-ops-ii"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Call of Duty®: Black Ops II</strong><small>10 мая 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>Апрель 2013 г.</h3><span class="count">1 игра</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/35450/header.jpg?t=1789669516" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">R</b></span><span class="about"><strong>Red Orchestra 2: Heroes of Stalingrad with Rising Storm</strong><small>4 апр. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/35450/header.jpg?t=1789669516" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">R</b></span><span class="about"><strong>Red Orchestra 2: Heroes of Stalingrad with Rising Storm</strong><small>4 апр. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>Февраль 2013 г.</h3><span class="count">1 игра</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/call-of-duty-black-ops-ii"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Call of Duty®: Black Ops II</strong><small>21 февр. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/call-of-duty-black-ops-ii"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Call of Duty®: Black Ops II</strong><small>21 февр. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>Январь 2013 г.</h3><span class="count">2 игры</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>24 янв. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/magicka"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong>Magicka</strong><small>17 янв. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>24 янв. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/ru/game/magicka"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong>Magicka</strong><small>17 янв. 2013 г. · Бесплатные выходные</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
         </div>

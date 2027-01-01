@@ -53,7 +53,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -201,14 +201,14 @@
         <h2>Za darmo więcej niż raz</h2>
         <p>Niektóre gry wracają wiele razy. Każda strona ma wszystkie daty, gdy gra była za darmo, we wszystkich sklepach (po angielsku).</p>
         <ul>
-          <li><a href="/game/dead-by-daylight" hreflang="en">Dead by Daylight</a>: 1 rozdanie na Epic i 9 darmowych weekendów na Steam</li>
-          <li><a href="/game/killing-floor-2" hreflang="en">Killing Floor 2</a>: 2 rozdania na Epic i 7 darmowych weekendów na Steam</li>
-          <li><a href="/game/chivalry-medieval-warfare" hreflang="en">Chivalry: Medieval Warfare</a>: 1 rozdanie i 8 darmowych weekendów na Steam</li>
-          <li><a href="/game/squad" hreflang="en">Squad</a>: 8 darmowych weekendów na Steam</li>
-          <li><a href="/game/ark-survival-evolved" hreflang="en">Ark: Survival Evolved</a>: 2 rozdania na Epic, oraz 1 rozdanie i 5 darmowych weekendów na Steam</li>
-          <li><a href="/game/squad-44" hreflang="en">Squad 44</a>: 7 darmowych weekendów na Steam</li>
-          <li><a href="/game/warhammer-vermintide-2" hreflang="en">Warhammer: Vermintide 2</a>: 2 rozdania i 5 darmowych weekendów na Steam</li>
-          <li><a href="/game/tom-clancys-rainbow-six-siege" hreflang="en">Tom Clancy&#39;s Rainbow Six Siege</a>: 7 darmowych weekendów na Steam</li>
+          <li><a href="/pl/game/dead-by-daylight">Dead by Daylight</a>: 1 rozdanie na Epic i 9 darmowych weekendów na Steam</li>
+          <li><a href="/pl/game/killing-floor-2">Killing Floor 2</a>: 2 rozdania na Epic i 7 darmowych weekendów na Steam</li>
+          <li><a href="/pl/game/chivalry-medieval-warfare">Chivalry: Medieval Warfare</a>: 1 rozdanie i 8 darmowych weekendów na Steam</li>
+          <li><a href="/pl/game/squad">Squad</a>: 8 darmowych weekendów na Steam</li>
+          <li><a href="/pl/game/ark-survival-evolved">Ark: Survival Evolved</a>: 2 rozdania na Epic, oraz 1 rozdanie i 5 darmowych weekendów na Steam</li>
+          <li><a href="/pl/game/squad-44">Squad 44</a>: 7 darmowych weekendów na Steam</li>
+          <li><a href="/pl/game/warhammer-vermintide-2">Warhammer: Vermintide 2</a>: 2 rozdania i 5 darmowych weekendów na Steam</li>
+          <li><a href="/pl/game/tom-clancys-rainbow-six-siege">Tom Clancy&#39;s Rainbow Six Siege</a>: 7 darmowych weekendów na Steam</li>
         </ul>
       </section>
       <section class="text">

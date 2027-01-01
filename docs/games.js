@@ -132,7 +132,7 @@
   // The menu of older years closes on a click elsewhere or Escape.
   var older = box.querySelector(".years details");
   if (older) {
-    document.addEventListener("click", function (e) { if (!older.contains(e.target)) older.open = false; });
+    document.addEventListener("pointerdown", function (e) { if (!older.contains(e.target)) older.open = false; }); // not "click": iPhones send none for a tap on the page itself
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") older.open = false; });
   }
   update();

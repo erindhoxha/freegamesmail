@@ -53,7 +53,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -90,7 +90,7 @@
           <details class="month" open>
             <summary><h3>2013年12月</h3><span class="count">1 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/sonic-and-all-stars-racing-transformed-collection"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212480/header.jpg?t=1762752125" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Sonic &amp; All-Stars Racing Transformed Collection</strong><small>2013年12月5日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/sonic-and-all-stars-racing-transformed-collection"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212480/header.jpg?t=1762752125" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Sonic &amp; All-Stars Racing Transformed Collection</strong><small>2013年12月5日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month" open>
@@ -102,55 +102,55 @@
           <details class="month" open>
             <summary><h3>2013年10月</h3><span class="count">2 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/magicka"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong>Magicka</strong><small>2013年10月31日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>2013年10月17日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/magicka"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong>Magicka</strong><small>2013年10月31日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>2013年10月17日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>2013年8月</h3><span class="count">1 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/orion-prelude"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/104900/header.jpg?t=1795901740" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong>ORION: Prelude</strong><small>2013年8月19日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/orion-prelude"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/104900/header.jpg?t=1795901740" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong>ORION: Prelude</strong><small>2013年8月19日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>2013年7月</h3><span class="count">2 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/left-4-dead-2"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg?t=1772742214" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">L</b></span><span class="about"><strong>Left 4 Dead 2</strong><small>2013年7月4日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/sonic-and-all-stars-racing-transformed-collection"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212480/header.jpg?t=1762752125" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Sonic &amp; All-Stars Racing Transformed Collection</strong><small>2013年7月4日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/left-4-dead-2"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg?t=1772742214" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">L</b></span><span class="about"><strong>Left 4 Dead 2</strong><small>2013年7月4日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/sonic-and-all-stars-racing-transformed-collection"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212480/header.jpg?t=1762752125" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Sonic &amp; All-Stars Racing Transformed Collection</strong><small>2013年7月4日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>2013年6月</h3><span class="count">2 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/saints-row-iv-re-elected"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206420/header.jpg?t=1764670979" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Saints Row IV: Re-Elected</strong><small>2013年6月6日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/saints-row-the-third"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/55230/header.jpg?t=1764671029" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Saints Row: The Third</strong><small>2013年6月6日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/saints-row-iv-re-elected"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206420/header.jpg?t=1764670979" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Saints Row IV: Re-Elected</strong><small>2013年6月6日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/saints-row-the-third"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/55230/header.jpg?t=1764671029" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">S</b></span><span class="about"><strong>Saints Row: The Third</strong><small>2013年6月6日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>2013年5月</h3><span class="count">3 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/orion-prelude"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/104900/header.jpg?t=1795901740" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong>ORION: Prelude</strong><small>2013年5月31日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>2013年5月23日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/call-of-duty-black-ops-ii"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Call of Duty®: Black Ops II</strong><small>2013年5月10日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/orion-prelude"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/104900/header.jpg?t=1795901740" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">O</b></span><span class="about"><strong>ORION: Prelude</strong><small>2013年5月31日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>2013年5月23日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/call-of-duty-black-ops-ii"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Call of Duty®: Black Ops II</strong><small>2013年5月10日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>2013年4月</h3><span class="count">1 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/35450/header.jpg?t=1789669516" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">R</b></span><span class="about"><strong>Red Orchestra 2: Heroes of Stalingrad with Rising Storm</strong><small>2013年4月4日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/red-orchestra-2-heroes-of-stalingrad-with-rising-storm"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/35450/header.jpg?t=1789669516" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">R</b></span><span class="about"><strong>Red Orchestra 2: Heroes of Stalingrad with Rising Storm</strong><small>2013年4月4日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>2013年2月</h3><span class="count">1 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/call-of-duty-black-ops-ii"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Call of Duty®: Black Ops II</strong><small>2013年2月21日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/call-of-duty-black-ops-ii"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Call of Duty®: Black Ops II</strong><small>2013年2月21日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
           <details class="month">
             <summary><h3>2013年1月</h3><span class="count">2 款游戏</span></summary>
             <ul>
-              <li data-store="Steam" data-weekend><a href="/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>2013年1月24日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
-              <li data-store="Steam" data-weekend><a href="/game/magicka"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong>Magicka</strong><small>2013年1月17日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/chivalry-medieval-warfare"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/219640/header.jpg?t=1710276094" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">C</b></span><span class="about"><strong>Chivalry: Medieval Warfare</strong><small>2013年1月24日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
+              <li data-store="Steam" data-weekend><a href="/zh/game/magicka"><span class="thumb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/42910/header.jpg?t=1726497076" alt="" loading="lazy" onerror="this.remove()" /><b aria-hidden="true">M</b></span><span class="about"><strong>Magicka</strong><small>2013年1月17日 · 免费周末</small></span><span class="on" data-on="Steam">Steam</span></a></li>
             </ul>
           </details>
         </div>

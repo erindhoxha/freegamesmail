@@ -53,7 +53,7 @@
           <script>
             (function () {
               var menu = document.currentScript.previousElementSibling;
-              document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+              document.addEventListener("pointerdown", function (e) { if (!menu.contains(e.target)) menu.open = false; }); // not "click": iPhones send none for a tap on the page itself
               document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
             })();
           </script>
@@ -201,14 +201,14 @@
         <h2>複数回無料になったゲーム</h2>
         <p>何度も戻ってくるゲームがあります。各ページにすべてのストアで無料だった日付がすべて載っています（英語）。</p>
         <ul>
-          <li><a href="/game/dead-by-daylight" hreflang="en">Dead by Daylight</a>: Epicで1回の配布 と Steamで9回の無料ウィークエンド</li>
-          <li><a href="/game/killing-floor-2" hreflang="en">Killing Floor 2</a>: Epicで2回の配布 と Steamで7回の無料ウィークエンド</li>
-          <li><a href="/game/chivalry-medieval-warfare" hreflang="en">Chivalry: Medieval Warfare</a>: Steamで1回の配布 と 8回の無料ウィークエンド</li>
-          <li><a href="/game/squad" hreflang="en">Squad</a>: Steamで8回の無料ウィークエンド</li>
-          <li><a href="/game/ark-survival-evolved" hreflang="en">Ark: Survival Evolved</a>: Epicで2回の配布, 、さらに Steamで1回の配布 と 5回の無料ウィークエンド</li>
-          <li><a href="/game/squad-44" hreflang="en">Squad 44</a>: Steamで7回の無料ウィークエンド</li>
-          <li><a href="/game/warhammer-vermintide-2" hreflang="en">Warhammer: Vermintide 2</a>: Steamで2回の配布 と 5回の無料ウィークエンド</li>
-          <li><a href="/game/tom-clancys-rainbow-six-siege" hreflang="en">Tom Clancy&#39;s Rainbow Six Siege</a>: Steamで7回の無料ウィークエンド</li>
+          <li><a href="/ja/game/dead-by-daylight">Dead by Daylight</a>: Epicで1回の配布 と Steamで9回の無料ウィークエンド</li>
+          <li><a href="/ja/game/killing-floor-2">Killing Floor 2</a>: Epicで2回の配布 と Steamで7回の無料ウィークエンド</li>
+          <li><a href="/ja/game/chivalry-medieval-warfare">Chivalry: Medieval Warfare</a>: Steamで1回の配布 と 8回の無料ウィークエンド</li>
+          <li><a href="/ja/game/squad">Squad</a>: Steamで8回の無料ウィークエンド</li>
+          <li><a href="/ja/game/ark-survival-evolved">Ark: Survival Evolved</a>: Epicで2回の配布, 、さらに Steamで1回の配布 と 5回の無料ウィークエンド</li>
+          <li><a href="/ja/game/squad-44">Squad 44</a>: Steamで7回の無料ウィークエンド</li>
+          <li><a href="/ja/game/warhammer-vermintide-2">Warhammer: Vermintide 2</a>: Steamで2回の配布 と 5回の無料ウィークエンド</li>
+          <li><a href="/ja/game/tom-clancys-rainbow-six-siege">Tom Clancy&#39;s Rainbow Six Siege</a>: Steamで7回の無料ウィークエンド</li>
         </ul>
       </section>
       <section class="text">
