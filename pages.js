@@ -164,6 +164,7 @@ function home({ live, given, other, gamePages }, lang = "en") {
     body: `<div class="intro">
         <h1>${esc(t.homeH1)}</h1>
         <p>${esc(t.homeIntro)}</p>
+        <p class="intro-action"><a class="button-line" href="${p}/free-games">${esc(t.viewFree)}</a></p>
       </div>
       <section class="signup" id="subscribe" aria-label="${esc(t.signupAria)}">
         <form id="signup-form" action="${SIGNUP_API}/subscribe" method="post">
