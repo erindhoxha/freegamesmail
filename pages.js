@@ -101,7 +101,7 @@ const SHARE_SCRIPT = `
 // sets a store apart, which gets that store's colour. The roles keep it a table for screen readers
 // when the phone layout changes its display.
 const comparison = (lang = "en") => `<div class="table compare"><table role="table">
-          <thead role="rowgroup"><tr role="row"><td role="cell"></td>${STORES.map((s) => `<th scope="col" role="columnheader" class="${s.id}"><span>${logo(s)}${s.short}</span></th>`).join("")}</tr></thead>
+          <thead role="rowgroup"><tr role="row"><td role="cell"></td>${STORES.map((s) => `<th scope="col" role="columnheader" class="${s.id}" translate="no"><span>${logo(s)}${s.short}</span></th>`).join("")}</tr></thead>
           <tbody role="rowgroup">${T(lang).compareRows.map(([label, ...answers]) => `
             <tr role="row"><th scope="row" role="rowheader">${label}</th>${answers.map((a, i) => `<td role="cell" class="${STORES[i].id}">${a.startsWith("*") ? `<strong>${a.slice(1)}</strong>` : a}</td>`).join("")}</tr>`).join("")}
           </tbody>
@@ -185,7 +185,7 @@ function home({ live, given, other, gamePages }, lang = "en") {
             <li><strong>${given.count}</strong> ${esc(t.giveawaysWord)}<span class="long">${esc(t.in12)}</span></li>
           </ul>
           <p class="picked" id="picked" aria-live="polite">${t.picked(i18n.and(picked, t.and))}</p>
-          <p class="small">${esc(t.consent)} <a href="/privacy-policy"${lang === "en" ? "" : ' hreflang="en"'}>${esc(t.privacyPolicy)}</a></p>
+          <p class="small">${esc(t.consent)} <a href="${i18n.LANGS[lang].prefix}/privacy-policy">${esc(t.privacyPolicy)}</a></p>
           <noscript><p>${t.noscript(STORES.map((s) => `<a href="${s.site}${p}/">${s.mail}</a>`).join(", "))}</p></noscript>
         </form>
         <div id="signup-done" tabindex="-1" hidden>
@@ -223,7 +223,7 @@ function home({ live, given, other, gamePages }, lang = "en") {
         <h2>${esc(t.compareTitle)}</h2>
         <p>${esc(t.compareText)}</p>
         ${comparison(lang)}
-        <p><a href="/epic-vs-steam-vs-gog"${lang === "en" ? "" : ' hreflang="en"'}>${esc(t.compareMore)}</a></p>
+        <p><a href="${i18n.LANGS[lang].prefix}/epic-vs-steam-vs-gog">${esc(t.compareMore)}</a></p>
       </section>
       <section class="text">
         <h2>${esc(t.howTitle)}</h2>
@@ -326,7 +326,7 @@ function freeGames({ live, all, other }, lang = "en") {
 
 function schedule({ holiday }) {
   return {
-    slug: "when-are-games-free", name: "When games go free",
+    slug: "when-are-games-free", path: "/when-are-games-free", name: "When games go free",
     title: "When Do Epic, Steam and GOG Give Away Free Games?",
     description: "Epic gives away games every Thursday at 11 AM Eastern. Steam and GOG have no fixed day. Here's when to look, and how long you get to claim each one.",
     body: `<div class="intro">
@@ -354,7 +354,7 @@ function schedule({ holiday }) {
 }
 
 const claim = () => ({
-  slug: "how-to-claim-free-games", name: "How to claim free games",
+  slug: "how-to-claim-free-games", path: "/how-to-claim-free-games", name: "How to claim free games",
   title: "How to Claim Free Games on Epic, Steam and GOG",
   description: "Step by step: how to add a free game to your Epic, Steam or GOG library before the offer ends. You don't need to install it to keep it.",
   body: `<div class="intro">
@@ -399,7 +399,7 @@ const claim = () => ({
 });
 
 const weekends = () => ({
-  slug: "free-to-keep-vs-free-weekend", name: "Free to keep or free weekend?",
+  slug: "free-to-keep-vs-free-weekend", path: "/free-to-keep-vs-free-weekend", name: "Free to keep or free weekend?",
   title: "Free to Keep vs Free Weekend: What's the Difference?",
   description: "A free-to-keep game stays in your library for good. A free weekend lets you play for a few days. How to tell which one you're looking at on Steam.",
   body: `<div class="intro">
@@ -431,7 +431,7 @@ const weekends = () => ({
 });
 
 const compare = ({ stats }) => ({
-  slug: "epic-vs-steam-vs-gog", name: "Epic vs Steam vs GOG",
+  slug: "epic-vs-steam-vs-gog", path: "/epic-vs-steam-vs-gog", name: "Epic vs Steam vs GOG",
   title: "Epic vs Steam vs GOG: Which Has the Best Free Games?",
   description: "Epic gives away the most games, Steam has free weekends, and GOG's are DRM-free. How the free games on the three stores compare.",
   body: `<div class="intro">
@@ -462,7 +462,7 @@ const compare = ({ stats }) => ({
 function statistics({ stats }) {
   const max = Math.max(...stats.years.map((y) => y.n));
   return {
-    slug: "epic-free-games-statistics", name: "Epic free games statistics",
+    slug: "epic-free-games-statistics", path: "/epic-free-games-statistics", name: "Epic free games statistics",
     title: "Epic Free Games Statistics: Giveaways by Year Since 2018",
     description: `How many games has Epic given away? ${stats.total} giveaways since December 2018, by year, plus the games that have been free most often.`,
     body: `<div class="intro">
@@ -482,7 +482,7 @@ function statistics({ stats }) {
         <div class="table"><table>
           <thead><tr><th scope="col">Game</th><th scope="col">Times free</th><th scope="col">Last free</th></tr></thead>
           <tbody>${stats.top.map((g) => `
-            <tr><th scope="row">${esc(g.title)}</th><td>${g.n}</td><td>${day(g.last)}, ${g.last.slice(0, 4)}</td></tr>`).join("")}
+            <tr><th scope="row" translate="no">${esc(g.title)}</th><td>${g.n}</td><td>${day(g.last)}, ${g.last.slice(0, 4)}</td></tr>`).join("")}
           </tbody>
         </table></div>
         <h2>How we count</h2>
@@ -493,7 +493,7 @@ function statistics({ stats }) {
 }
 
 const about = () => ({
-  slug: "about", name: "About", hidden: true,
+  slug: "about", path: "/about", name: "About", hidden: true,
   title: "About Free Games Mail",
   description: "What Free Games Mail is, where its list of free Epic, Steam and GOG games comes from, and how the three newsletters work.",
   body: `<div class="intro">
@@ -513,7 +513,7 @@ const about = () => ({
 });
 
 const privacy = () => ({
-  slug: "privacy-policy", name: "Privacy", hidden: true,
+  slug: "privacy-policy", path: "/privacy-policy", name: "Privacy", hidden: true, legal: true,
   title: "Privacy Policy | Free Games Mail",
   description: "What happens to your email address when you sign up through Free Games Mail, and which other services this site loads.",
   body: `<div class="intro">
@@ -582,6 +582,35 @@ const PAGES = [home, freeGames, yearPages, schedule, claim, weekends, compare, s
 
 // The pages that are also in other languages (i18n.js), by language: the home page, the free
 // games list and the year pages.
-const TRANSLATED = (data, lang) => [home(data, lang), freeGames(data, lang), ...yearPages(data, lang)];
+// The guides, about and privacy pages in other languages: the English page with each text
+// swapped for its translation in pages-i18n.json, keyed by the English with its tags and
+// numbers as placeholders (page-i18n.js, the same as on the newsletter sites). A text that
+// isn't there stays in English and is added to MISSING, which the build reports.
+const pageI18n = require("./page-i18n");
+const DICT = pageI18n.readDict(path.join(__dirname, "pages-i18n.json"));
+const OTHER = [schedule, claim, weekends, compare, statistics, about, privacy];
+const MISSING = new Set();
+const IN_EVERY_LANGUAGE = new Set(["/", "/free-games", "/when-are-games-free", "/how-to-claim-free-games", "/free-to-keep-vs-free-weekend", "/epic-vs-steam-vs-gog", "/epic-free-games-statistics", "/about", "/privacy-policy"]);
+const inEveryLanguage = (p) => IN_EVERY_LANGUAGE.has(p) || /^\/(game\/|free-games-\d{4}$)/.test(p);
+function localPage(page, lang) {
+  const t = i18n.LANGS[lang];
+  const lookup = (key) => {
+    const found = DICT[key]?.[lang];
+    if (found == null) MISSING.add(key);
+    return found ?? null;
+  };
+  const fixTag = (tag) =>
+    tag.replace(/\bhref="(\/[^"#?]*)([^"]*)"/g, (m, p, rest) => (inEveryLanguage(p) ? `href="${t.prefix}${p === "/" ? "/" : p}${rest}"` : `${m} hreflang="en"`));
+  const tr = (html) => (html ? pageI18n.translate(html, lookup, fixTag) : html);
+  const legal = page.legal ? `<p class="small">${DICT.__legal?.[lang] ?? ""}</p>\n        ` : "";
+  return {
+    ...page, lang, slug: `${t.prefix.slice(1)}/${page.slug}`,
+    title: tr(page.title), description: tr(page.description), name: tr(page.name),
+    body: tr(page.body).replace(/(<\/h1>\s*)/, `$1${legal}`),
+    faq: page.faq?.map(([q, a]) => [tr(q), tr(a)]),
+  };
+}
 
-module.exports = { PAGES, TRANSLATED, DAY_MS };
+const TRANSLATED = (data, lang) => [home(data, lang), freeGames(data, lang), ...yearPages(data, lang), ...OTHER.map((f) => localPage(f(data), lang))];
+
+module.exports = { PAGES, TRANSLATED, DAY_MS, MISSING, inEveryLanguage };

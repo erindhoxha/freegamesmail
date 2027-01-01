@@ -5,7 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const { layout, urlOf } = require("./layout");
-const { PAGES, TRANSLATED, DAY_MS } = require("./pages");
+const { PAGES, TRANSLATED, DAY_MS, MISSING } = require("./pages");
 const i18n = require("./i18n");
 const { searchIndex } = require("./gamelist");
 const { ready } = require("./config");
@@ -171,6 +171,7 @@ async function main() {
   await games.fillInfo(data.gamePages, data.info, now);
   const translated = i18n.CODES.filter((c) => c !== "en").flatMap((lang) => [...TRANSLATED(data, lang), ...games.pages(data, lang)]);
   const pages = [...PAGES.flatMap((page) => page(data)), ...translated, ...games.pages(data)];
+  if (MISSING.size) console.warn(`::warning::translate in pages-i18n.json: ${JSON.stringify([...MISSING])}`);
   for (const p of pages) if (["/", "/free-games"].includes(p.path)) p.modified = newest;
   const listed = pages.filter((p) => !p.noindex);
   // A home page in another language is es/index.html, so it's at /es/.

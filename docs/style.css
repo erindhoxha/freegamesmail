@@ -388,5 +388,5 @@ a:hover .claim { text-decoration: underline; }
 }
 /* Phones: the language menu takes the place of Schedule, which is in the footer too. */
 @media (max-width: 560px) {
-  .links:has(.lang-menu) a[href="/when-are-games-free"] { display: none; }
+  .links:has(.lang-menu) a[href$="/when-are-games-free"] { display: none; }
 }
