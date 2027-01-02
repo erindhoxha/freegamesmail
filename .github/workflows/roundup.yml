@@ -1,8 +1,8 @@
 name: Other games draft
 
 # When there are new free games on other stores, makes them (roundup.js) a Mailjet campaign draft
-# for the FreeGamesMail list and emails a test copy to TEST_RECIPIENT. Nothing reaches subscribers
-# until the draft is sent by hand in Mailjet > Campaigns > Drafts. The games it drafted are noted in
+# for the FreeGamesMail list and emails a test copy to TEST_RECIPIENT. Then it sends it
+# to the list right away (AUTO_SEND=off: it stays a draft). The games it drafted are noted in
 # data/roundup-sent.json and committed, so the next draft only has new ones.
 on:
   schedule:
