@@ -46,7 +46,7 @@ const initial = (title) => `<b aria-hidden="true">${esc((title.match(/[A-Za-z0-9
 const row = (g, lang = "en") => {
   const t = i18n.LANGS[lang];
   const title = t.dir === "rtl" ? `<bdi>${esc(g.title)}</bdi>` : esc(g.title);
-  const inner = `<span class="thumb">${g.image ? `<img src="${esc(thumb(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}${initial(g.title)}</span><span class="about"><strong>${title}${g.live ? ` <em class="now">${esc(t.free)}</em>` : ""}</strong><small>${esc(info(g, lang))}</small></span><span class="on" data-on="${g.store}">${g.store}</span>`;
+  const inner = `<span class="thumb">${g.image ? `<img src="${esc(thumb(g.image))}" alt="${esc(g.title)}" aria-hidden="true" loading="lazy" onerror="this.remove()" />` : ""}${initial(g.title)}</span><span class="about"><strong>${title}${g.live ? ` <em class="now">${esc(t.free)}</em>` : ""}</strong><small>${esc(info(g, lang))}</small></span><span class="on" data-on="${g.store}">${g.store}</span>`;
   // A past giveaway of a game with its own page (gamepages.js) links there; the rest go to the store.
   const link = g.page ? `<a href="${t.prefix}${g.page}">${inner}</a>` : g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div>${inner}</div>`;
   return `

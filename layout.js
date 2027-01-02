@@ -96,7 +96,7 @@ function layout(page, pages) {
   <body>
     <nav class="site-nav" aria-label="Main">
       <div>
-        <a class="brand" href="${p}/"${page.home ? ' aria-current="page"' : ""}><img src="/favicon.svg" alt="" width="24" height="24" /><span>Free Games Mail</span></a>
+        <a class="brand" href="${p}/"${page.home ? ' aria-current="page"' : ""}><svg viewBox="0 0 512 512" width="24" height="24" aria-hidden="true" focusable="false"><rect width="512" height="512" fill="#0E1424"/><path fill="#F1F4F8" d="M156 112h216v64H240v56h112v64H240v104h-84z"/></svg><span>Free Games Mail</span></a>
         <div class="links">
           <a href="${p}/free-games"${page.path === "/free-games" || page.year || page.game ? ' aria-current="page"' : ""}>${esc(t.navFree)}</a>
           <a class="cta" href="${p}/#email">${esc(t.signUp)}</a>${page.path ? `
@@ -140,4 +140,8 @@ ${page.home ? COFFEE : ""}        <p>${esc(t.notAffiliated)}</p>
 `;
 }
 
-module.exports = { layout, esc, urlOf, SITE };
+// Every page gets a title short enough for search results (page-i18n.js fitTitle).
+const { fitTitle } = require("./page-i18n");
+const fitted = (page, pages) => fitTitle(layout(page, pages));
+
+module.exports = { layout: fitted, esc, urlOf, SITE };

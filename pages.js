@@ -68,7 +68,7 @@ function shareButton(g, lang = "en") {
 
 // detail: HTML. share: adds the Share button.
 function row(g, detail, share, after = "", lang = "en") {
-  const image = g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : "";
+  const image = g.image ? `<img src="${esc(g.image)}" alt="${esc(g.title)}" aria-hidden="true" loading="lazy" onerror="this.remove()" />` : "";
   const text = `<span class="thumb">${image}</span><span><strong>${gameTitle(g, lang)}</strong><small>${detail}</small>${after}</span>`;
   return `
             <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${text}</a>` : `<div>${text}</div>`}${share ? shareButton(g, lang) : ""}</li>`;
@@ -76,7 +76,7 @@ function row(g, detail, share, after = "", lang = "en") {
 // A game as a large picture with its name below, for the list page and the home page's cards.
 // Near the top of both, so it loads straight away: it's usually the page's largest picture.
 const tile = (g, lang = "en") => `
-          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" fetchpriority="high" onerror="this.remove()" />` : ""}</span><strong>${gameTitle(g, lang)}</strong><small class="price">${liveDetail(g, lang)}</small>${liveClaim(g, lang)}</a>${shareButton(g, lang)}</li>`;
+          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="${esc(g.title)}" aria-hidden="true" fetchpriority="high" onerror="this.remove()" />` : ""}</span><strong>${gameTitle(g, lang)}</strong><small class="price">${liveDetail(g, lang)}</small>${liveClaim(g, lang)}</a>${shareButton(g, lang)}</li>`;
 // "$27.99 FREE Claim by Dec 27, 5 PM GMT", with the normal price struck out. A free weekend isn't
 // yours to keep, so it shows no price. docs/times.js changes the time to the visitor's own time zone.
 const liveDetail = (g, lang = "en") => {
@@ -119,7 +119,7 @@ const small = (url) => {
 // One of the latest giveaways on the home page, with a badge while it's still free.
 const givenTile = (g, lang = "en") => {
   const t = T(lang);
-  const inner = `<span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="" loading="lazy" onerror="this.remove()" />` : ""}${g.live ? `<em class="now">${esc(t.free)}</em>` : ""}</span><strong>${gameTitle(g, lang)}</strong><small>${esc(dayIn(g.from, lang))}${g.price ? esc(t.normallyAfter(usd(g.price, lang))) : ""}</small>`;
+  const inner = `<span class="thumb">${g.image ? `<img src="${esc(small(g.image))}" alt="${esc(g.title)}" aria-hidden="true" loading="lazy" onerror="this.remove()" />` : ""}${g.live ? `<em class="now">${esc(t.free)}</em>` : ""}</span><strong>${gameTitle(g, lang)}</strong><small>${esc(dayIn(g.from, lang))}${g.price ? esc(t.normallyAfter(usd(g.price, lang))) : ""}</small>`;
   return `
           <li>${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${inner}</a>` : inner}</li>`;
 };
@@ -273,9 +273,9 @@ const otherPrice = (g, lang = "en") =>
   `${g.worth ? `<s>${usd(g.worth, lang)}</s> ` : ""}<em class="free">${esc(T(lang).free)}</em><span class="ends">${esc(g.until ? T(lang).until(dayIn(g.until, lang)) : T(lang).whileLasts)}</span>`;
 const claimText = (g, lang = "en") => T(lang)[g.kind === "loot" ? "claim" : ["itch.io", "IndieGala"].includes(g.store) ? "downloadFree" : "claimFree"];
 const otherTile = (g, lang = "en") => `
-          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}${storeLabel(g)}</span><strong>${gameTitle(g, lang)}</strong><small class="price">${otherPrice(g, lang)}</small><span class="claim">${esc(claimText(g, lang))} <span aria-hidden="true">${arrow(lang)}</span></span></a></li>`;
+          <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(g.image)}" alt="${esc(g.title)}" aria-hidden="true" loading="lazy" onerror="this.remove()" />` : ""}${storeLabel(g)}</span><strong>${gameTitle(g, lang)}</strong><small class="price">${otherPrice(g, lang)}</small><span class="claim">${esc(claimText(g, lang))} <span aria-hidden="true">${arrow(lang)}</span></span></a></li>`;
 const lootRow = (g, lang = "en") => `
-            <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(g.image)}" alt="" loading="lazy" onerror="this.remove()" />` : ""}</span><span><strong>${gameTitle(g, lang)}</strong><small class="price">${storeLabel(g)}${otherPrice(g, lang)}</small></span><span class="claim">${esc(claimText(g, lang))}</span></a></li>`;
+            <li><a href="${esc(g.url)}" target="_blank" rel="noopener"><span class="thumb">${g.image ? `<img src="${esc(g.image)}" alt="${esc(g.title)}" aria-hidden="true" loading="lazy" onerror="this.remove()" />` : ""}</span><span><strong>${gameTitle(g, lang)}</strong><small class="price">${storeLabel(g)}${otherPrice(g, lang)}</small></span><span class="claim">${esc(claimText(g, lang))}</span></a></li>`;
 const showMore = (items, shown, render, list, lang = "en") =>
   `<ul class="${list}">${items.slice(0, shown).map((g) => render(g, lang)).join("")}
         </ul>${items.length > shown ? `

@@ -185,7 +185,7 @@ function card(p, info, lang = "en") {
   const stores = STORES.filter((s) => p.giveaways.some((g) => g.store === s));
   return `
           <a class="gp-card" href="${t.prefix}${p.path}">
-            <span class="gp-pic" aria-hidden="true">${esc((name.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase())}${image ? `<img src="${esc(picture(image))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>
+            <span class="gp-pic" aria-hidden="true">${esc((name.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase())}${image ? `<img src="${esc(picture(image))}" alt="${esc(name)}" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</span>
             <span class="gp-body">
               <strong>${esc(name)}</strong>${about ? `
               <span class="gp-blurb"${about.english ? ' lang="en"' : ""}>${esc(about.text)}</span>` : ""}
