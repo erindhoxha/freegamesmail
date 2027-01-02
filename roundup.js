@@ -126,12 +126,28 @@ async function mailjet(method, resource, body) {
   return res.json();
 }
 
+// A campaign for the same games made in the last day. Drafts go out on their own, so this stops a
+// second send when a run's data/roundup-sent.json didn't get committed (the next run would try again).
+const DAY_MS = 24 * 60 * 60 * 1000;
+const undated = (title) => String(title).replace(/ \d{4}-\d{2}-\d{2}: /, ": ");
+async function madeRecently(title, now = Date.now()) {
+  const res = await mailjet("GET", "v3/REST/campaigndraft?Sort=ID+DESC&Limit=50");
+  return (res.Data || []).find((d) => now - new Date(d.CreatedAt).getTime() < DAY_MS && undated(d.Title) === undated(title)) || null;
+}
+
+// Returns the new draft's ID, or null when a campaign for these games was already made today.
 async function makeDraft({ subject, html, text }, games) {
   for (const name of ["MJ_APIKEY_PUBLIC", "MJ_APIKEY_PRIVATE", "TEST_RECIPIENT"])
     if (!process.env[name]) throw new Error(`Missing env var ${name}`);
+  const title = `Roundup ${new Date().toISOString().slice(0, 10)}: ${games.map((g) => g.title).join(", ")}`.slice(0, 250);
+  const earlier = await madeRecently(title);
+  if (earlier) {
+    console.log(`Campaign ${earlier.ID} "${title}" was already made in the last day; not making or sending another.`);
+    return null;
+  }
   const draft = await mailjet("POST", "v3/REST/campaigndraft", {
     Locale: "en_US", Sender: FROM.name, SenderName: FROM.name, SenderEmail: FROM.email, Subject: subject,
-    ContactsListID: LIST_ID, Title: `Roundup ${new Date().toISOString().slice(0, 10)}: ${games.map((g) => g.title).join(", ")}`.slice(0, 250),
+    ContactsListID: LIST_ID, Title: title,
   });
   const id = draft.Data[0].ID;
   await mailjet("POST", `v3/REST/campaigndraft/${id}/detailcontent`, { "Html-part": html, "Text-part": text });
@@ -156,6 +172,7 @@ async function main() {
   }
   const id = await makeDraft(email, games);
   noteSent(sent, games, now);
+  if (!id) return;
   if ((process.env.AUTO_SEND || "").toLowerCase() === "off")
     return console.log(`Draft ${id} is ready, and a test copy went to TEST_RECIPIENT. Send it from Mailjet > Campaigns > Drafts.`);
   try {
