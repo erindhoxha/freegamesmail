@@ -119,9 +119,9 @@ function layout(page, pages) {
           <li><a href="${p}/${g.slug}">${esc(pages.find((x) => x.lang === lang && x.path === g.path)?.name || g.name)}</a></li>`).join("")}
         </ul>
         <ul>
-          <li><a href="https://epicfreegamesmail.com${p && `${p}/`}">Epic Free Games Mail</a></li>
-          <li><a href="https://steamfreegamesmail.com${p && `${p}/`}">Steam Free Games Mail</a></li>
-          <li><a href="https://gogfreegamesmail.com${p && `${p}/`}">GOG Free Games Mail</a></li>
+          <li><a href="https://epicfreegamesmail.com${p}/">Epic Free Games Mail</a></li>
+          <li><a href="https://steamfreegamesmail.com${p}/">Steam Free Games Mail</a></li>
+          <li><a href="https://gogfreegamesmail.com${p}/">GOG Free Games Mail</a></li>
         </ul>
         <ul>
           <li><a href="${p}/about">${esc(t.about)}</a></li>
