@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>क्या Day of Infamy फ्री है?</h1>
         <p class="gp-answer"><strong>अभी नहीं।</strong> Day of Infamy: Steam पर 2 फ्री वीकेंड। आखिरी बार Steam पर फ्री वीकेंड, 24 अप्रैल 2018।</p>
+        <form class="gp-signup" action="/hi/" data-only="steam">
+          <p><strong>अगला गेम ईमेल पर पाएं</strong></p>
+          <label class="visually-hidden" for="gp-email">ईमेल पता</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">साइन अप</button>
+          </div>
+          <p class="small">Epic, Steam और GOG के लिए मुफ्त न्यूज़लेटर। एक या तीनों चुनें (अंग्रेज़ी में)।</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/447820/header.jpg?t=1738783161" alt="Day of Infamy" decoding="async" onerror="this.remove()">
         <p lang="en">Experience close-quarters battles in iconic WWII settings. Defend the line, storm the beach, torch the enemy, or use a radio to call in fire support. Day of Infamy is a teamwork-oriented shooter that will keep you on your toes and coming back for more with its diverse game modes and authentic arsenal.</p>
         <p class="gp-by">डेवलपर: New World Interactive. विवरण Steam से।</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/hi/game/day-of-infamy","url":"https://freegamesmail.com/hi/game/day-of-infamy","name":"क्या Day of Infamy फ्री है? Steam पर फ्री रहने की हर तारीख","description":"Day of Infamy: Steam पर 2 फ्री वीकेंड: 24 अप्रैल 2018; 28 सित॰ 2017। क्या यह अभी फ्री है, और यह कब-कब फ्री था।","inLanguage":"hi","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2018-04-24","about":{"@type":"VideoGame","name":"Day of Infamy","description":"Experience close-quarters battles in iconic WWII settings. Defend the line, storm the beach, torch the enemy, or use a radio to call in fire support. Day of Infamy is a teamwork-oriented shooter that will keep you on your toes and coming back for more with its diverse game modes and authentic arsenal.","author":{"@type":"Organization","name":"New World Interactive"},"publisher":{"@type":"Organization","name":"New World Interactive"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://freegamesmail.com/hi/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Day of Infamy","item":"https://freegamesmail.com/hi/game/day-of-infamy"}]}]}</script>
   </body>

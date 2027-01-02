@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>هل Tell Me Why مجانية؟</h1>
         <p class="gp-answer"><strong>ليس الآن.</strong> Tell Me Why: هديتان على Steam. آخرها هدية على Steam، 1 يونيو – 1 يوليو 2026.</p>
+        <form class="gp-signup" action="/ar/" data-only="steam">
+          <p><strong>احصل على اللعبة التالية بالبريد</strong></p>
+          <label class="visually-hidden" for="gp-email">البريد الإلكتروني</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">اشترك</button>
+          </div>
+          <p class="small">نشرات مجانية لـ Epic وSteam وGOG. اختر واحدة أو الثلاث (باللغة الإنجليزية).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1180660/header.jpg?t=1780349055" alt="Tell Me Why" decoding="async" onerror="this.remove()">
         <p lang="en">Tell Me Why is the multi-award winning episodic adventure game from Dontnod Entertainment in which twins use their supernatural bond to discover the truth of their troubled past.</p>
         <p class="gp-by">من تطوير DONTNOD Entertainment ونشر Xbox Game Studios. الوصف من Steam.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ar/game/tell-me-why","url":"https://freegamesmail.com/ar/game/tell-me-why","name":"هل Tell Me Why مجانية؟ كل المرات التي كانت فيها مجانية على Steam","description":"Tell Me Why: هديتان على Steam: 1 يونيو – 1 يوليو 2026; 31 مايو – 1 يوليو 2024. هل هي مجانية الآن، وكل مواعيدها المجانية.","inLanguage":"ar","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2026-06-01","about":{"@type":"VideoGame","name":"Tell Me Why","description":"Tell Me Why is the multi-award winning episodic adventure game from Dontnod Entertainment in which twins use their supernatural bond to discover the truth of their troubled past.","author":{"@type":"Organization","name":"DONTNOD Entertainment"},"publisher":{"@type":"Organization","name":"Xbox Game Studios"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://freegamesmail.com/ar/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Tell Me Why","item":"https://freegamesmail.com/ar/game/tell-me-why"}]}]}</script>
   </body>

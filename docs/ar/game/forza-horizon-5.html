@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>هل Forza Horizon 5 مجانية؟</h1>
         <p class="gp-answer"><strong>ليس الآن.</strong> Forza Horizon 5: عطلتا نهاية أسبوع مجانيتان على Steam. آخرها عطلة نهاية أسبوع مجانية على Steam، 13 سبتمبر 2024.</p>
+        <form class="gp-signup" action="/ar/" data-only="steam">
+          <p><strong>احصل على اللعبة التالية بالبريد</strong></p>
+          <label class="visually-hidden" for="gp-email">البريد الإلكتروني</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">اشترك</button>
+          </div>
+          <p class="small">نشرات مجانية لـ Epic وSteam وGOG. اختر واحدة أو الثلاث (باللغة الإنجليزية).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg?t=1788546569" alt="Forza Horizon 5" decoding="async" onerror="this.remove()">
         <p>مغامرتك الفائقة في Horizon بانتظارك! استكشف مناظر العالم المفتوح النابضة بالحياة والمتطورة دومًا في المكسيك مع أساليب الحركة الممتعة بلا حدود أثناء قيادة مئات من أعظم السيارات في العالم. ابدأ مغامرتك في Horizon اليوم وأضف إلى قائمة رغباتك!</p>
         <p class="gp-by">من تطوير Playground Games ونشر Xbox Game Studios. الوصف من Steam.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ar/game/forza-horizon-5","url":"https://freegamesmail.com/ar/game/forza-horizon-5","name":"هل Forza Horizon 5 مجانية؟ كل المرات التي كانت فيها مجانية على Steam","description":"Forza Horizon 5: عطلتا نهاية أسبوع مجانيتان على Steam: 13 سبتمبر 2024; 17 أغسطس 2023. هل هي مجانية الآن، وكل مواعيدها المجانية.","inLanguage":"ar","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2024-09-13","about":{"@type":"VideoGame","name":"Forza Horizon 5","description":"مغامرتك الفائقة في Horizon بانتظارك! استكشف مناظر العالم المفتوح النابضة بالحياة والمتطورة دومًا في المكسيك مع أساليب الحركة الممتعة بلا حدود أثناء قيادة مئات من أعظم السيارات في العالم. ابدأ مغامرتك في Horizon اليوم وأضف إلى قائمة رغباتك!","author":{"@type":"Organization","name":"Playground Games"},"publisher":{"@type":"Organization","name":"Xbox Game Studios"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://freegamesmail.com/ar/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Forza Horizon 5","item":"https://freegamesmail.com/ar/game/forza-horizon-5"}]}]}</script>
   </body>

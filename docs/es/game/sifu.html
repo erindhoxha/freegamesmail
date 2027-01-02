@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>¿Sifu es gratis?</h1>
         <p class="gp-answer"><strong>Ahora mismo no.</strong> Sifu ha tenido 2 regalos en Epic. El último fue un regalo en Epic, 22–29 may 2025.</p>
+        <form class="gp-signup" action="/es/" data-only="epic">
+          <p><strong>Recibe el próximo por correo</strong></p>
+          <label class="visually-hidden" for="gp-email">Correo electrónico</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Suscribirse</button>
+          </div>
+          <p class="small">Boletines gratis para Epic, Steam y GOG. Elige uno o los tres (en inglés).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2138710/header.jpg" alt="Sifu" decoding="async" onerror="this.remove()">
         <p>Sifu es un juego de peleas realista en tercera persona con unas excelentes mecánicas de combate basadas en el kung\-fu y acción cinemática de artes marciales que te embarcará en el camino de la venganza.</p>
         <p class="gp-by">De Sloclap. Descripción de Epic Games Store.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/es/game/sifu","url":"https://freegamesmail.com/es/game/sifu","name":"¿Sifu es gratis? Todas las veces que fue gratis en Epic","description":"Sifu ha tenido 2 regalos en Epic: 22–29 may 2025; 31 dic 2024 – 1 ene 2025. Si es gratis ahora y todas las fechas en que lo fue.","inLanguage":"es","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2025-05-22","about":{"@type":"VideoGame","name":"Sifu","description":"Sifu es un juego de peleas realista en tercera persona con unas excelentes mecánicas de combate basadas en el kung\\-fu y acción cinemática de artes marciales que te embarcará en el camino de la venganza.","author":{"@type":"Organization","name":"Sloclap"},"publisher":{"@type":"Organization","name":"Sloclap"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://freegamesmail.com/es/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Sifu","item":"https://freegamesmail.com/es/game/sifu"}]}]}</script>
   </body>

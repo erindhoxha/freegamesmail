@@ -228,6 +228,13 @@ const SCRIPT = `
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>`;
 
 // data.gamePages (from build.js), data.info (the three repos' game-info.json) and
@@ -270,6 +277,15 @@ function pages({ gamePages: all, info, storePages }, lang = "en") {
       body: `<div class="gp">
         <h1>${esc(w.h1(name))}</h1>
         ${answer(page, esc(name), lang)}
+        <form class="gp-signup" action="${t.prefix}/" data-only="${stores.map((s) => s.toLowerCase()).join(",")}">
+          <p><strong>${esc(t.noteTitle)}</strong></p>
+          <label class="visually-hidden" for="gp-email">${esc(t.email)}</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">${esc(t.signUp)}</button>
+          </div>
+          <p class="small">${esc(t.noteText)}</p>
+        </form>
         ${image ? `<img class="gp-hero" src="${esc(picture(image))}" alt="${esc(name)}" decoding="async" onerror="this.remove()">` : ""}
         ${about ? `<p${about.english ? ' lang="en"' : ""}>${esc(about.text)}</p>
         <p class="gp-by">${by ? `${esc(by.replace(/\.$/, ""))}. ` : ""}${esc(w.from(about.from))}</p>` : ""}

@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Czy Call of Duty: Black Ops II jest za darmo?</h1>
         <p class="gp-answer"><strong>Teraz nie.</strong> Call of Duty: Black Ops II: 2 darmowe weekendy na Steam. Ostatnio darmowy weekend na Steam, 10 maj 2013.</p>
+        <form class="gp-signup" action="/pl/" data-only="steam">
+          <p><strong>Następną dostaniesz mailem</strong></p>
+          <label class="visually-hidden" for="gp-email">Adres e-mail</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Zapisz się</button>
+          </div>
+          <p class="small">Darmowe newslettery dla Epic, Steam i GOG. Wybierz jeden albo wszystkie trzy (po angielsku).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/202970/header.jpg?t=1780962925" alt="Call of Duty: Black Ops II" decoding="async" onerror="this.remove()">
         <p lang="en">Pushing the boundaries of what fans have come to expect from the record-setting entertainment franchise, Call of Duty®: Black Ops II propels players into a near future Cold War</p>
         <p class="gp-by">Twórca: Treyarch, wydawca: Activision. Opis z Steam.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/pl/game/call-of-duty-black-ops-ii","url":"https://freegamesmail.com/pl/game/call-of-duty-black-ops-ii","name":"Czy Call of Duty: Black Ops II jest za darmo? Wszystkie rozdania na Steam","description":"Call of Duty: Black Ops II: 2 darmowe weekendy na Steam: 10 maj 2013; 21 lut 2013. Czy jest za darmo teraz i wszystkie daty.","inLanguage":"pl","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2013-05-10","about":{"@type":"VideoGame","name":"Call of Duty: Black Ops II","description":"Pushing the boundaries of what fans have come to expect from the record-setting entertainment franchise, Call of Duty®: Black Ops II propels players into a near future Cold War","author":{"@type":"Organization","name":"Treyarch"},"publisher":{"@type":"Organization","name":"Activision"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://freegamesmail.com/pl/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Call of Duty: Black Ops II","item":"https://freegamesmail.com/pl/game/call-of-duty-black-ops-ii"}]}]}</script>
   </body>

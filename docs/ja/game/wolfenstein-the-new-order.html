@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Wolfenstein The New Order は無料？</h1>
         <p class="gp-answer"><strong>いまは無料ではありません。</strong>Wolfenstein The New Order：Epicで2回の配布。最近はEpicでの無料配布（2022年12月20日～12月21日）でした。</p>
+        <form class="gp-signup" action="/ja/" data-only="epic">
+          <p><strong>次のゲームをメールで</strong></p>
+          <label class="visually-hidden" for="gp-email">メールアドレス</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">登録</button>
+          </div>
+          <p class="small">Epic、Steam、GOG の無料ニュースレター。1つでも3つでも選べます（英語）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201810/header.jpg" alt="Wolfenstein The New Order" decoding="async" onerror="this.remove()">
         <p>『Wolfenstein®: The New Order』は、一人称視点のシューターゲームというジャンルを確立した『Wolfenstein』シリーズのリブートとなるゲーム。 奴らは我々の歴史を変え、世界を歪めてしまった。1960年代のパラレルワールドを舞台に、誰もが知る敵によって支配されている未知の世界を発見しよう。</p>
         <p class="gp-by">開発：Machine Games、販売：Bethesda Softworks. 説明は Epic Games Store より。</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ja/game/wolfenstein-the-new-order","url":"https://freegamesmail.com/ja/game/wolfenstein-the-new-order","name":"Wolfenstein The New Order は無料？Epicで無料だったすべての期間","description":"Wolfenstein The New Order：Epicで2回の配布：2022年12月20日～12月21日; 2022年6月2日～6月9日。いま無料かどうかと、無料だったすべての日付。","inLanguage":"ja","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2022-12-20","about":{"@type":"VideoGame","name":"Wolfenstein The New Order","description":"『Wolfenstein®: The New Order』は、一人称視点のシューターゲームというジャンルを確立した『Wolfenstein』シリーズのリブートとなるゲーム。 奴らは我々の歴史を変え、世界を歪めてしまった。1960年代のパラレルワールドを舞台に、誰もが知る敵によって支配されている未知の世界を発見しよう。","author":{"@type":"Organization","name":"Machine Games"},"publisher":{"@type":"Organization","name":"Bethesda Softworks"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://freegamesmail.com/ja/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Wolfenstein The New Order","item":"https://freegamesmail.com/ja/game/wolfenstein-the-new-order"}]}]}</script>
   </body>

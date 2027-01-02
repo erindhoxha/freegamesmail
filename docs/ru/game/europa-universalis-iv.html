@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Europa Universalis IV бесплатно?</h1>
         <p class="gp-answer"><strong>Сейчас нет.</strong> Europa Universalis IV: 2 раздачи в Epic и 3 бесплатных выходных в Steam. Последний раз — бесплатные выходные в Steam, 17 окт. 2024 г..</p>
+        <form class="gp-signup" action="/ru/" data-only="epic,steam">
+          <p><strong>Следующую — на почту</strong></p>
+          <label class="visually-hidden" for="gp-email">Электронная почта</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Подписаться</button>
+          </div>
+          <p class="small">Бесплатные рассылки для Epic, Steam и GOG. Выберите одну или все три (на английском).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236850/header.jpg?t=1790873960" alt="Europa Universalis IV" decoding="async" onerror="this.remove()">
         <p>Управляйте своими землями и миром с полной свободой действий, проработанным игровым процессом и исторической точностью.</p>
         <p class="gp-by">Разработчик: Paradox Development Studio, Paradox Tinto, издатель: Paradox Interactive. Описание из Steam.</p>
@@ -201,6 +210,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ru/game/europa-universalis-iv","url":"https://freegamesmail.com/ru/game/europa-universalis-iv","name":"Europa Universalis IV бесплатно? Все раздачи в Epic и Steam","description":"Europa Universalis IV: 2 раздачи в Epic и 3 бесплатных выходных в Steam: 17 окт. 2024 г.; 10–17 авг. 2023 г.; 30 сент. – 7 окт. 2021 г. и другие. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2024-10-17","about":{"@type":"VideoGame","name":"Europa Universalis IV","description":"Управляйте своими землями и миром с полной свободой действий, проработанным игровым процессом и исторической точностью.","author":{"@type":"Organization","name":"Paradox Development Studio, Paradox Tinto"},"publisher":{"@type":"Organization","name":"Paradox Interactive"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://freegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Europa Universalis IV","item":"https://freegamesmail.com/ru/game/europa-universalis-iv"}]}]}</script>
   </body>

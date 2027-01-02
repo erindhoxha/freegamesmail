@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Hyper Light Drifter está grátis?</h1>
         <p class="gp-answer"><strong>Agora não.</strong> Hyper Light Drifter já teve 2 jogos dados na Epic. O último foi um jogo dado na Epic, 27 – 28 de dez. de 2019.</p>
+        <form class="gp-signup" action="/pt-br/" data-only="epic">
+          <p><strong>Receba o próximo por e-mail</strong></p>
+          <label class="visually-hidden" for="gp-email">E-mail</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Inscrever-se</button>
+          </div>
+          <p class="small">Newsletters grátis para Epic, Steam e GOG. Escolha uma ou as três (em inglês).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257850/header.jpg" alt="Hyper Light Drifter" decoding="async" onerror="this.remove()">
         <p>Ecos de um passado sombrio e violento ressoam por uma terra selvagem, imersa em tesouros e sangue. Hyper Light Drifter é um RPG de ação e aventura que segue a linha dos clássicos de 16 bits, com mecânicas e desenhos modernos em uma escala muito maior.</p>
         <p class="gp-by">De Heart Machine. Descrição da Epic Games Store.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/pt-br/game/hyper-light-drifter","url":"https://freegamesmail.com/pt-br/game/hyper-light-drifter","name":"Hyper Light Drifter está grátis? Todas as vezes que ficou grátis na Epic","description":"Hyper Light Drifter já teve 2 jogos dados na Epic: 27 – 28 de dez. de 2019; 15 – 22 de ago. de 2019. Se está grátis agora e todas as datas em que ficou grátis.","inLanguage":"pt-BR","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2019-12-27","about":{"@type":"VideoGame","name":"Hyper Light Drifter","description":"Ecos de um passado sombrio e violento ressoam por uma terra selvagem, imersa em tesouros e sangue. Hyper Light Drifter é um RPG de ação e aventura que segue a linha dos clássicos de 16 bits, com mecânicas e desenhos modernos em uma escala muito maior.","author":{"@type":"Organization","name":"Heart Machine"},"publisher":{"@type":"Organization","name":"Heart Machine"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://freegamesmail.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Hyper Light Drifter","item":"https://freegamesmail.com/pt-br/game/hyper-light-drifter"}]}]}</script>
   </body>

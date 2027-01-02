@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>METRO 2033 Redux 免费吗？</h1>
         <p class="gp-answer"><strong>现在不免费。</strong>METRO 2033 Redux：Epic 2 次赠送, Steam 1 次赠送 和 GOG 1 次赠送。最近一次是 Steam 赠送，2025年4月14日 – 4月16日。</p>
+        <form class="gp-signup" action="/zh/" data-only="epic,steam,gog">
+          <p><strong>通过邮件获取下一款</strong></p>
+          <label class="visually-hidden" for="gp-email">电子邮箱</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">订阅</button>
+          </div>
+          <p class="small">Epic、Steam 和 GOG 的免费通讯。选择一个或全部三个（英文）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/286690/header.jpg?t=1792681167" alt="METRO 2033 Redux" decoding="async" onerror="this.remove()">
         <p>2013年，末日灾难摧毁了这个世界，几乎消灭了所有人类，并将地球表面变成了充满污染的废土。寥寥可数的幸存者前往莫斯科地底深处避难，人类文明也因此进入新的黑暗时代。 现在，时间来到2033年。整整一代人在地下出生长大，他们那四面楚歌的地铁站城市为了生存而挣扎，不仅要与彼此争斗，还要对抗潜伏在外界的变异怪物。 您扮演的阿尔乔姆诞生于核爆前的最后时日，但从小在地底长大。一桩决定性的事件，让您冒着生命危险展开前往地铁系统核心的任务，您必须警告幸存的人类，一个恐怖的威胁即将降临。 您将在旅程中走遍各处，从地铁线路下被遗忘的幽深墓穴，到地表上的荒凉废墟，而您的行动将决定人类的命运。…</p>
         <p class="gp-by">开发商：4A Games，发行商：Deep Silver. 描述来自 GOG。</p>
@@ -201,6 +210,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/zh/game/metro-2033-redux","url":"https://freegamesmail.com/zh/game/metro-2033-redux","name":"METRO 2033 Redux 免费吗？在 Epic, Steam 和 GOG 上的所有免费记录","description":"METRO 2033 Redux：Epic 2 次赠送, Steam 1 次赠送 和 GOG 1 次赠送：2025年4月14日 – 4月16日; 2025年4月14日 – 4月16日; 2020年12月22日 – 12月23日 等。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2025-04-14","about":{"@type":"VideoGame","name":"METRO 2033 Redux","description":"2013年，末日灾难摧毁了这个世界，几乎消灭了所有人类，并将地球表面变成了充满污染的废土。寥寥可数的幸存者前往莫斯科地底深处避难，人类文明也因此进入新的黑暗时代。 现在，时间来到2033年。整整一代人在地下出生长大，他们那四面楚歌的地铁站城市为了生存而挣扎，不仅要与彼此争斗，还要对抗潜伏在外界的变异怪物。 您扮演的阿尔乔姆诞生于核爆前的最后时日，但从小在地底长大。一桩决定性的事件，让您冒着生命危险展开前往地铁系统核心的任务，您必须警告幸存的人类，一个恐怖的威胁即将降临。 您将在旅程中走遍各处，从地铁线路下被遗忘的幽深墓穴，到地表上的荒凉废墟，而您的行动将决定人类的命运。…","author":{"@type":"Organization","name":"4A Games"},"publisher":{"@type":"Organization","name":"Deep Silver"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://freegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"METRO 2033 Redux","item":"https://freegamesmail.com/zh/game/metro-2033-redux"}]}]}</script>
   </body>

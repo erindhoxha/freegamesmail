@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Alien: Isolation бесплатно?</h1>
         <p class="gp-answer"><strong>Сейчас нет.</strong> Alien: Isolation: 4 раздачи в Epic. Последний раз — раздача в Epic, 28–29 дек. 2026 г..</p>
+        <form class="gp-signup" action="/ru/" data-only="epic">
+          <p><strong>Следующую — на почту</strong></p>
+          <label class="visually-hidden" for="gp-email">Электронная почта</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Подписаться</button>
+          </div>
+          <p class="small">Бесплатные рассылки для Epic, Steam и GOG. Выберите одну или все три (на английском).</p>
+        </form>
         <img class="gp-hero" src="https://cdn1.epicgames.com/df37f065c3f14eadbf011177396e2966/offer/EGS_AlienIsolation_CreativeAssembly_S5-1920x1080-1cf3b9a86adcefeebf903451b1b3fb49.jpg?h=300&amp;w=640&amp;resize=1" alt="Alien: Isolation" decoding="async" onerror="this.remove()">
         <p>Ощутите подлинный страх в мире Alien: Isolation — триллере с атмосферой ужаса и смертельной угрозы. Создано на базе CATHODE™.</p>
         <p class="gp-by">Разработчик: Creative Assembly, издатель: SEGA. Описание из Epic Games Store.</p>
@@ -199,6 +208,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ru/game/alien-isolation","url":"https://freegamesmail.com/ru/game/alien-isolation","name":"Alien: Isolation бесплатно? Все раздачи в Epic","description":"Alien: Isolation: 4 раздачи в Epic: 28–29 дек. 2026 г.; 19–26 нояб. 2026 г.; 22–29 апр. 2021 г. и другие. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2026-12-28","about":{"@type":"VideoGame","name":"Alien: Isolation","description":"Ощутите подлинный страх в мире Alien: Isolation — триллере с атмосферой ужаса и смертельной угрозы. Создано на базе CATHODE™.","author":{"@type":"Organization","name":"Creative Assembly"},"publisher":{"@type":"Organization","name":"SEGA"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://freegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Alien: Isolation","item":"https://freegamesmail.com/ru/game/alien-isolation"}]}]}</script>
   </body>

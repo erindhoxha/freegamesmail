@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Is The Uncertain: Last Quiet Day free?</h1>
         <p class="gp-answer"><strong>Not right now.</strong> The Uncertain: Last Quiet Day has had 2 giveaways on Steam. The last was a giveaway on Steam, Jun 5 – 9, 2020.</p>
+        <form class="gp-signup" action="/" data-only="steam">
+          <p><strong>Get the next one by email</strong></p>
+          <label class="visually-hidden" for="gp-email">Email address</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Sign up</button>
+          </div>
+          <p class="small">Free newsletters for Epic, Steam and GOG. Pick one or all three.</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/406970/header.jpg?t=1742919382" alt="The Uncertain: Last Quiet Day" decoding="async" onerror="this.remove()">
         <p>The Uncertain is an story-driven adventure game set in a post-apocalyptic world. Experience the mysterious vibe of each of carefully explored locations, solve diverse puzzles, make fateful decisions and discuss intriguing matters to find out the whole truth being kept from you.</p>
         <p class="gp-by">By ComonGames. Description from Steam.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/game/the-uncertain-last-quiet-day","url":"https://freegamesmail.com/game/the-uncertain-last-quiet-day","name":"Is The Uncertain: Last Quiet Day Free? Every Time It Was Free on Steam","description":"The Uncertain: Last Quiet Day has had 2 giveaways on Steam: Jun 5 – 9, 2020; Mar 6 – 9, 2020. Whether it's free now, and every date it was free.","inLanguage":"en","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2020-06-05","about":{"@type":"VideoGame","name":"The Uncertain: Last Quiet Day","description":"The Uncertain is an story-driven adventure game set in a post-apocalyptic world. Experience the mysterious vibe of each of carefully explored locations, solve diverse puzzles, make fateful decisions and discuss intriguing matters to find out the whole truth being kept from you.","author":{"@type":"Organization","name":"ComonGames"},"publisher":{"@type":"Organization","name":"ComonGames"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"The Uncertain: Last Quiet Day","item":"https://freegamesmail.com/game/the-uncertain-last-quiet-day"}]}]}</script>
   </body>

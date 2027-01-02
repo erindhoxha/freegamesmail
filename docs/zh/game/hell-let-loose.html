@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Hell Let Loose 免费吗？</h1>
         <p class="gp-answer"><strong>现在不免费。</strong>Hell Let Loose：Epic 1 次赠送 和 Steam 4 次免费周末。最近一次是 Steam 免费周末，2026年2月26日。</p>
+        <form class="gp-signup" action="/zh/" data-only="epic,steam">
+          <p><strong>通过邮件获取下一款</strong></p>
+          <label class="visually-hidden" for="gp-email">电子邮箱</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">订阅</button>
+          </div>
+          <p class="small">Epic、Steam 和 GOG 的免费通讯。选择一个或全部三个（英文）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/686810/7655099ca004b09198b83713ad0d8215b98f7d5f/header_alt_assets_6.jpg?t=1790181050" alt="Hell Let Loose" decoding="async" onerror="this.remove()">
         <p>快加入《Hell Let Loose》体验持续扩展的游戏内容，这是一款以第二次世界大战为背景的硬核第一人称射击游戏，最多可容纳 100 名玩家进行规模壮阔的战斗，玩家可以操作步兵、坦克、炮兵，在局势瞬息万变的前线作战，并体验以资源为本的独特实时战略型游戏生态。</p>
         <p class="gp-by">开发商：Expression Games，发行商：Team17. 描述来自 Steam。</p>
@@ -201,6 +210,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/zh/game/hell-let-loose","url":"https://freegamesmail.com/zh/game/hell-let-loose","name":"Hell Let Loose 免费吗？在 Epic 和 Steam 上的所有免费记录","description":"Hell Let Loose：Epic 1 次赠送 和 Steam 4 次免费周末：2026年2月26日; 2025年1月2日 – 1月9日; 2021年6月25日 等。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2026-02-26","about":{"@type":"VideoGame","name":"Hell Let Loose","description":"快加入《Hell Let Loose》体验持续扩展的游戏内容，这是一款以第二次世界大战为背景的硬核第一人称射击游戏，最多可容纳 100 名玩家进行规模壮阔的战斗，玩家可以操作步兵、坦克、炮兵，在局势瞬息万变的前线作战，并体验以资源为本的独特实时战略型游戏生态。","author":{"@type":"Organization","name":"Expression Games"},"publisher":{"@type":"Organization","name":"Team17"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://freegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Hell Let Loose","item":"https://freegamesmail.com/zh/game/hell-let-loose"}]}]}</script>
   </body>

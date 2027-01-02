@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Call of Juarez: Gunslinger は無料？</h1>
         <p class="gp-answer"><strong>いまは無料ではありません。</strong>Call of Juarez: Gunslinger：Steamで2回の配布。最近はSteamでの無料配布（2026年12月9日～12月11日）でした。</p>
+        <form class="gp-signup" action="/ja/" data-only="steam">
+          <p><strong>次のゲームをメールで</strong></p>
+          <label class="visually-hidden" for="gp-email">メールアドレス</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">登録</button>
+          </div>
+          <p class="small">Epic、Steam、GOG の無料ニュースレター。1つでも3つでも選べます（英語）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204450/header.jpg?t=1794323968" alt="Call of Juarez: Gunslinger" decoding="async" onerror="this.remove()">
         <p>作品説明 埃漂う金鉱から寂れた酒場まで雰囲気満点の舞台で繰り広げられるCall of Juarez®:Gunslingerは、西部劇へのオマージュにあふれた作品です。西部開拓時代にその名を轟かせる無法者を追う賞金稼ぎとして、壮大で苛烈を極める旅路を無事に生き残ろう。史実と伝説が入り交じる冒険の中で、かの西部開拓時代に名を馳せた人物たちの隠されたストーリーが明らかにされます。</p>
         <p class="gp-by">開発：Techland、販売：Techland Publishing. 説明は Steam より。</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ja/game/call-of-juarez-gunslinger","url":"https://freegamesmail.com/ja/game/call-of-juarez-gunslinger","name":"Call of Juarez: Gunslinger は無料？Steamで無料だったすべての期間","description":"Call of Juarez: Gunslinger：Steamで2回の配布：2026年12月9日～12月11日; 2021年12月9日～12月14日。いま無料かどうかと、無料だったすべての日付。","inLanguage":"ja","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2026-12-09","about":{"@type":"VideoGame","name":"Call of Juarez: Gunslinger","description":"作品説明 埃漂う金鉱から寂れた酒場まで雰囲気満点の舞台で繰り広げられるCall of Juarez®:Gunslingerは、西部劇へのオマージュにあふれた作品です。西部開拓時代にその名を轟かせる無法者を追う賞金稼ぎとして、壮大で苛烈を極める旅路を無事に生き残ろう。史実と伝説が入り交じる冒険の中で、かの西部開拓時代に名を馳せた人物たちの隠されたストーリーが明らかにされます。","author":{"@type":"Organization","name":"Techland"},"publisher":{"@type":"Organization","name":"Techland Publishing"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://freegamesmail.com/ja/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Call of Juarez: Gunslinger","item":"https://freegamesmail.com/ja/game/call-of-juarez-gunslinger"}]}]}</script>
   </body>

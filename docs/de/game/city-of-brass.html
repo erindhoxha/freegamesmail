@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Ist City of Brass gratis?</h1>
         <p class="gp-answer"><strong>Gerade nicht.</strong> City of Brass: 2 Gratis-Aktionen bei Epic. Zuletzt eine Gratis-Aktion bei Epic, 31. März – 7. Apr. 2022.</p>
+        <form class="gp-signup" action="/de/" data-only="epic">
+          <p><strong>Das nächste per E-Mail</strong></p>
+          <label class="visually-hidden" for="gp-email">E-Mail-Adresse</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Anmelden</button>
+          </div>
+          <p class="small">Kostenlose Newsletter für Epic, Steam und GOG. Wähle einen oder alle drei (auf Englisch).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/301840/header.jpg" alt="City of Brass" decoding="async" onerror="this.remove()">
         <p>Werde zum wagemutigen Dieb in City of Brass, einem Action-Abenteuer in der Ego-Perspektive von Entwicklerveteranen der BioShock-Serie.</p>
         <p class="gp-by">Von Uppercut Games. Beschreibung von Epic Games Store.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/de/game/city-of-brass","url":"https://freegamesmail.com/de/game/city-of-brass","name":"Ist City of Brass gratis? Jedes Mal, als es bei Epic gratis war","description":"City of Brass: 2 Gratis-Aktionen bei Epic: 31. März – 7. Apr. 2022; 30. Mai – 6. Juni 2019. Ob es jetzt gratis ist, und jedes Datum, an dem es gratis war.","inLanguage":"de","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2022-03-31","about":{"@type":"VideoGame","name":"City of Brass","description":"Werde zum wagemutigen Dieb in City of Brass, einem Action-Abenteuer in der Ego-Perspektive von Entwicklerveteranen der BioShock-Serie.","author":{"@type":"Organization","name":"Uppercut Games"},"publisher":{"@type":"Organization","name":"Uppercut Games"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://freegamesmail.com/de/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"City of Brass","item":"https://freegamesmail.com/de/game/city-of-brass"}]}]}</script>
   </body>

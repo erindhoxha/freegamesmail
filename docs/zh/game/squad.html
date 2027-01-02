@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Squad 免费吗？</h1>
         <p class="gp-answer"><strong>现在不免费。</strong>Squad：Steam 8 次免费周末。最近一次是 Steam 免费周末，2024年9月26日。</p>
+        <form class="gp-signup" action="/zh/" data-only="steam">
+          <p><strong>通过邮件获取下一款</strong></p>
+          <label class="visually-hidden" for="gp-email">电子邮箱</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">订阅</button>
+          </div>
+          <p class="small">Epic、Steam 和 GOG 的免费通讯。选择一个或全部三个（英文）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/393380/3445a0c71551c7c56827e5c5cb5f9ddb20513933/header_alt_assets_10.jpg?t=1796937244" alt="Squad" decoding="async" onerror="this.remove()">
         <p>Squad（战术小队）是一款战术第一人称射击，通过团队合作、持续沟通和逼真的游戏玩法提供真实的战斗体验。旨在通过 100 人大型战场、步兵与载具联合作战、基地建设和集成的 VOIP语音沟通系统拉近射击游戏与军事模拟体验之间的距离。</p>
         <p class="gp-by">开发商：Offworld. 描述来自 Steam。</p>
@@ -203,6 +212,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/zh/game/squad","url":"https://freegamesmail.com/zh/game/squad","name":"Squad 免费吗？在 Steam 上的所有免费记录","description":"Squad：Steam 8 次免费周末：2024年9月26日; 2020年4月28日; 2019年7月23日 等。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2024-09-26","about":{"@type":"VideoGame","name":"Squad","description":"Squad（战术小队）是一款战术第一人称射击，通过团队合作、持续沟通和逼真的游戏玩法提供真实的战斗体验。旨在通过 100 人大型战场、步兵与载具联合作战、基地建设和集成的 VOIP语音沟通系统拉近射击游戏与军事模拟体验之间的距离。","author":{"@type":"Organization","name":"Offworld"},"publisher":{"@type":"Organization","name":"Offworld"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://freegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Squad","item":"https://freegamesmail.com/zh/game/squad"}]}]}</script>
   </body>

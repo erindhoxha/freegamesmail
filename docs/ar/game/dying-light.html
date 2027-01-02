@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>هل Dying Light مجانية؟</h1>
         <p class="gp-answer"><strong>ليس الآن.</strong> Dying Light: 3 عطلات نهاية أسبوع مجانية على Steam. آخرها عطلة نهاية أسبوع مجانية على Steam، 22 أغسطس 2025.</p>
+        <form class="gp-signup" action="/ar/" data-only="steam">
+          <p><strong>احصل على اللعبة التالية بالبريد</strong></p>
+          <label class="visually-hidden" for="gp-email">البريد الإلكتروني</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">اشترك</button>
+          </div>
+          <p class="small">نشرات مجانية لـ Epic وSteam وGOG. اختر واحدة أو الثلاث (باللغة الإنجليزية).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239140/9d1b810b85ae46a0acbdfddf583ccbb81271183e/header.jpg?t=1793627304" alt="Dying Light" decoding="async" onerror="this.remove()">
         <p>لعبة حركة وبقاء على قيد الحياة من منظور الشخص الأول تدور أحداثها في عالم مفتوح منكوب اجتاحته كائنات الزومبي آكلة اللحوم. تجول في مدينة دمرها وباء فيروس غامض. وابحث عن المؤن واصنع الأسلحة وواجه جحافل المصابين.</p>
         <p class="gp-by">من تطوير Techland. الوصف من Steam.</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ar/game/dying-light","url":"https://freegamesmail.com/ar/game/dying-light","name":"هل Dying Light مجانية؟ كل المرات التي كانت فيها مجانية على Steam","description":"Dying Light: 3 عطلات نهاية أسبوع مجانية على Steam: 22 أغسطس 2025; 12 ديسمبر 2021; 25 فبراير 2021. هل هي مجانية الآن، وكل مواعيدها المجانية.","inLanguage":"ar","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2025-08-22","about":{"@type":"VideoGame","name":"Dying Light","description":"لعبة حركة وبقاء على قيد الحياة من منظور الشخص الأول تدور أحداثها في عالم مفتوح منكوب اجتاحته كائنات الزومبي آكلة اللحوم. تجول في مدينة دمرها وباء فيروس غامض. وابحث عن المؤن واصنع الأسلحة وواجه جحافل المصابين.","author":{"@type":"Organization","name":"Techland"},"publisher":{"@type":"Organization","name":"Techland"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://freegamesmail.com/ar/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Dying Light","item":"https://freegamesmail.com/ar/game/dying-light"}]}]}</script>
   </body>

@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Legend of Keepers: Career of a Dungeon Manager 免费吗？</h1>
         <p class="gp-answer"><strong>现在不免费。</strong>Legend of Keepers: Career of a Dungeon Manager：Steam 1 次赠送 和 GOG 1 次赠送。最近一次是 Steam 赠送，2026年4月16日 – 4月23日。</p>
+        <form class="gp-signup" action="/zh/" data-only="steam,gog">
+          <p><strong>通过邮件获取下一款</strong></p>
+          <label class="visually-hidden" for="gp-email">电子邮箱</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">订阅</button>
+          </div>
+          <p class="small">Epic、Steam 和 GOG 的免费通讯。选择一个或全部三个（英文）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/978520/header.jpg?t=1765920747" alt="Legend of Keepers: Career of a Dungeon Manager" decoding="async" onerror="this.remove()">
         <p>评测 小黑盒APP : &quot;RogueLite爬塔+地牢建设，让手下的怪物体验996快感&quot; 中国鉴赏家同好会 : &quot;以怪物公司背景的设定颇有有意思，带来了角色翻转的欢乐，同时在“和平时间内”各种公司内部怪物员工的矛盾锁引发的事件，也带来了更多的随机性和乐趣。总体来说是一款有着独特内容和体验的策略塔防游戏&quot; 关于游戏 欢迎大家参加添加游戏至愿望单随机喜加一活动，进入QQ官方交流群了解详情：1085030270 和免费demo相比，正式版游戏将增加以下新内容： 在这款roguelite地牢管理游戏中，你将成为地牢高层，带领你的怪物军团战胜勇士！ 特色 加入地下城公司，一路向上爬。…</p>
         <p class="gp-by">开发商：Goblinz Studio，发行商：Goblinz Publishing. 描述来自 GOG。</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/zh/game/legend-of-keepers-career-of-a-dungeon-manager","url":"https://freegamesmail.com/zh/game/legend-of-keepers-career-of-a-dungeon-manager","name":"Legend of Keepers: Career of a Dungeon Manager 免费吗？在 Steam 和 GOG 上的所有免费记录","description":"Legend of Keepers: Career of a Dungeon Manager：Steam 1 次赠送 和 GOG 1 次赠送：2026年4月16日 – 4月23日; 2023年12月13日 – 12月16日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2026-04-16","about":{"@type":"VideoGame","name":"Legend of Keepers: Career of a Dungeon Manager","description":"评测 小黑盒APP : \"RogueLite爬塔+地牢建设，让手下的怪物体验996快感\" 中国鉴赏家同好会 : \"以怪物公司背景的设定颇有有意思，带来了角色翻转的欢乐，同时在“和平时间内”各种公司内部怪物员工的矛盾锁引发的事件，也带来了更多的随机性和乐趣。总体来说是一款有着独特内容和体验的策略塔防游戏\" 关于游戏 欢迎大家参加添加游戏至愿望单随机喜加一活动，进入QQ官方交流群了解详情：1085030270 和免费demo相比，正式版游戏将增加以下新内容： 在这款roguelite地牢管理游戏中，你将成为地牢高层，带领你的怪物军团战胜勇士！ 特色 加入地下城公司，一路向上爬。…","author":{"@type":"Organization","name":"Goblinz Studio"},"publisher":{"@type":"Organization","name":"Goblinz Publishing"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://freegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Legend of Keepers: Career of a Dungeon Manager","item":"https://freegamesmail.com/zh/game/legend-of-keepers-career-of-a-dungeon-manager"}]}]}</script>
   </body>

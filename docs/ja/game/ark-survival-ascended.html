@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>ARK: Survival Ascended は無料？</h1>
         <p class="gp-answer"><strong>いまは無料ではありません。</strong>ARK: Survival Ascended：Steamで2回の無料ウィークエンド。最近はSteam の無料ウィークエンド（2026年12月11日～12月17日）でした。</p>
+        <form class="gp-signup" action="/ja/" data-only="steam">
+          <p><strong>次のゲームをメールで</strong></p>
+          <label class="visually-hidden" for="gp-email">メールアドレス</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">登録</button>
+          </div>
+          <p class="small">Epic、Steam、GOG の無料ニュースレター。1つでも3つでも選べます（英語）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399830/d934813ca531af0fce69fe36bc972f1c90d1aa19/header.jpg?t=1793226168" alt="ARK: Survival Ascended" decoding="async" onerror="this.remove()">
         <p>ARKは、Unreal Engine 5を使用したこの次世代のビデオゲームテクノロジーのゼロから再考されます。部族を形成し、何百ものユニークな恐竜と原始の生き物を飼いならし、繁殖させ、食物鎖の頂上までの道を探索、工芸、建設し、戦います。あなたの新しい世界が待っています！</p>
         <p class="gp-by">開発：Studio Wildcard, Grove Street Games, Instinct Games、販売：Studio Wildcard, Snail Games USA. 説明は Steam より。</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ja/game/ark-survival-ascended","url":"https://freegamesmail.com/ja/game/ark-survival-ascended","name":"ARK: Survival Ascended は無料？Steamで無料だったすべての期間","description":"ARK: Survival Ascended：Steamで2回の無料ウィークエンド：2026年12月11日～12月17日; 2026年7月10日。いま無料かどうかと、無料だったすべての日付。","inLanguage":"ja","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2026-12-11","about":{"@type":"VideoGame","name":"ARK: Survival Ascended","description":"ARKは、Unreal Engine 5を使用したこの次世代のビデオゲームテクノロジーのゼロから再考されます。部族を形成し、何百ものユニークな恐竜と原始の生き物を飼いならし、繁殖させ、食物鎖の頂上までの道を探索、工芸、建設し、戦います。あなたの新しい世界が待っています！","author":{"@type":"Organization","name":"Studio Wildcard, Grove Street Games, Instinct Games"},"publisher":{"@type":"Organization","name":"Studio Wildcard, Snail Games USA"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://freegamesmail.com/ja/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"ARK: Survival Ascended","item":"https://freegamesmail.com/ja/game/ark-survival-ascended"}]}]}</script>
   </body>

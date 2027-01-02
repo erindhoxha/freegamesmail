@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>¿Skillshot City es gratis?</h1>
         <p class="gp-answer"><strong>Ahora mismo no.</strong> Skillshot City ha tenido 3 regalos en Steam. El último fue un regalo en Steam, 8–10 jun 2020.</p>
+        <form class="gp-signup" action="/es/" data-only="steam">
+          <p><strong>Recibe el próximo por correo</strong></p>
+          <label class="visually-hidden" for="gp-email">Correo electrónico</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Suscribirse</button>
+          </div>
+          <p class="small">Boletines gratis para Epic, Steam y GOG. Elige uno o los tres (en inglés).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/308600/a996842f7ae2b8abb769548653b2ef8e318409ab/header.jpg?t=1795518026" alt="Skillshot City" decoding="async" onerror="this.remove()">
         <p lang="en">Skillshot City is a chaotic battle royale with roguelite skill builds and infinite revives. Level up fast, create ridiculous skill combos on the fly, and unleash them on cops, cars and other players. If you die, keep playing outside the circle and try to revive before the final fight!</p>
         <p class="gp-by">De Nik Nak Studios. Descripción de Steam.</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/es/game/skillshot-city","url":"https://freegamesmail.com/es/game/skillshot-city","name":"¿Skillshot City es gratis? Todas las veces que fue gratis en Steam","description":"Skillshot City ha tenido 3 regalos en Steam: 8–10 jun 2020; 11–13 may 2020; 17–19 dic 2018. Si es gratis ahora y todas las fechas en que lo fue.","inLanguage":"es","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2020-06-08","about":{"@type":"VideoGame","name":"Skillshot City","description":"Skillshot City is a chaotic battle royale with roguelite skill builds and infinite revives. Level up fast, create ridiculous skill combos on the fly, and unleash them on cops, cars and other players. If you die, keep playing outside the circle and try to revive before the final fight!","author":{"@type":"Organization","name":"Nik Nak Studios"},"publisher":{"@type":"Organization","name":"Nik Nak Studios"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://freegamesmail.com/es/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Skillshot City","item":"https://freegamesmail.com/es/game/skillshot-city"}]}]}</script>
   </body>

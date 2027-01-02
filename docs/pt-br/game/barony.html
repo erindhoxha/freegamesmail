@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Barony está grátis?</h1>
         <p class="gp-answer"><strong>Agora não.</strong> Barony já teve 1 jogo dado na Epic e 1 fim de semana grátis na Steam. O último foi um jogo dado na Epic, 30 de jul. – 6 de ago. de 2020.</p>
+        <form class="gp-signup" action="/pt-br/" data-only="epic,steam">
+          <p><strong>Receba o próximo por e-mail</strong></p>
+          <label class="visually-hidden" for="gp-email">E-mail</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Inscrever-se</button>
+          </div>
+          <p class="small">Newsletters grátis para Epic, Steam e GOG. Escolha uma ou as três (em inglês).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/371970/header.jpg" alt="Barony" decoding="async" onerror="this.remove()">
         <p lang="en">Barony is the premier first-person roguelike with cooperative play! Adventure alone, or gather a party with iconic and unusual RPG classes to face off against the brutal dungeons. Test your resourcefulness, wits, and friendships, on your quest to lift the evil lich&#39;s curse!</p>
         <p class="gp-by">De Turning Wheel LLC. Descrição da Steam.</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/pt-br/game/barony","url":"https://freegamesmail.com/pt-br/game/barony","name":"Barony está grátis? Todas as vezes que ficou grátis na Epic e Steam","description":"Barony já teve 1 jogo dado na Epic e 1 fim de semana grátis na Steam: 30 de jul. – 6 de ago. de 2020; 30 de jul. de 2020. Se está grátis agora e todas as datas em que ficou grátis.","inLanguage":"pt-BR","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2020-07-30","about":{"@type":"VideoGame","name":"Barony","description":"Barony is the premier first-person roguelike with cooperative play! Adventure alone, or gather a party with iconic and unusual RPG classes to face off against the brutal dungeons. Test your resourcefulness, wits, and friendships, on your quest to lift the evil lich's curse!","author":{"@type":"Organization","name":"Turning Wheel LLC"},"publisher":{"@type":"Organization","name":"Turning Wheel LLC"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://freegamesmail.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Barony","item":"https://freegamesmail.com/pt-br/game/barony"}]}]}</script>
   </body>

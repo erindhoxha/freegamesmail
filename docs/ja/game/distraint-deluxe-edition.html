@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>DISTRAINT: Deluxe Edition は無料？</h1>
         <p class="gp-answer"><strong>いまは無料ではありません。</strong>DISTRAINT: Deluxe Edition：Steamで1回の配布 と GOGで1回の配布。最近はGOGでの無料配布（2019年1月23日～1月25日）でした。</p>
+        <form class="gp-signup" action="/ja/" data-only="steam,gog">
+          <p><strong>次のゲームをメールで</strong></p>
+          <label class="visually-hidden" for="gp-email">メールアドレス</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">登録</button>
+          </div>
+          <p class="small">Epic、Steam、GOG の無料ニュースレター。1つでも3つでも選べます（英語）。</p>
+        </form>
         <img class="gp-hero" src="https://images.gog-statics.com/a1739118aaa0a006e9996bc6ded1306ebc1387643e1f6a4949cff83d2378151d_product_card_v2_mobile_slider_639.webp" alt="DISTRAINT: Deluxe Edition" decoding="async" onerror="this.remove()">
         <p lang="en">THE GAME DISTRAINT is a 2D psychological horror adventure game for PC . You step into the shoes of an ambitious young man named Price. In order to secure a partnership in a famous company, Price seizes the property of an elderly woman. In that very moment, he finds out the price of his humanity.</p>
         <p class="gp-by">開発：Jesse Makkonen. 説明は GOG より。</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ja/game/distraint-deluxe-edition","url":"https://freegamesmail.com/ja/game/distraint-deluxe-edition","name":"DISTRAINT: Deluxe Edition は無料？Steam と GOGで無料だったすべての期間","description":"DISTRAINT: Deluxe Edition：Steamで1回の配布 と GOGで1回の配布：2019年1月23日～1月25日; 2018年11月6日～11月7日。いま無料かどうかと、無料だったすべての日付。","inLanguage":"ja","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2019-01-23","about":{"@type":"VideoGame","name":"DISTRAINT: Deluxe Edition","description":"THE GAME DISTRAINT is a 2D psychological horror adventure game for PC . You step into the shoes of an ambitious young man named Price. In order to secure a partnership in a famous company, Price seizes the property of an elderly woman. In that very moment, he finds out the price of his humanity.","author":{"@type":"Organization","name":"Jesse Makkonen"},"publisher":{"@type":"Organization","name":"Jesse Makkonen"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://freegamesmail.com/ja/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"DISTRAINT: Deluxe Edition","item":"https://freegamesmail.com/ja/game/distraint-deluxe-edition"}]}]}</script>
   </body>

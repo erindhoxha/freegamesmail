@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Surviving Mars は無料？</h1>
         <p class="gp-answer"><strong>いまは無料ではありません。</strong>Surviving Mars：Epicで2回の配布 と Steamで1回の配布。最近はSteamでの無料配布（2021年9月7日～9月8日）でした。</p>
+        <form class="gp-signup" action="/ja/" data-only="epic,steam">
+          <p><strong>次のゲームをメールで</strong></p>
+          <label class="visually-hidden" for="gp-email">メールアドレス</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">登録</button>
+          </div>
+          <p class="small">Epic、Steam、GOG の無料ニュースレター。1つでも3つでも選べます（英語）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/464920/header.jpg?t=1779438914" alt="Surviving Mars" decoding="async" onerror="this.remove()">
         <p>『Surviving Mars』は、火星への植民と生き残りをテーマにしたSF都市建設ゲームです。コロニーの場所を決める前に、まずは資源や財政を支援してくれる宇宙開発機関を選ぶところから始めねばなりません。火星ではドームやインフラを建設し、新たな可能性を見いだすべく研究を進め、ドローンを活用しながら、効率的な植民地の形成と拡大手段を見つけていきます。植民地で使う食料は自分たちで作り、鉱物は自分で採掘しなければなりません。一日働いたらバーで一杯飲むのもお忘れなく。最も大切なのはコロニーを維持し続けること。慣れない新しい惑星ではそれが難しいのです。</p>
         <p class="gp-by">開発：Haemimont Games、販売：Paradox Interactive. 説明は Epic Games Store より。</p>
@@ -199,6 +208,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ja/game/surviving-mars","url":"https://freegamesmail.com/ja/game/surviving-mars","name":"Surviving Mars は無料？Epic と Steamで無料だったすべての期間","description":"Surviving Mars：Epicで2回の配布 と Steamで1回の配布：2021年9月7日～9月8日; 2021年3月11日～3月18日; 2019年10月10日～10月17日。いま無料かどうかと、無料だったすべての日付。","inLanguage":"ja","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2021-09-07","about":{"@type":"VideoGame","name":"Surviving Mars","description":"『Surviving Mars』は、火星への植民と生き残りをテーマにしたSF都市建設ゲームです。コロニーの場所を決める前に、まずは資源や財政を支援してくれる宇宙開発機関を選ぶところから始めねばなりません。火星ではドームやインフラを建設し、新たな可能性を見いだすべく研究を進め、ドローンを活用しながら、効率的な植民地の形成と拡大手段を見つけていきます。植民地で使う食料は自分たちで作り、鉱物は自分で採掘しなければなりません。一日働いたらバーで一杯飲むのもお忘れなく。最も大切なのはコロニーを維持し続けること。慣れない新しい惑星ではそれが難しいのです。","author":{"@type":"Organization","name":"Haemimont Games"},"publisher":{"@type":"Organization","name":"Paradox Interactive"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://freegamesmail.com/ja/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Surviving Mars","item":"https://freegamesmail.com/ja/game/surviving-mars"}]}]}</script>
   </body>

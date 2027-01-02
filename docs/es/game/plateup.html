@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>¿PlateUp! es gratis?</h1>
         <p class="gp-answer"><strong>Ahora mismo no.</strong> PlateUp! ha tenido 1 regalo en Epic y 1 fin de semana gratis en Steam. El último fue un regalo en Epic, 18–19 dic 2026.</p>
+        <form class="gp-signup" action="/es/" data-only="epic,steam">
+          <p><strong>Recibe el próximo por correo</strong></p>
+          <label class="visually-hidden" for="gp-email">Correo electrónico</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Suscribirse</button>
+          </div>
+          <p class="small">Boletines gratis para Epic, Steam y GOG. Elige uno o los tres (en inglés).</p>
+        </form>
         <img class="gp-hero" src="https://cdn1.epicgames.com/spt-assets/c77b556bacac4a69b76989c30e1731a7/plateup-komv5.png?h=300&amp;w=640&amp;resize=1" alt="PlateUp!" decoding="async" onerror="this.remove()">
         <p lang="en">Cook and serve your dishes, design and decorate your restaurants, and expand your culinary kingdom with new unlocks, abilities and dishes in procedurally-generated locations. Classic cooking action with permanent roguelite progression. Hire your friends - or do it all yourself!</p>
         <p class="gp-by">De It&#39;s happening y publicado por Yogscast Games, Gamersky Games. Descripción de Steam.</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/es/game/plateup","url":"https://freegamesmail.com/es/game/plateup","name":"¿PlateUp! es gratis? Todas las veces que fue gratis en Epic y Steam","description":"PlateUp! ha tenido 1 regalo en Epic y 1 fin de semana gratis en Steam: 18–19 dic 2026; 3 ago 2023. Si es gratis ahora y todas las fechas en que lo fue.","inLanguage":"es","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2026-12-18","about":{"@type":"VideoGame","name":"PlateUp!","description":"Cook and serve your dishes, design and decorate your restaurants, and expand your culinary kingdom with new unlocks, abilities and dishes in procedurally-generated locations. Classic cooking action with permanent roguelite progression. Hire your friends - or do it all yourself!","author":{"@type":"Organization","name":"It's happening"},"publisher":{"@type":"Organization","name":"Yogscast Games, Gamersky Games"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://freegamesmail.com/es/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"PlateUp!","item":"https://freegamesmail.com/es/game/plateup"}]}]}</script>
   </body>

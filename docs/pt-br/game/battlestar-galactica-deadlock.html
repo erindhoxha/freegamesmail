@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Battlestar Galactica Deadlock está grátis?</h1>
         <p class="gp-answer"><strong>Agora não.</strong> Battlestar Galactica Deadlock já teve 2 jogos dados na Steam. O último foi um jogo dado na Steam, 10 – 17 de jul. de 2025.</p>
+        <form class="gp-signup" action="/pt-br/" data-only="steam">
+          <p><strong>Receba o próximo por e-mail</strong></p>
+          <label class="visually-hidden" for="gp-email">E-mail</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Inscrever-se</button>
+          </div>
+          <p class="small">Newsletters grátis para Epic, Steam e GOG. Escolha uma ou as três (em inglês).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/544610/0ac8c3c9455c6d6de0749d8d99ad3329ecfada99/header.jpg?t=1763401354" alt="Battlestar Galactica Deadlock" decoding="async" onerror="this.remove()">
         <p lang="en">In Battlestar Galactica Deadlock™ you’ll take command of the Colonial Fleet in defense of the Twelve Colonies during the First Cylon War. Lead many different types of ships in this 3D tactical game. Every decision counts, your strategy will be vital – can you ensure mankind’s survival?</p>
         <p class="gp-by">De Black Lab Games e publicado por Slitherine Ltd. Descrição da Steam.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/pt-br/game/battlestar-galactica-deadlock","url":"https://freegamesmail.com/pt-br/game/battlestar-galactica-deadlock","name":"Battlestar Galactica Deadlock está grátis? Todas as vezes que ficou grátis na Steam","description":"Battlestar Galactica Deadlock já teve 2 jogos dados na Steam: 10 – 17 de jul. de 2025; 6 – 9 de abr. de 2023. Se está grátis agora e todas as datas em que ficou grátis.","inLanguage":"pt-BR","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2025-07-10","about":{"@type":"VideoGame","name":"Battlestar Galactica Deadlock","description":"In Battlestar Galactica Deadlock™ you’ll take command of the Colonial Fleet in defense of the Twelve Colonies during the First Cylon War. Lead many different types of ships in this 3D tactical game. Every decision counts, your strategy will be vital – can you ensure mankind’s survival?","author":{"@type":"Organization","name":"Black Lab Games"},"publisher":{"@type":"Organization","name":"Slitherine Ltd."}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://freegamesmail.com/pt-br/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Battlestar Galactica Deadlock","item":"https://freegamesmail.com/pt-br/game/battlestar-galactica-deadlock"}]}]}</script>
   </body>

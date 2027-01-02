@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>DEATHLOOP 免费吗？</h1>
         <p class="gp-answer"><strong>现在不免费。</strong>DEATHLOOP：Epic 2 次赠送。最近一次是 Epic 赠送，2026年12月25日 – 12月26日。</p>
+        <form class="gp-signup" action="/zh/" data-only="epic">
+          <p><strong>通过邮件获取下一款</strong></p>
+          <label class="visually-hidden" for="gp-email">电子邮箱</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">订阅</button>
+          </div>
+          <p class="small">Epic、Steam 和 GOG 的免费通讯。选择一个或全部三个（英文）。</p>
+        </form>
         <img class="gp-hero" src="https://cdn1.epicgames.com/salesEvent/salesEvent/EGS_DEATHLOOP_ArkaneStudios_S1_2560x1440-bf6d342edbd2411ccf24e326852fca93?h=300&amp;w=640&amp;resize=1" alt="DEATHLOOP" decoding="async" onerror="this.remove()">
         <p>《DEATHLOOP》是一款次世代第一人称射击游戏，由屡获殊荣的 Arkane 里昂开发。此工作室曾打造好评如潮的《Dishonored》系列。本游戏中，两名敌对刺客受困于黑礁岛神秘的时间循环，注定要永远重复同一天。</p>
         <p class="gp-by">开发商：Arkane Studios，发行商：Bethesda Softworks. 描述来自 Epic Games Store。</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/zh/game/deathloop","url":"https://freegamesmail.com/zh/game/deathloop","name":"DEATHLOOP 免费吗？在 Epic 上的所有免费记录","description":"DEATHLOOP：Epic 2 次赠送：2026年12月25日 – 12月26日; 2025年6月5日 – 6月12日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2026-12-25","about":{"@type":"VideoGame","name":"DEATHLOOP","description":"《DEATHLOOP》是一款次世代第一人称射击游戏，由屡获殊荣的 Arkane 里昂开发。此工作室曾打造好评如潮的《Dishonored》系列。本游戏中，两名敌对刺客受困于黑礁岛神秘的时间循环，注定要永远重复同一天。","author":{"@type":"Organization","name":"Arkane Studios"},"publisher":{"@type":"Organization","name":"Bethesda Softworks"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://freegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"DEATHLOOP","item":"https://freegamesmail.com/zh/game/deathloop"}]}]}</script>
   </body>

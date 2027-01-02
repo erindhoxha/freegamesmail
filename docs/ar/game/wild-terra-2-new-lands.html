@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>هل Wild Terra 2: New Lands مجانية؟</h1>
         <p class="gp-answer"><strong>ليس الآن.</strong> Wild Terra 2: New Lands: هديتان على Steam. آخرها هدية على Steam، 12–15 يونيو 2026.</p>
+        <form class="gp-signup" action="/ar/" data-only="steam">
+          <p><strong>احصل على اللعبة التالية بالبريد</strong></p>
+          <label class="visually-hidden" for="gp-email">البريد الإلكتروني</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">اشترك</button>
+          </div>
+          <p class="small">نشرات مجانية لـ Epic وSteam وGOG. اختر واحدة أو الثلاث (باللغة الإنجليزية).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1134700/4d16c9087b2bfe12d7fa8176ef084631e00761d6/header_alt_assets_11.jpg?t=1793623567" alt="Wild Terra 2: New Lands" decoding="async" onerror="this.remove()">
         <p lang="en">MMORPG full of details that create a unique immersion and the spirit of adventure! Play your role in the life-filled medieval world controlled by players.</p>
         <p class="gp-by">من تطوير Juvty Worlds. الوصف من Steam.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ar/game/wild-terra-2-new-lands","url":"https://freegamesmail.com/ar/game/wild-terra-2-new-lands","name":"هل Wild Terra 2: New Lands مجانية؟ كل المرات التي كانت فيها مجانية على Steam","description":"Wild Terra 2: New Lands: هديتان على Steam: 12–15 يونيو 2026; 16–18 ديسمبر 2025. هل هي مجانية الآن، وكل مواعيدها المجانية.","inLanguage":"ar","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2026-06-12","about":{"@type":"VideoGame","name":"Wild Terra 2: New Lands","description":"MMORPG full of details that create a unique immersion and the spirit of adventure! Play your role in the life-filled medieval world controlled by players.","author":{"@type":"Organization","name":"Juvty Worlds"},"publisher":{"@type":"Organization","name":"Juvty Worlds"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://freegamesmail.com/ar/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Wild Terra 2: New Lands","item":"https://freegamesmail.com/ar/game/wild-terra-2-new-lands"}]}]}</script>
   </body>

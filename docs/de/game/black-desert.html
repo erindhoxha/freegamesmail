@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Ist Black Desert gratis?</h1>
         <p class="gp-answer"><strong>Gerade nicht.</strong> Black Desert: 3 Gratis-Aktionen und 1 Gratis-Wochenende bei Steam. Zuletzt eine Gratis-Aktion bei Steam, 11.–18. Dez. 2025.</p>
+        <form class="gp-signup" action="/de/" data-only="steam">
+          <p><strong>Das nächste per E-Mail</strong></p>
+          <label class="visually-hidden" for="gp-email">E-Mail-Adresse</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Anmelden</button>
+          </div>
+          <p class="small">Kostenlose Newsletter für Epic, Steam und GOG. Wähle einen oder alle drei (auf Englisch).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582660/3c4172635738d9e5901e340b28136745fd9e491a/header_alt_assets_27.jpg?t=1786645008" alt="Black Desert" decoding="async" onerror="this.remove()">
         <p>Mit mehr als 20 Millionen Abenteurern – Black Desert Online ist ein Open-World-Action-MMORPG. Erlebt spannende, action-geladene Kämpfe, mächtige Weltbosse, Burg- und Schlosseroberungen mit Euren Freunden, Arbeitstalente wie Angeln, Kochen, Handeln und noch vieles mehr.</p>
         <p class="gp-by">Von Pearl Abyss. Beschreibung von Steam.</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/de/game/black-desert","url":"https://freegamesmail.com/de/game/black-desert","name":"Ist Black Desert gratis? Jedes Mal, als es bei Steam gratis war","description":"Black Desert: 3 Gratis-Aktionen und 1 Gratis-Wochenende bei Steam: 11.–18. Dez. 2025; 3.–10. Juli 2025; 27. Feb. – 2. März 2020 und mehr. Ob es jetzt gratis ist, und jedes Datum, an dem es gratis war.","inLanguage":"de","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2025-12-11","about":{"@type":"VideoGame","name":"Black Desert","description":"Mit mehr als 20 Millionen Abenteurern – Black Desert Online ist ein Open-World-Action-MMORPG. Erlebt spannende, action-geladene Kämpfe, mächtige Weltbosse, Burg- und Schlosseroberungen mit Euren Freunden, Arbeitstalente wie Angeln, Kochen, Handeln und noch vieles mehr.","author":{"@type":"Organization","name":"Pearl Abyss"},"publisher":{"@type":"Organization","name":"Pearl Abyss"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://freegamesmail.com/de/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Black Desert","item":"https://freegamesmail.com/de/game/black-desert"}]}]}</script>
   </body>

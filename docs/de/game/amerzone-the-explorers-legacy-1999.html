@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Ist Amerzone: The Explorer&#39;s Legacy (1999) gratis?</h1>
         <p class="gp-answer"><strong>Gerade nicht.</strong> Amerzone: The Explorer&#39;s Legacy (1999): 1 Gratis-Aktion bei Steam und 1 Gratis-Aktion bei GOG. Zuletzt eine Gratis-Aktion bei GOG, 22.–24. März 2025.</p>
+        <form class="gp-signup" action="/de/" data-only="steam,gog">
+          <p><strong>Das nächste per E-Mail</strong></p>
+          <label class="visually-hidden" for="gp-email">E-Mail-Adresse</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Anmelden</button>
+          </div>
+          <p class="small">Kostenlose Newsletter für Epic, Steam und GOG. Wähle einen oder alle drei (auf Englisch).</p>
+        </form>
         <img class="gp-hero" src="https://images.gog-statics.com/5c5f1d2806fa7906f98336ab337ffd86e73d3d3c1a94da7d4f0950a92a37c47e_product_card_v2_mobile_slider_639.webp" alt="Amerzone: The Explorer&#39;s Legacy (1999)" decoding="async" onerror="this.remove()">
         <p lang="en">Discover the legacy and embark on the journey to Amerzone. Buy now! You are a journalist summoned by an aged explorer who has been &quot;branded&quot; with questionable credibility for over 50 years. The old explorer&#39;s tale tells of traveling to the mysterious Central American country, called Amerzone.</p>
         <p class="gp-by">Von Microids. Beschreibung von GOG.</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/de/game/amerzone-the-explorers-legacy-1999","url":"https://freegamesmail.com/de/game/amerzone-the-explorers-legacy-1999","name":"Ist Amerzone: The Explorer's Legacy (1999) gratis? Jedes Mal, als es bei Steam und GOG gratis war","description":"Amerzone: The Explorer's Legacy (1999): 1 Gratis-Aktion bei Steam und 1 Gratis-Aktion bei GOG: 22.–24. März 2025; 21.–24. März 2025. Ob es jetzt gratis ist, und jedes Datum, an dem es gratis war.","inLanguage":"de","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2025-03-22","about":{"@type":"VideoGame","name":"Amerzone: The Explorer's Legacy (1999)","description":"Discover the legacy and embark on the journey to Amerzone. Buy now! You are a journalist summoned by an aged explorer who has been \"branded\" with questionable credibility for over 50 years. The old explorer's tale tells of traveling to the mysterious Central American country, called Amerzone.","author":{"@type":"Organization","name":"Microids"},"publisher":{"@type":"Organization","name":"Microids"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://freegamesmail.com/de/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Amerzone: The Explorer's Legacy (1999)","item":"https://freegamesmail.com/de/game/amerzone-the-explorers-legacy-1999"}]}]}</script>
   </body>

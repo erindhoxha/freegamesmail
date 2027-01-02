@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>F.I.S.T.: Forged In S. Torch は無料？</h1>
         <p class="gp-answer"><strong>いまは無料ではありません。</strong>F.I.S.T.: Forged In S. Torch：Epicで3回の配布。最近はEpicでの無料配布（2024年7月25日～8月1日）でした。</p>
+        <form class="gp-signup" action="/ja/" data-only="epic">
+          <p><strong>次のゲームをメールで</strong></p>
+          <label class="visually-hidden" for="gp-email">メールアドレス</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">登録</button>
+          </div>
+          <p class="small">Epic、Steam、GOG の無料ニュースレター。1つでも3つでも選べます（英語）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1330470/header.jpg" alt="F.I.S.T.: Forged In S. Torch" decoding="async" onerror="this.remove()">
         <p>メトロイドヴァニアスタイルのマップで、十か所を超えるエリアを探索しよう。フィスト、ドリル、ムチといった3つの武器は全く異なる戦闘スタイを提供し、高度なコンボ、高ダメージ、遠距離攻撃のシームレスな切り替えが可能となっている。</p>
         <p class="gp-by">開発：TiGames、販売：Antiidelay. 説明は Epic Games Store より。</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ja/game/fist-forged-in-s-torch","url":"https://freegamesmail.com/ja/game/fist-forged-in-s-torch","name":"F.I.S.T.: Forged In S. Torch は無料？Epicで無料だったすべての期間","description":"F.I.S.T.: Forged In S. Torch：Epicで3回の配布：2024年7月25日～8月1日; 2023年11月2日～11月9日; 2022年12月26日～12月27日。いま無料かどうかと、無料だったすべての日付。","inLanguage":"ja","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2024-07-25","about":{"@type":"VideoGame","name":"F.I.S.T.: Forged In S. Torch","description":"メトロイドヴァニアスタイルのマップで、十か所を超えるエリアを探索しよう。フィスト、ドリル、ムチといった3つの武器は全く異なる戦闘スタイを提供し、高度なコンボ、高ダメージ、遠距離攻撃のシームレスな切り替えが可能となっている。","author":{"@type":"Organization","name":"TiGames"},"publisher":{"@type":"Organization","name":"Antiidelay"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://freegamesmail.com/ja/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"F.I.S.T.: Forged In S. Torch","item":"https://freegamesmail.com/ja/game/fist-forged-in-s-torch"}]}]}</script>
   </body>

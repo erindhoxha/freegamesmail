@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Defense Grid: The Awakening бесплатно?</h1>
         <p class="gp-answer"><strong>Сейчас нет.</strong> Defense Grid: The Awakening: 2 раздачи в Epic. Последний раз — раздача в Epic, 22–29 июл. 2021 г..</p>
+        <form class="gp-signup" action="/ru/" data-only="epic">
+          <p><strong>Следующую — на почту</strong></p>
+          <label class="visually-hidden" for="gp-email">Электронная почта</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Подписаться</button>
+          </div>
+          <p class="small">Бесплатные рассылки для Epic, Steam и GOG. Выберите одну или все три (на английском).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/18500/header.jpg" alt="Defense Grid: The Awakening" decoding="async" onerror="this.remove()">
         <p>Defense Grid: The Awakening — это бескомпромиссная игра в жанре «башенная защита», рассчитанная на игроков с навыками любого уровня. На планету вторглись полчища инопланетных захватчиков, и игроку предстоит организовать эффективную оборону своей базы, размещая защитные башни, чтобы остановить врага.</p>
         <p class="gp-by">Разработчик: Hidden Path Entertainment. Описание из Epic Games Store.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ru/game/defense-grid-the-awakening","url":"https://freegamesmail.com/ru/game/defense-grid-the-awakening","name":"Defense Grid: The Awakening бесплатно? Все раздачи в Epic","description":"Defense Grid: The Awakening: 2 раздачи в Epic: 22–29 июл. 2021 г.; 20–21 дек. 2020 г.. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2021-07-22","about":{"@type":"VideoGame","name":"Defense Grid: The Awakening","description":"Defense Grid: The Awakening — это бескомпромиссная игра в жанре «башенная защита», рассчитанная на игроков с навыками любого уровня. На планету вторглись полчища инопланетных захватчиков, и игроку предстоит организовать эффективную оборону своей базы, размещая защитные башни, чтобы остановить врага.","author":{"@type":"Organization","name":"Hidden Path Entertainment"},"publisher":{"@type":"Organization","name":"Hidden Path Entertainment"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://freegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Defense Grid: The Awakening","item":"https://freegamesmail.com/ru/game/defense-grid-the-awakening"}]}]}</script>
   </body>

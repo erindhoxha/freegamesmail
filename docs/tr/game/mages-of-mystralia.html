@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Mages of Mystralia ücretsiz mi?</h1>
         <p class="gp-answer"><strong>Şu an değil.</strong> Mages of Mystralia: Epic: 2 kez ücretsiz. Sonuncusu Epic'da dağıtım, 27 Şub – 6 Mar 2025.</p>
+        <form class="gp-signup" action="/tr/" data-only="epic">
+          <p><strong>Sıradakini e-postayla al</strong></p>
+          <label class="visually-hidden" for="gp-email">E-posta adresi</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Abone ol</button>
+          </div>
+          <p class="small">Epic, Steam ve GOG için ücretsiz bültenler. Birini ya da üçünü seç (İngilizce).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/529660/header.jpg" alt="Mages of Mystralia" decoding="async" onerror="this.remove()">
         <p>Büyü dünyasında zihnin senin en büyük silahın. Düşmanlarınla savaşmak için farklı büyüleri öğren ve kendi büyülerini tasarla, sinsi arazilerde yolunu bul ve Mystralia krallığında geçmişin yanlışlarını düzelt.</p>
         <p class="gp-by">Geliştirici: Borealys Games. Açıklama Epic Games Store kaynaklı.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/tr/game/mages-of-mystralia","url":"https://freegamesmail.com/tr/game/mages-of-mystralia","name":"Mages of Mystralia Ücretsiz mi? Epic Üzerinde Ücretsiz Olduğu Tüm Zamanlar","description":"Mages of Mystralia: Epic: 2 kez ücretsiz: 27 Şub – 6 Mar 2025; 27–28 Ara 2021. Şu an ücretsiz mi ve ücretsiz olduğu tüm tarihler.","inLanguage":"tr","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2025-02-27","about":{"@type":"VideoGame","name":"Mages of Mystralia","description":"Büyü dünyasında zihnin senin en büyük silahın. Düşmanlarınla savaşmak için farklı büyüleri öğren ve kendi büyülerini tasarla, sinsi arazilerde yolunu bul ve Mystralia krallığında geçmişin yanlışlarını düzelt.","author":{"@type":"Organization","name":"Borealys Games"},"publisher":{"@type":"Organization","name":"Borealys Games"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://freegamesmail.com/tr/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Mages of Mystralia","item":"https://freegamesmail.com/tr/game/mages-of-mystralia"}]}]}</script>
   </body>

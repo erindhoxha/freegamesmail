@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Invincible Presents: Atom Eve бесплатно?</h1>
         <p class="gp-answer"><strong>Сейчас нет.</strong> Invincible Presents: Atom Eve: 2 раздачи в Epic. Последний раз — раздача в Epic, 17–24 окт. 2024 г..</p>
+        <form class="gp-signup" action="/ru/" data-only="epic">
+          <p><strong>Следующую — на почту</strong></p>
+          <label class="visually-hidden" for="gp-email">Электронная почта</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Подписаться</button>
+          </div>
+          <p class="small">Бесплатные рассылки для Epic, Steam и GOG. Выберите одну или все три (на английском).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2060870/header.jpg" alt="Invincible Presents: Atom Eve" decoding="async" onerror="this.remove()">
         <p lang="en">Become Atom Eve and take control of your own path as one of the most powerful superheroes in the Invincible universe! Unravel a mystery and balance the dangers and responsibilities of being a superhero with the relatable challenges of everyday life.</p>
         <p class="gp-by">Разработчик: Terrible Posture Games, издатель: Skybound Games. Описание из Steam.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ru/game/invincible-presents-atom-eve","url":"https://freegamesmail.com/ru/game/invincible-presents-atom-eve","name":"Invincible Presents: Atom Eve бесплатно? Все раздачи в Epic","description":"Invincible Presents: Atom Eve: 2 раздачи в Epic: 17–24 окт. 2024 г.; 21–28 мар. 2024 г.. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2024-10-17","about":{"@type":"VideoGame","name":"Invincible Presents: Atom Eve","description":"Become Atom Eve and take control of your own path as one of the most powerful superheroes in the Invincible universe! Unravel a mystery and balance the dangers and responsibilities of being a superhero with the relatable challenges of everyday life.","author":{"@type":"Organization","name":"Terrible Posture Games"},"publisher":{"@type":"Organization","name":"Skybound Games"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://freegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Invincible Presents: Atom Eve","item":"https://freegamesmail.com/ru/game/invincible-presents-atom-eve"}]}]}</script>
   </body>

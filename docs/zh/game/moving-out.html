@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Moving Out 免费吗？</h1>
         <p class="gp-answer"><strong>现在不免费。</strong>Moving Out：Epic 2 次赠送。最近一次是 Epic 赠送，2024年10月24日 – 10月31日。</p>
+        <form class="gp-signup" action="/zh/" data-only="epic">
+          <p><strong>通过邮件获取下一款</strong></p>
+          <label class="visually-hidden" for="gp-email">电子邮箱</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">订阅</button>
+          </div>
+          <p class="small">Epic、Steam 和 GOG 的免费通讯。选择一个或全部三个（英文）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/996770/header.jpg" alt="Moving Out" decoding="async" onerror="this.remove()">
         <p>《Moving Out》是一款无厘头的物理模拟搬家游戏，将为 &quot;本地合作游戏&quot; 赋予崭新的意义！玩家将扮演一名初出茅庐的家具规划及搬运师傅，在繁忙的 Packmore 小镇承接各式各样的搬家任务。</p>
         <p class="gp-by">开发商：SMG Studio &amp; Devm Games，发行商：Team17. 描述来自 Epic Games Store。</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/zh/game/moving-out","url":"https://freegamesmail.com/zh/game/moving-out","name":"Moving Out 免费吗？在 Epic 上的所有免费记录","description":"Moving Out：Epic 2 次赠送：2024年10月24日 – 10月31日; 2021年12月28日 – 12月29日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2024-10-24","about":{"@type":"VideoGame","name":"Moving Out","description":"《Moving Out》是一款无厘头的物理模拟搬家游戏，将为 \"本地合作游戏\" 赋予崭新的意义！玩家将扮演一名初出茅庐的家具规划及搬运师傅，在繁忙的 Packmore 小镇承接各式各样的搬家任务。","author":{"@type":"Organization","name":"SMG Studio & Devm Games"},"publisher":{"@type":"Organization","name":"Team17"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://freegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Moving Out","item":"https://freegamesmail.com/zh/game/moving-out"}]}]}</script>
   </body>

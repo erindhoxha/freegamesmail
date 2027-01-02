@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Mount &amp; Blade: Warband は無料？</h1>
         <p class="gp-answer"><strong>いまは無料ではありません。</strong>Mount &amp; Blade: Warband：Steamで2回の無料ウィークエンド。最近はSteam の無料ウィークエンド（2015年8月27日）でした。</p>
+        <form class="gp-signup" action="/ja/" data-only="steam">
+          <p><strong>次のゲームをメールで</strong></p>
+          <label class="visually-hidden" for="gp-email">メールアドレス</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">登録</button>
+          </div>
+          <p class="small">Epic、Steam、GOG の無料ニュースレター。1つでも3つでも選べます（英語）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48700/header.jpg?t=1750147149" alt="Mount &amp; Blade: Warband" decoding="async" onerror="this.remove()">
         <p>終わりなき戦いで引き裂かれた地にて、熟練の戦士たちを集めて従え、争いの中へと飛び込め。戦場へと従者を率い、自身の領土を拡大し、この世の至宝たるカルラディアの王位を手に入れろ！Mount &amp; Blade: Warband はリアルな馬上戦闘と精密な戦闘システムを通じて、中世の戦場を現代に蘇らせた作品の拡張パックです。グラフィック全面改修：HDR、FSAA、被写界深度、ソフト パーティクル、トーン マッピング、その他多数のエフェクトに新たに対応 高ディテール＆高品質テクスチャを使用した新規モデル最大 64 人のマルチプレイ・バトル。</p>
         <p class="gp-by">開発：TaleWorlds Entertainment. 説明は Steam より。</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ja/game/mount-and-blade-warband","url":"https://freegamesmail.com/ja/game/mount-and-blade-warband","name":"Mount & Blade: Warband は無料？Steamで無料だったすべての期間","description":"Mount & Blade: Warband：Steamで2回の無料ウィークエンド：2015年8月27日; 2014年7月10日。いま無料かどうかと、無料だったすべての日付。","inLanguage":"ja","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2015-08-27","about":{"@type":"VideoGame","name":"Mount & Blade: Warband","description":"終わりなき戦いで引き裂かれた地にて、熟練の戦士たちを集めて従え、争いの中へと飛び込め。戦場へと従者を率い、自身の領土を拡大し、この世の至宝たるカルラディアの王位を手に入れろ！Mount & Blade: Warband はリアルな馬上戦闘と精密な戦闘システムを通じて、中世の戦場を現代に蘇らせた作品の拡張パックです。グラフィック全面改修：HDR、FSAA、被写界深度、ソフト パーティクル、トーン マッピング、その他多数のエフェクトに新たに対応 高ディテール＆高品質テクスチャを使用した新規モデル最大 64 人のマルチプレイ・バトル。","author":{"@type":"Organization","name":"TaleWorlds Entertainment"},"publisher":{"@type":"Organization","name":"TaleWorlds Entertainment"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://freegamesmail.com/ja/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Mount & Blade: Warband","item":"https://freegamesmail.com/ja/game/mount-and-blade-warband"}]}]}</script>
   </body>

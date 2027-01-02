@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Ist Core Keeper gratis?</h1>
         <p class="gp-answer"><strong>Gerade nicht.</strong> Core Keeper: 2 Gratis-Wochenenden bei Steam. Zuletzt ein Gratis-Wochenende bei Steam, 8. Okt. 2026.</p>
+        <form class="gp-signup" action="/de/" data-only="steam">
+          <p><strong>Das nächste per E-Mail</strong></p>
+          <label class="visually-hidden" for="gp-email">E-Mail-Adresse</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Anmelden</button>
+          </div>
+          <p class="small">Kostenlose Newsletter für Epic, Steam und GOG. Wähle einen oder alle drei (auf Englisch).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1621690/header.jpg?t=1796725517" alt="Core Keeper" decoding="async" onerror="this.remove()">
         <p>Erforsche eine endlose Höhle voller Kreaturen, Relikte und Ressourcen in einem Bergbau-Sandbox-Abenteuer für 1-8 Spieler. Schürfe, baue, kämpfe, fertige Gegenstände an und betreibe Landwirtschaft, um das Geheimnis des uralten KERNS zu lüften.</p>
         <p class="gp-by">Von Pugstorm und veröffentlicht von Fireshine Games. Beschreibung von Steam.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/de/game/core-keeper","url":"https://freegamesmail.com/de/game/core-keeper","name":"Ist Core Keeper gratis? Jedes Mal, als es bei Steam gratis war","description":"Core Keeper: 2 Gratis-Wochenenden bei Steam: 8. Okt. 2026; 22. Aug. 2024. Ob es jetzt gratis ist, und jedes Datum, an dem es gratis war.","inLanguage":"de","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2026-10-08","about":{"@type":"VideoGame","name":"Core Keeper","description":"Erforsche eine endlose Höhle voller Kreaturen, Relikte und Ressourcen in einem Bergbau-Sandbox-Abenteuer für 1-8 Spieler. Schürfe, baue, kämpfe, fertige Gegenstände an und betreibe Landwirtschaft, um das Geheimnis des uralten KERNS zu lüften.","author":{"@type":"Organization","name":"Pugstorm"},"publisher":{"@type":"Organization","name":"Fireshine Games"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://freegamesmail.com/de/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Core Keeper","item":"https://freegamesmail.com/de/game/core-keeper"}]}]}</script>
   </body>

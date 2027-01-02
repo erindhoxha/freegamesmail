@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Amnesia: A Machine For Pigs ücretsiz mi?</h1>
         <p class="gp-answer"><strong>Şu an değil.</strong> Amnesia: A Machine For Pigs: Epic: 1 kez ücretsiz ve GOG: 1 kez ücretsiz. Sonuncusu GOG'da dağıtım, 6–12 Haz 2023.</p>
+        <form class="gp-signup" action="/tr/" data-only="epic,gog">
+          <p><strong>Sıradakini e-postayla al</strong></p>
+          <label class="visually-hidden" for="gp-email">E-posta adresi</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Abone ol</button>
+          </div>
+          <p class="small">Epic, Steam ve GOG için ücretsiz bültenler. Birini ya da üçünü seç (İngilizce).</p>
+        </form>
         <img class="gp-hero" src="https://images.gog-statics.com/b6a69dfb11bb12ba5f9c75d9c3be6f3801c2ba3a4beefeab58fefb3b32f51996_product_card_v2_mobile_slider_639.webp" alt="Amnesia: A Machine For Pigs" decoding="async" onerror="this.remove()">
         <p lang="en">The Swine are Rising! In 2010 Frictional Games terrified the world with the cult horror Amnesia: A Dark Descent. Now they bring you a new nightmare.</p>
         <p class="gp-by">Geliştirici: The Chinese Room, yayıncı: Frictional Games. Açıklama GOG kaynaklı.</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/tr/game/amnesia-a-machine-for-pigs","url":"https://freegamesmail.com/tr/game/amnesia-a-machine-for-pigs","name":"Amnesia: A Machine For Pigs Ücretsiz mi? Epic ve GOG Üzerinde Ücretsiz Olduğu Tüm Zamanlar","description":"Amnesia: A Machine For Pigs: Epic: 1 kez ücretsiz ve GOG: 1 kez ücretsiz: 6–12 Haz 2023; 15–22 Eki 2020. Şu an ücretsiz mi ve ücretsiz olduğu tüm tarihler.","inLanguage":"tr","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2023-06-06","about":{"@type":"VideoGame","name":"Amnesia: A Machine For Pigs","description":"The Swine are Rising! In 2010 Frictional Games terrified the world with the cult horror Amnesia: A Dark Descent. Now they bring you a new nightmare.","author":{"@type":"Organization","name":"The Chinese Room"},"publisher":{"@type":"Organization","name":"Frictional Games"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://freegamesmail.com/tr/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Amnesia: A Machine For Pigs","item":"https://freegamesmail.com/tr/game/amnesia-a-machine-for-pigs"}]}]}</script>
   </body>

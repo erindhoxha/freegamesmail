@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Kingdom Come: Deliverance бесплатно?</h1>
         <p class="gp-answer"><strong>Сейчас нет.</strong> Kingdom Come: Deliverance: 2 раздачи в Epic и 3 бесплатных выходных в Steam. Последний раз — раздача в Epic, 1–2 янв. 2025 г..</p>
+        <form class="gp-signup" action="/ru/" data-only="epic,steam">
+          <p><strong>Следующую — на почту</strong></p>
+          <label class="visually-hidden" for="gp-email">Электронная почта</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Подписаться</button>
+          </div>
+          <p class="small">Бесплатные рассылки для Epic, Steam и GOG. Выберите одну или все три (на английском).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/379430/header.jpg" alt="Kingdom Come: Deliverance" decoding="async" onerror="this.remove()">
         <p>Kingdom Come: Deliverance — это сюжетная ролевая игра с открытым миром, в которой вас ждёт великое приключение на территории Священной Римской империи. Отомстите за смерть родителей, сражаясь с силами захватчиков, выполняйте судьбоносные задания и принимайте важнейшие решения.</p>
         <p class="gp-by">Разработчик: Warhorse Studios, издатель: Prime Matter. Описание из Epic Games Store.</p>
@@ -201,6 +210,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ru/game/kingdom-come-deliverance","url":"https://freegamesmail.com/ru/game/kingdom-come-deliverance","name":"Kingdom Come: Deliverance бесплатно? Все раздачи в Epic и Steam","description":"Kingdom Come: Deliverance: 2 раздачи в Epic и 3 бесплатных выходных в Steam: 1–2 янв. 2025 г.; 29 авг. 2024 г.; 18 июн. 2020 г. и другие. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2025-01-01","about":{"@type":"VideoGame","name":"Kingdom Come: Deliverance","description":"Kingdom Come: Deliverance — это сюжетная ролевая игра с открытым миром, в которой вас ждёт великое приключение на территории Священной Римской империи. Отомстите за смерть родителей, сражаясь с силами захватчиков, выполняйте судьбоносные задания и принимайте важнейшие решения.","author":{"@type":"Organization","name":"Warhorse Studios"},"publisher":{"@type":"Organization","name":"Prime Matter"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://freegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Kingdom Come: Deliverance","item":"https://freegamesmail.com/ru/game/kingdom-come-deliverance"}]}]}</script>
   </body>

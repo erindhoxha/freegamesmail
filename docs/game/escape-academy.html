@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Is Escape Academy free?</h1>
         <p class="gp-answer"><strong>Not right now.</strong> Escape Academy has had 2 giveaways on Epic. The last was a giveaway on Epic, Jan 16 – 23, 2025.</p>
+        <form class="gp-signup" action="/" data-only="epic">
+          <p><strong>Get the next one by email</strong></p>
+          <label class="visually-hidden" for="gp-email">Email address</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Sign up</button>
+          </div>
+          <p class="small">Free newsletters for Epic, Steam and GOG. Pick one or all three.</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1812090/header.jpg" alt="Escape Academy" decoding="async" onerror="this.remove()">
         <p>Welcome to Escape Academy. Train to become the ultimate Escapist. Solve Puzzles. Hack Servers. Meet the Faculty. Brew the perfect cup of tea. Escape Rooms in single player or co-op with a friend - local or online!</p>
         <p class="gp-by">By Coin Crew Games and published by iam8bit Presents. Description from Steam.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/game/escape-academy","url":"https://freegamesmail.com/game/escape-academy","name":"Is Escape Academy Free? Every Time It Was Free on Epic","description":"Escape Academy has had 2 giveaways on Epic: Jan 16 – 23, 2025; Jan 1 – 2, 2024. Whether it's free now, and every date it was free.","inLanguage":"en","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2025-01-16","about":{"@type":"VideoGame","name":"Escape Academy","description":"Welcome to Escape Academy. Train to become the ultimate Escapist. Solve Puzzles. Hack Servers. Meet the Faculty. Brew the perfect cup of tea. Escape Rooms in single player or co-op with a friend - local or online!","author":{"@type":"Organization","name":"Coin Crew Games"},"publisher":{"@type":"Organization","name":"iam8bit Presents"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Escape Academy","item":"https://freegamesmail.com/game/escape-academy"}]}]}</script>
   </body>

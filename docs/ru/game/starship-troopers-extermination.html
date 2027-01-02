@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Starship Troopers: Extermination бесплатно?</h1>
         <p class="gp-answer"><strong>Сейчас нет.</strong> Starship Troopers: Extermination: 2 бесплатных выходных в Steam. Последний раз — бесплатные выходные в Steam, 4 дек. 2026 г..</p>
+        <form class="gp-signup" action="/ru/" data-only="steam">
+          <p><strong>Следующую — на почту</strong></p>
+          <label class="visually-hidden" for="gp-email">Электронная почта</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Подписаться</button>
+          </div>
+          <p class="small">Бесплатные рассылки для Epic, Steam и GOG. Выберите одну или все три (на английском).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1268750/869a9503fbce71bc1bdf9e8d9daddaf968cfbad3/header_alt_assets_5.jpg?t=1796748218" alt="Starship Troopers: Extermination" decoding="async" onerror="this.remove()">
         <p>Starship Troopers: Extermination – кооперативный шутер от первого лица на 16 игроков, в котором вам предстоит вести тотальную войну против жуков на далёких планетах! Собирайте свой отряд, хватайте винтовку и исполните свой долг бойца элитного Звёздного десанта, отбив захваченные арахнидами планеты!</p>
         <p class="gp-by">Разработчик: Offworld. Описание из Steam.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ru/game/starship-troopers-extermination","url":"https://freegamesmail.com/ru/game/starship-troopers-extermination","name":"Starship Troopers: Extermination бесплатно? Все раздачи в Steam","description":"Starship Troopers: Extermination: 2 бесплатных выходных в Steam: 4 дек. 2026 г.; 31 июл. 2025 г.. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2026-12-04","about":{"@type":"VideoGame","name":"Starship Troopers: Extermination","description":"Starship Troopers: Extermination – кооперативный шутер от первого лица на 16 игроков, в котором вам предстоит вести тотальную войну против жуков на далёких планетах! Собирайте свой отряд, хватайте винтовку и исполните свой долг бойца элитного Звёздного десанта, отбив захваченные арахнидами планеты!","author":{"@type":"Organization","name":"Offworld"},"publisher":{"@type":"Organization","name":"Offworld"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://freegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Starship Troopers: Extermination","item":"https://freegamesmail.com/ru/game/starship-troopers-extermination"}]}]}</script>
   </body>

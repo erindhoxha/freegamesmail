@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Czy Obduction jest za darmo?</h1>
         <p class="gp-answer"><strong>Teraz nie.</strong> Obduction: 1 rozdanie na Epic i 1 rozdanie na GOG. Ostatnio rozdanie na Epic, 15–22 lip 2021.</p>
+        <form class="gp-signup" action="/pl/" data-only="epic,gog">
+          <p><strong>Następną dostaniesz mailem</strong></p>
+          <label class="visually-hidden" for="gp-email">Adres e-mail</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Zapisz się</button>
+          </div>
+          <p class="small">Darmowe newslettery dla Epic, Steam i GOG. Wybierz jeden albo wszystkie trzy (po angielsku).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/306760/header.jpg" alt="Obduction" decoding="async" onerror="this.remove()">
         <p>Zupełnie nowa przygoda SF od niezależnego studia Cyan, twórców gry &quot;Myst&quot;. Podczas nocnego spaceru brzegiem jeziora pochmurne niebo przecina tajemniczy, organiczny artefakt i nie pytając o zgodę, przenosi cię na drugi koniec wszechświata.</p>
         <p class="gp-by">Twórca: Cyan Worlds. Opis z GOG.</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/pl/game/obduction","url":"https://freegamesmail.com/pl/game/obduction","name":"Czy Obduction jest za darmo? Wszystkie rozdania na Epic i GOG","description":"Obduction: 1 rozdanie na Epic i 1 rozdanie na GOG: 15–22 lip 2021; 30 maj–1 cze 2019. Czy jest za darmo teraz i wszystkie daty.","inLanguage":"pl","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2021-07-15","about":{"@type":"VideoGame","name":"Obduction","description":"Zupełnie nowa przygoda SF od niezależnego studia Cyan, twórców gry \"Myst\". Podczas nocnego spaceru brzegiem jeziora pochmurne niebo przecina tajemniczy, organiczny artefakt i nie pytając o zgodę, przenosi cię na drugi koniec wszechświata.","author":{"@type":"Organization","name":"Cyan Worlds"},"publisher":{"@type":"Organization","name":"Cyan Worlds"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://freegamesmail.com/pl/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Obduction","item":"https://freegamesmail.com/pl/game/obduction"}]}]}</script>
   </body>

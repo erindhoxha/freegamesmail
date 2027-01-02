@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Czy Awesomenauts jest za darmo?</h1>
         <p class="gp-answer"><strong>Teraz nie.</strong> Awesomenauts: 3 darmowe weekendy na Steam. Ostatnio darmowy weekend na Steam, 10 mar 2016.</p>
+        <form class="gp-signup" action="/pl/" data-only="steam">
+          <p><strong>Następną dostaniesz mailem</strong></p>
+          <label class="visually-hidden" for="gp-email">Adres e-mail</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Zapisz się</button>
+          </div>
+          <p class="small">Darmowe newslettery dla Epic, Steam i GOG. Wybierz jeden albo wszystkie trzy (po angielsku).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/204300/f9e4fd882426cc2942ace7560492ad1d0e842ac6/header.jpg?t=1763057499" alt="Awesomenauts" decoding="async" onerror="this.remove()">
         <p lang="en">Use your power, show your might! Play this Multiplayer Online Battle Arena (MOBA) game! AWESOMENAUTS combines 2D platforming with team-based strategy and hero based action. Whether you are a new recruit or an intergalactic legend, play AWESOMENAUTS!</p>
         <p class="gp-by">Twórca: Ronimo Games, wydawca: Atari. Opis z Steam.</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/pl/game/awesomenauts","url":"https://freegamesmail.com/pl/game/awesomenauts","name":"Czy Awesomenauts jest za darmo? Wszystkie rozdania na Steam","description":"Awesomenauts: 3 darmowe weekendy na Steam: 10 mar 2016; 16 paź 2014; 15 lis 2012. Czy jest za darmo teraz i wszystkie daty.","inLanguage":"pl","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2016-03-10","about":{"@type":"VideoGame","name":"Awesomenauts","description":"Use your power, show your might! Play this Multiplayer Online Battle Arena (MOBA) game! AWESOMENAUTS combines 2D platforming with team-based strategy and hero based action. Whether you are a new recruit or an intergalactic legend, play AWESOMENAUTS!","author":{"@type":"Organization","name":"Ronimo Games"},"publisher":{"@type":"Organization","name":"Atari"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://freegamesmail.com/pl/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Awesomenauts","item":"https://freegamesmail.com/pl/game/awesomenauts"}]}]}</script>
   </body>

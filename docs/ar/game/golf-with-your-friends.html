@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>هل Golf With Your Friends مجانية؟</h1>
         <p class="gp-answer"><strong>ليس الآن.</strong> Golf With Your Friends: 4 عطلات نهاية أسبوع مجانية على Steam. آخرها عطلة نهاية أسبوع مجانية على Steam، 31 مارس 2023.</p>
+        <form class="gp-signup" action="/ar/" data-only="steam">
+          <p><strong>احصل على اللعبة التالية بالبريد</strong></p>
+          <label class="visually-hidden" for="gp-email">البريد الإلكتروني</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">اشترك</button>
+          </div>
+          <p class="small">نشرات مجانية لـ Epic وSteam وGOG. اختر واحدة أو الثلاث (باللغة الإنجليزية).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431240/header.jpg?t=1789740480" alt="Golf With Your Friends" decoding="async" onerror="this.remove()">
         <p>لماذا تمتلك أصدقاء إذا لم تلعب الغولف... معهم! لا يوجد شيء خارج عن نطاق اللعبة، حيث يمكنك اللعب على ملاعب غولف مصغرة وسريعة ومثيرة ومتزامنة لما يصل إلى 12 لاعبًا!</p>
         <p class="gp-by">من تطوير Blacklight Interactive, Team17 ونشر Team17. الوصف من Steam.</p>
@@ -199,6 +208,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ar/game/golf-with-your-friends","url":"https://freegamesmail.com/ar/game/golf-with-your-friends","name":"هل Golf With Your Friends مجانية؟ كل المرات التي كانت فيها مجانية على Steam","description":"Golf With Your Friends: 4 عطلات نهاية أسبوع مجانية على Steam: 31 مارس 2023; 15 سبتمبر 2022; 17 فبراير 2022 وغيرها. هل هي مجانية الآن، وكل مواعيدها المجانية.","inLanguage":"ar","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2023-03-31","about":{"@type":"VideoGame","name":"Golf With Your Friends","description":"لماذا تمتلك أصدقاء إذا لم تلعب الغولف... معهم! لا يوجد شيء خارج عن نطاق اللعبة، حيث يمكنك اللعب على ملاعب غولف مصغرة وسريعة ومثيرة ومتزامنة لما يصل إلى 12 لاعبًا!","author":{"@type":"Organization","name":"Blacklight Interactive, Team17"},"publisher":{"@type":"Organization","name":"Team17"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://freegamesmail.com/ar/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Golf With Your Friends","item":"https://freegamesmail.com/ar/game/golf-with-your-friends"}]}]}</script>
   </body>

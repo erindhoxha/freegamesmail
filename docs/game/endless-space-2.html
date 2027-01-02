@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Is ENDLESS Space 2 free?</h1>
         <p class="gp-answer"><strong>Not right now.</strong> ENDLESS Space 2 has had 6 free weekends on Steam. The last was a free weekend on Steam, Jan 16, 2020.</p>
+        <form class="gp-signup" action="/" data-only="steam">
+          <p><strong>Get the next one by email</strong></p>
+          <label class="visually-hidden" for="gp-email">Email address</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Sign up</button>
+          </div>
+          <p class="small">Free newsletters for Epic, Steam and GOG. Pick one or all three.</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/392110/header.jpg?t=1789465620" alt="ENDLESS Space 2" decoding="async" onerror="this.remove()">
         <p>ENDLESS Space™ 2 is a Strategic Space Opera, featuring the compelling “just one more turn” gameplay, set in the mysterious ENDLESS Universe™. As the leader of your civilization, will you impose your vision and build the greatest stellar empire?</p>
         <p class="gp-by">By AMPLITUDE Studios. Description from Steam.</p>
@@ -201,6 +210,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/game/endless-space-2","url":"https://freegamesmail.com/game/endless-space-2","name":"Is ENDLESS Space 2 Free? Every Time It Was Free on Steam","description":"ENDLESS Space 2 has had 6 free weekends on Steam: Jan 16, 2020; Sep 5, 2019; May 24, 2019 and more. Whether it's free now, and every date it was free.","inLanguage":"en","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2020-01-16","about":{"@type":"VideoGame","name":"ENDLESS Space 2","description":"ENDLESS Space™ 2 is a Strategic Space Opera, featuring the compelling “just one more turn” gameplay, set in the mysterious ENDLESS Universe™. As the leader of your civilization, will you impose your vision and build the greatest stellar empire?","author":{"@type":"Organization","name":"AMPLITUDE Studios"},"publisher":{"@type":"Organization","name":"AMPLITUDE Studios"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"ENDLESS Space 2","item":"https://freegamesmail.com/game/endless-space-2"}]}]}</script>
   </body>

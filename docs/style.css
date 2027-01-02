@@ -234,6 +234,11 @@ th small { color: #98a4b6; font-weight: 400; }
 
 .signup-note { max-width: 720px; margin-top: 48px; padding: 20px; background: #131b2e; border: 1px solid #1f2a44; border-radius: 12px; }
 .signup-note h2 { margin-top: 0; }
+/* The signup under a game page's answer (gamepages.js): the address, then on to the home page's form. */
+.gp-signup { margin: 4px 0 24px; padding: 16px 18px; background: #131b2e; border: 1px solid #1f2a44; border-radius: 12px; }
+.gp-signup p { margin: 0; }
+.gp-signup .field { margin: 10px 0 8px; }
+.gp-signup .field .button { margin-top: 0; }
 .button { display: inline-block; margin-top: 12px; border: 0; font: inherit; cursor: pointer; padding: 9px 16px; border-radius: 8px; background: #2f6fe0; color: #fff; font-weight: 600; text-decoration: none; }
 .field .button { margin-top: 0; }
 .button:disabled { opacity: 0.75; cursor: default; }

@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Company of Heroes 2 ücretsiz mi?</h1>
         <p class="gp-answer"><strong>Şu an değil.</strong> Company of Heroes 2: Steam: 2 kez ücretsiz ve 2 ücretsiz hafta sonu. Sonuncusu Steam'da dağıtım, 15–17 Kas 2019.</p>
+        <form class="gp-signup" action="/tr/" data-only="steam">
+          <p><strong>Sıradakini e-postayla al</strong></p>
+          <label class="visually-hidden" for="gp-email">E-posta adresi</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Abone ol</button>
+          </div>
+          <p class="small">Epic, Steam ve GOG için ücretsiz bültenler. Birini ya da üçünü seç (İngilizce).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/231430/header.jpg?t=1750947634" alt="Company of Heroes 2" decoding="async" onerror="this.remove()">
         <p lang="en">Experience the ultimate WWII RTS platform with COH2 and its standalone expansions. This package includes the base game, which you can then upgrade by purchasing The Western Front Armies, Ardennes Assault and/or The British Forces. More info in the &quot;About This Game&quot; section below.</p>
         <p class="gp-by">Geliştirici: Relic Entertainment, Feral Interactive (Mac), Feral Interactive (Linux). Açıklama Steam kaynaklı.</p>
@@ -199,6 +208,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/tr/game/company-of-heroes-2","url":"https://freegamesmail.com/tr/game/company-of-heroes-2","name":"Company of Heroes 2 Ücretsiz mi? Steam Üzerinde Ücretsiz Olduğu Tüm Zamanlar","description":"Company of Heroes 2: Steam: 2 kez ücretsiz ve 2 ücretsiz hafta sonu: 15–17 Kas 2019; 7–10 Ara 2018; 16 Eki 2014 ve daha fazlası. Şu an ücretsiz mi ve ücretsiz olduğu tüm tarihler.","inLanguage":"tr","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2019-11-15","about":{"@type":"VideoGame","name":"Company of Heroes 2","description":"Experience the ultimate WWII RTS platform with COH2 and its standalone expansions. This package includes the base game, which you can then upgrade by purchasing The Western Front Armies, Ardennes Assault and/or The British Forces. More info in the \"About This Game\" section below.","author":{"@type":"Organization","name":"Relic Entertainment, Feral Interactive (Mac), Feral Interactive (Linux)"},"publisher":{"@type":"Organization","name":"Relic Entertainment, Feral Interactive (Mac), Feral Interactive (Linux)"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://freegamesmail.com/tr/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Company of Heroes 2","item":"https://freegamesmail.com/tr/game/company-of-heroes-2"}]}]}</script>
   </body>

@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Rebel Galaxy は無料？</h1>
         <p class="gp-answer"><strong>いまは無料ではありません。</strong>Rebel Galaxy：Epicで2回の配布。最近はEpicでの無料配布（2021年8月12日～8月19日）でした。</p>
+        <form class="gp-signup" action="/ja/" data-only="epic">
+          <p><strong>次のゲームをメールで</strong></p>
+          <label class="visually-hidden" for="gp-email">メールアドレス</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">登録</button>
+          </div>
+          <p class="small">Epic、Steam、GOG の無料ニュースレター。1つでも3つでも選べます（英語）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/290300/header.jpg" alt="Rebel Galaxy" decoding="async" onerror="this.remove()">
         <p>『Rebel Galaxy』は、アクション満載の戦闘、探検、発見、交易など、たくさんの要素が詰まった盛りだくさんなゲームです。宇宙の辺境での奇妙な住民との交渉も楽しみの1つ。 海賊と戦い、未開の星を探検し、異星人と友達になり、戦闘の残骸からお宝を手に入れ、小惑星で採掘し、秘宝を発見しよう。この荒唐無稽なスペースアドベンチャーで、何にでも口を出すおせっかいになるのか、狡猾な交易業者になるのか、強欲な海賊になるのかは君次第だ。</p>
         <p class="gp-by">開発：Double Damage Games, Inc. 説明は Epic Games Store より。</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ja/game/rebel-galaxy","url":"https://freegamesmail.com/ja/game/rebel-galaxy","name":"Rebel Galaxy は無料？Epicで無料だったすべての期間","description":"Rebel Galaxy：Epicで2回の配布：2021年8月12日～8月19日; 2019年6月20日～6月27日。いま無料かどうかと、無料だったすべての日付。","inLanguage":"ja","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2021-08-12","about":{"@type":"VideoGame","name":"Rebel Galaxy","description":"『Rebel Galaxy』は、アクション満載の戦闘、探検、発見、交易など、たくさんの要素が詰まった盛りだくさんなゲームです。宇宙の辺境での奇妙な住民との交渉も楽しみの1つ。 海賊と戦い、未開の星を探検し、異星人と友達になり、戦闘の残骸からお宝を手に入れ、小惑星で採掘し、秘宝を発見しよう。この荒唐無稽なスペースアドベンチャーで、何にでも口を出すおせっかいになるのか、狡猾な交易業者になるのか、強欲な海賊になるのかは君次第だ。","author":{"@type":"Organization","name":"Double Damage Games, Inc."},"publisher":{"@type":"Organization","name":"Double Damage Games, Inc."}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://freegamesmail.com/ja/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Rebel Galaxy","item":"https://freegamesmail.com/ja/game/rebel-galaxy"}]}]}</script>
   </body>

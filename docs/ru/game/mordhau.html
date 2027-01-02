@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>MORDHAU бесплатно?</h1>
         <p class="gp-answer"><strong>Сейчас нет.</strong> MORDHAU: 1 раздача в Epic и 1 бесплатные выходные в Steam. Последний раз — раздача в Epic, 13–20 апр. 2023 г..</p>
+        <form class="gp-signup" action="/ru/" data-only="epic,steam">
+          <p><strong>Следующую — на почту</strong></p>
+          <label class="visually-hidden" for="gp-email">Электронная почта</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Подписаться</button>
+          </div>
+          <p class="small">Бесплатные рассылки для Epic, Steam и GOG. Выберите одну или все три (на английском).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/629760/header.jpg" alt="MORDHAU" decoding="async" onerror="this.remove()">
         <p lang="en">MORDHAU is a multiplayer medieval slasher. Create your mercenary and fight in brutal battles where you will experience fast paced combat, castle sieges, cavalry charges, and more.</p>
         <p class="gp-by">Разработчик: Triternion. Описание из Steam.</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ru/game/mordhau","url":"https://freegamesmail.com/ru/game/mordhau","name":"MORDHAU бесплатно? Все раздачи в Epic и Steam","description":"MORDHAU: 1 раздача в Epic и 1 бесплатные выходные в Steam: 13–20 апр. 2023 г.; 6 окт. 2022 г.. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2023-04-13","about":{"@type":"VideoGame","name":"MORDHAU","description":"MORDHAU is a multiplayer medieval slasher. Create your mercenary and fight in brutal battles where you will experience fast paced combat, castle sieges, cavalry charges, and more.","author":{"@type":"Organization","name":"Triternion"},"publisher":{"@type":"Organization","name":"Triternion"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://freegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"MORDHAU","item":"https://freegamesmail.com/ru/game/mordhau"}]}]}</script>
   </body>

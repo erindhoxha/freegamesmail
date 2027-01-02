@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>F.I.S.T.: Forged In S. Torch бесплатно?</h1>
         <p class="gp-answer"><strong>Сейчас нет.</strong> F.I.S.T.: Forged In S. Torch: 3 раздачи в Epic. Последний раз — раздача в Epic, 25 июл. – 1 авг. 2024 г..</p>
+        <form class="gp-signup" action="/ru/" data-only="epic">
+          <p><strong>Следующую — на почту</strong></p>
+          <label class="visually-hidden" for="gp-email">Электронная почта</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Подписаться</button>
+          </div>
+          <p class="small">Бесплатные рассылки для Epic, Steam и GOG. Выберите одну или все три (на английском).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1330470/header.jpg" alt="F.I.S.T.: Forged In S. Torch" decoding="async" onerror="this.remove()">
         <p>Исследуйте десяток с лишним уникальных зон на карте, созданной в жанре метроидвании. Кулак, бур и хлыст — три вида оружия с совершенно разными боевыми стилями, между которыми можно быстро переключаться, чтобы проводить высокоэффективные комбинации ударов, наносить огромный урон или атаковать врагов издалека.</p>
         <p class="gp-by">Разработчик: TiGames, издатель: Antiidelay. Описание из Epic Games Store.</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ru/game/fist-forged-in-s-torch","url":"https://freegamesmail.com/ru/game/fist-forged-in-s-torch","name":"F.I.S.T.: Forged In S. Torch бесплатно? Все раздачи в Epic","description":"F.I.S.T.: Forged In S. Torch: 3 раздачи в Epic: 25 июл. – 1 авг. 2024 г.; 2–9 нояб. 2023 г.; 26–27 дек. 2022 г.. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2024-07-25","about":{"@type":"VideoGame","name":"F.I.S.T.: Forged In S. Torch","description":"Исследуйте десяток с лишним уникальных зон на карте, созданной в жанре метроидвании. Кулак, бур и хлыст — три вида оружия с совершенно разными боевыми стилями, между которыми можно быстро переключаться, чтобы проводить высокоэффективные комбинации ударов, наносить огромный урон или атаковать врагов издалека.","author":{"@type":"Organization","name":"TiGames"},"publisher":{"@type":"Organization","name":"Antiidelay"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://freegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"F.I.S.T.: Forged In S. Torch","item":"https://freegamesmail.com/ru/game/fist-forged-in-s-torch"}]}]}</script>
   </body>

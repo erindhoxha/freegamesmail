@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Celeste ücretsiz mi?</h1>
         <p class="gp-answer"><strong>Şu an değil.</strong> Celeste: Epic: 2 kez ücretsiz. Sonuncusu Epic'da dağıtım, 24–25 Ara 2019.</p>
+        <form class="gp-signup" action="/tr/" data-only="epic">
+          <p><strong>Sıradakini e-postayla al</strong></p>
+          <label class="visually-hidden" for="gp-email">E-posta adresi</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Abone ol</button>
+          </div>
+          <p class="small">Epic, Steam ve GOG için ücretsiz bültenler. Birini ya da üçünü seç (İngilizce).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg" alt="Celeste" decoding="async" onerror="this.remove()">
         <p>TowerFall&#39;un yaratıcılarının imzasını taşıyan bu zorlu platform oyununda Madeline&#39;in içindeki şeytanlarla mücadele ederek Celeste Dağı&#39;nın zirvesine ulaşmasına yardımcı olun. Yüzlerce el yapımı zorluğa meydan okuyun, aldatıcı sırları ortaya çıkarın ve parçaları birleştirerek dağın gizemini çözün.</p>
         <p class="gp-by">Geliştirici: Maddy Makes Games. Açıklama Epic Games Store kaynaklı.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/tr/game/celeste","url":"https://freegamesmail.com/tr/game/celeste","name":"Celeste Ücretsiz mi? Epic Üzerinde Ücretsiz Olduğu Tüm Zamanlar","description":"Celeste: Epic: 2 kez ücretsiz: 24–25 Ara 2019; 29 Ağu – 5 Eyl 2019. Şu an ücretsiz mi ve ücretsiz olduğu tüm tarihler.","inLanguage":"tr","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2019-12-24","about":{"@type":"VideoGame","name":"Celeste","description":"TowerFall'un yaratıcılarının imzasını taşıyan bu zorlu platform oyununda Madeline'in içindeki şeytanlarla mücadele ederek Celeste Dağı'nın zirvesine ulaşmasına yardımcı olun. Yüzlerce el yapımı zorluğa meydan okuyun, aldatıcı sırları ortaya çıkarın ve parçaları birleştirerek dağın gizemini çözün.","author":{"@type":"Organization","name":"Maddy Makes Games"},"publisher":{"@type":"Organization","name":"Maddy Makes Games"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://freegamesmail.com/tr/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Celeste","item":"https://freegamesmail.com/tr/game/celeste"}]}]}</script>
   </body>

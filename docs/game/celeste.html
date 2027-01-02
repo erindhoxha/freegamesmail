@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Is Celeste free?</h1>
         <p class="gp-answer"><strong>Not right now.</strong> Celeste has had 2 giveaways on Epic. The last was a giveaway on Epic, Dec 24 – 25, 2019.</p>
+        <form class="gp-signup" action="/" data-only="epic">
+          <p><strong>Get the next one by email</strong></p>
+          <label class="visually-hidden" for="gp-email">Email address</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Sign up</button>
+          </div>
+          <p class="small">Free newsletters for Epic, Steam and GOG. Pick one or all three.</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg" alt="Celeste" decoding="async" onerror="this.remove()">
         <p>Help Madeline survive her inner demons on her journey to the top of Celeste Mountain, in this super-tight platformer from the creators of TowerFall. Brave hundreds of hand-crafted challenges, uncover devious secrets, and piece together the mystery of the mountain.</p>
         <p class="gp-by">By Maddy Makes Games. Description from the Epic Games Store.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/game/celeste","url":"https://freegamesmail.com/game/celeste","name":"Is Celeste Free? Every Time It Was Free on Epic","description":"Celeste has had 2 giveaways on Epic: Dec 24 – 25, 2019; Aug 29 – Sep 5, 2019. Whether it's free now, and every date it was free.","inLanguage":"en","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2019-12-24","about":{"@type":"VideoGame","name":"Celeste","description":"Help Madeline survive her inner demons on her journey to the top of Celeste Mountain, in this super-tight platformer from the creators of TowerFall. Brave hundreds of hand-crafted challenges, uncover devious secrets, and piece together the mystery of the mountain.","author":{"@type":"Organization","name":"Maddy Makes Games"},"publisher":{"@type":"Organization","name":"Maddy Makes Games"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegamesmail.com/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Celeste","item":"https://freegamesmail.com/game/celeste"}]}]}</script>
   </body>

@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>The Whisperer бесплатно?</h1>
         <p class="gp-answer"><strong>Сейчас нет.</strong> The Whisperer: 2 раздачи в GOG. Последний раз — раздача в GOG, 30 окт. – 1 нояб. 2023 г..</p>
+        <form class="gp-signup" action="/ru/" data-only="gog">
+          <p><strong>Следующую — на почту</strong></p>
+          <label class="visually-hidden" for="gp-email">Электронная почта</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Подписаться</button>
+          </div>
+          <p class="small">Бесплатные рассылки для Epic, Steam и GOG. Выберите одну или все три (на английском).</p>
+        </form>
         <img class="gp-hero" src="https://images.gog-statics.com/15331c001fcb518c3a145e1828223ea8196aa25ba6dbc2b1834fc74aed8f42c8_product_card_v2_mobile_slider_639.webp" alt="The Whisperer" decoding="async" onerror="this.remove()">
         <p lang="en">Investigate an abandoned trading post, explore its surroundings and solve the terrible mystery it holds. The Whisperer ( Le Murmureur ) is a short story-driven point &amp; click game set in Lower Canada at the beginning of the 19th century. Lower Canada, 1814. A trading post in a remote valley is found abandoned.</p>
         <p class="gp-by">Разработчик: Studio Chien d&#39;Or. Описание из GOG.</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ru/game/the-whisperer","url":"https://freegamesmail.com/ru/game/the-whisperer","name":"The Whisperer бесплатно? Все раздачи в GOG","description":"The Whisperer: 2 раздачи в GOG: 30 окт. – 1 нояб. 2023 г.; 15–17 июл. 2023 г.. Бесплатно ли сейчас и все даты.","inLanguage":"ru","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2023-10-30","about":{"@type":"VideoGame","name":"The Whisperer","description":"Investigate an abandoned trading post, explore its surroundings and solve the terrible mystery it holds. The Whisperer ( Le Murmureur ) is a short story-driven point & click game set in Lower Canada at the beginning of the 19th century. Lower Canada, 1814. A trading post in a remote valley is found abandoned.","author":{"@type":"Organization","name":"Studio Chien d'Or"},"publisher":{"@type":"Organization","name":"Studio Chien d'Or"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://freegamesmail.com/ru/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"The Whisperer","item":"https://freegamesmail.com/ru/game/the-whisperer"}]}]}</script>
   </body>

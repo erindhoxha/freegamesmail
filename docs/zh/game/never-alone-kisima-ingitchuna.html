@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Never Alone (Kisima Ingitchuna) 免费吗？</h1>
         <p class="gp-answer"><strong>现在不免费。</strong>Never Alone (Kisima Ingitchuna)：Epic 2 次赠送。最近一次是 Epic 赠送，2023年4月20日 – 4月27日。</p>
+        <form class="gp-signup" action="/zh/" data-only="epic">
+          <p><strong>通过邮件获取下一款</strong></p>
+          <label class="visually-hidden" for="gp-email">电子邮箱</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">订阅</button>
+          </div>
+          <p class="small">Epic、Steam 和 GOG 的免费通讯。选择一个或全部三个（英文）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/295790/header.jpg" alt="Never Alone (Kisima Ingitchuna)" decoding="async" onerror="this.remove()">
         <p>体验 Nuna 与 Fox 的史诗旅程，她们需要找出那威胁着她们所知一切的生存的永恒暴风雪的源头。</p>
         <p class="gp-by">开发商：Upper One Games, E-Line Media，发行商：E-Line Media. 描述来自 Epic Games Store。</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/zh/game/never-alone-kisima-ingitchuna","url":"https://freegamesmail.com/zh/game/never-alone-kisima-ingitchuna","name":"Never Alone (Kisima Ingitchuna) 免费吗？在 Epic 上的所有免费记录","description":"Never Alone (Kisima Ingitchuna)：Epic 2 次赠送：2023年4月20日 – 4月27日; 2021年11月18日 – 11月25日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2023-04-20","about":{"@type":"VideoGame","name":"Never Alone (Kisima Ingitchuna)","description":"体验 Nuna 与 Fox 的史诗旅程，她们需要找出那威胁着她们所知一切的生存的永恒暴风雪的源头。","author":{"@type":"Organization","name":"Upper One Games, E-Line Media"},"publisher":{"@type":"Organization","name":"E-Line Media"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://freegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Never Alone (Kisima Ingitchuna)","item":"https://freegamesmail.com/zh/game/never-alone-kisima-ingitchuna"}]}]}</script>
   </body>

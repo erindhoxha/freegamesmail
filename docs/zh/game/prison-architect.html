@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Prison Architect 免费吗？</h1>
         <p class="gp-answer"><strong>现在不免费。</strong>Prison Architect：Epic 1 次赠送 和 GOG 1 次赠送。最近一次是 Epic 赠送，2021年12月9日 – 12月16日。</p>
+        <form class="gp-signup" action="/zh/" data-only="epic,gog">
+          <p><strong>通过邮件获取下一款</strong></p>
+          <label class="visually-hidden" for="gp-email">电子邮箱</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">订阅</button>
+          </div>
+          <p class="small">Epic、Steam 和 GOG 的免费通讯。选择一个或全部三个（英文）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233450/header.jpg" alt="Prison Architect" decoding="async" onerror="this.remove()">
         <p>建造并管理一座最高防备的监狱。当清晨的阳光洒落在这片美丽的郊野之地，时钟开始发出滴答滴答的声音，你得抓紧时间建造羁押室，因为成批的最高防备囚犯正由黄色大巴运送到你即将建成的监狱。当工人们砌好羁押室的最后一块砖时，你不能让他们有片刻休息，必须立刻开始建造第一间合适的牢房来关押接收的囚犯。一旦他们都有了各自休息的地方，乐趣才真正开始。你要建造食堂、医务室和保安室，噢，别忘了还要建厕所，否则就要臭气熏天了。不过，要不要建一个健身区？或者单人禁闭室？或者行刑室？ 《监狱建筑师》（Prison Architect）的设计灵感源自《地下城守护者》（Dungeon Keeper）、《矮人要塞》（Dwarf…</p>
         <p class="gp-by">开发商：Introversion Software，发行商：Paradox Interactive. 描述来自 GOG。</p>
@@ -198,6 +207,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/zh/game/prison-architect","url":"https://freegamesmail.com/zh/game/prison-architect","name":"Prison Architect 免费吗？在 Epic 和 GOG 上的所有免费记录","description":"Prison Architect：Epic 1 次赠送 和 GOG 1 次赠送：2021年12月9日 – 12月16日; 2020年12月16日 – 12月19日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2021-12-09","about":{"@type":"VideoGame","name":"Prison Architect","description":"建造并管理一座最高防备的监狱。当清晨的阳光洒落在这片美丽的郊野之地，时钟开始发出滴答滴答的声音，你得抓紧时间建造羁押室，因为成批的最高防备囚犯正由黄色大巴运送到你即将建成的监狱。当工人们砌好羁押室的最后一块砖时，你不能让他们有片刻休息，必须立刻开始建造第一间合适的牢房来关押接收的囚犯。一旦他们都有了各自休息的地方，乐趣才真正开始。你要建造食堂、医务室和保安室，噢，别忘了还要建厕所，否则就要臭气熏天了。不过，要不要建一个健身区？或者单人禁闭室？或者行刑室？ 《监狱建筑师》（Prison Architect）的设计灵感源自《地下城守护者》（Dungeon Keeper）、《矮人要塞》（Dwarf…","author":{"@type":"Organization","name":"Introversion Software"},"publisher":{"@type":"Organization","name":"Paradox Interactive"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://freegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Prison Architect","item":"https://freegamesmail.com/zh/game/prison-architect"}]}]}</script>
   </body>

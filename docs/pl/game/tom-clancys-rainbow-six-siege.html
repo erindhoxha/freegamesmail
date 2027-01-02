@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Czy Tom Clancy&#39;s Rainbow Six Siege jest za darmo?</h1>
         <p class="gp-answer"><strong>Teraz nie.</strong> Tom Clancy&#39;s Rainbow Six Siege: 7 darmowych weekendów na Steam. Ostatnio darmowy weekend na Steam, 16 sie 2018.</p>
+        <form class="gp-signup" action="/pl/" data-only="steam">
+          <p><strong>Następną dostaniesz mailem</strong></p>
+          <label class="visually-hidden" for="gp-email">Adres e-mail</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">Zapisz się</button>
+          </div>
+          <p class="small">Darmowe newslettery dla Epic, Steam i GOG. Wybierz jeden albo wszystkie trzy (po angielsku).</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/115300433a2281080a7227de8b09e1e120b33c40/header_alt_assets_29.jpg?t=1796926598" alt="Tom Clancy&#39;s Rainbow Six Siege" decoding="async" onerror="this.remove()">
         <p>Tom Clancy&#39;s Rainbow Six Siege to elitarna, taktyczna, drużynowa gra akcji, w której kluczem do sukcesu jest właściwy plan i jego skuteczna realizacja.</p>
         <p class="gp-by">Twórca: Ubisoft Montreal, wydawca: Ubisoft. Opis z Steam.</p>
@@ -202,6 +211,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/pl/game/tom-clancys-rainbow-six-siege","url":"https://freegamesmail.com/pl/game/tom-clancys-rainbow-six-siege","name":"Czy Tom Clancy's Rainbow Six Siege jest za darmo? Wszystkie rozdania na Steam","description":"Tom Clancy's Rainbow Six Siege: 7 darmowych weekendów na Steam: 16 sie 2018; 15 lut 2018; 16 lis 2017 i więcej. Czy jest za darmo teraz i wszystkie daty.","inLanguage":"pl","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2018-08-16","about":{"@type":"VideoGame","name":"Tom Clancy's Rainbow Six Siege","description":"Tom Clancy's Rainbow Six Siege to elitarna, taktyczna, drużynowa gra akcji, w której kluczem do sukcesu jest właściwy plan i jego skuteczna realizacja.","author":{"@type":"Organization","name":"Ubisoft Montreal"},"publisher":{"@type":"Organization","name":"Ubisoft"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://freegamesmail.com/pl/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Tom Clancy's Rainbow Six Siege","item":"https://freegamesmail.com/pl/game/tom-clancys-rainbow-six-siege"}]}]}</script>
   </body>

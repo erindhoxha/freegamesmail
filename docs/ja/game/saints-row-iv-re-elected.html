@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Saints Row IV Re-Elected は無料？</h1>
         <p class="gp-answer"><strong>いまは無料ではありません。</strong>Saints Row IV Re-Elected：Epicで1回の配布 と Steamで4回の無料ウィークエンド。最近はEpicでの無料配布（2022年12月8日～12月15日）でした。</p>
+        <form class="gp-signup" action="/ja/" data-only="epic,steam">
+          <p><strong>次のゲームをメールで</strong></p>
+          <label class="visually-hidden" for="gp-email">メールアドレス</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">登録</button>
+          </div>
+          <p class="small">Epic、Steam、GOG の無料ニュースレター。1つでも3つでも選べます（英語）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206420/header.jpg" alt="Saints Row IV Re-Elected" decoding="async" onerror="this.remove()">
         <p>Saints Row IVのブッ飛んだユーモアを体験。セインツたちは、ペントハウスからホワイトハウスへと駆け上がった。だが地球は侵略された。史上最もワイルドなオープンワールドゲームで、超能力と奇妙な兵器を駆使して救うかどうかはあなた次第。</p>
         <p class="gp-by">開発：Deep Silver Volition、販売：Deep Silver. 説明は Steam より。</p>
@@ -201,6 +210,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/ja/game/saints-row-iv-re-elected","url":"https://freegamesmail.com/ja/game/saints-row-iv-re-elected","name":"Saints Row IV Re-Elected は無料？Epic と Steamで無料だったすべての期間","description":"Saints Row IV Re-Elected：Epicで1回の配布 と Steamで4回の無料ウィークエンド：2022年12月8日～12月15日; 2017年8月10日; 2015年1月15日 など。いま無料かどうかと、無料だったすべての日付。","inLanguage":"ja","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2022-12-08","about":{"@type":"VideoGame","name":"Saints Row IV Re-Elected","description":"Saints Row IVのブッ飛んだユーモアを体験。セインツたちは、ペントハウスからホワイトハウスへと駆け上がった。だが地球は侵略された。史上最もワイルドなオープンワールドゲームで、超能力と奇妙な兵器を駆使して救うかどうかはあなた次第。","author":{"@type":"Organization","name":"Deep Silver Volition"},"publisher":{"@type":"Organization","name":"Deep Silver"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://freegamesmail.com/ja/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Saints Row IV Re-Elected","item":"https://freegamesmail.com/ja/game/saints-row-iv-re-elected"}]}]}</script>
   </body>

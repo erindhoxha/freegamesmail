@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Call of Duty: Modern Warfare 2 (2009) 免费吗？</h1>
         <p class="gp-answer"><strong>现在不免费。</strong>Call of Duty: Modern Warfare 2 (2009)：Steam 2 次免费周末。最近一次是 Steam 免费周末，2010年5月4日。</p>
+        <form class="gp-signup" action="/zh/" data-only="steam">
+          <p><strong>通过邮件获取下一款</strong></p>
+          <label class="visually-hidden" for="gp-email">电子邮箱</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">订阅</button>
+          </div>
+          <p class="small">Epic、Steam 和 GOG 的免费通讯。选择一个或全部三个（英文）。</p>
+        </form>
         <img class="gp-hero" src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/10180/header.jpg?t=1780962606" alt="Call of Duty: Modern Warfare 2 (2009)" decoding="async" onerror="this.remove()">
         <p>一年之中最期待的游戏，史上最畅销的第一人称动作游戏续作 Modern Warfare 2（现代战争 2 ）延续了扣人心弦的故事情节，并将玩家带领到面临崩溃的世界去战胜新的威胁。 Call of Duty®: Modern Warfare 2（使命召唤：现代战争 2）第一次在视频游戏中请来曾经获得奥斯卡金像奖、金球奖、格莱美音乐大奖以及多项大奖的 Hans Zimmer 为游戏配乐。前作使命召唤 4：现代战争®曾经风靡全球，引起全世界的好评。其中包括：“最多玩家在线的视频游戏”，2009 年吉尼斯世界纪录超过 50 个年度游戏大奖，包括最佳电视游戏奖和年度最佳游戏，2007…</p>
         <p class="gp-by">开发商：Infinity Ward，发行商：Activision. 描述来自 Steam。</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/zh/game/call-of-duty-modern-warfare-2-2009","url":"https://freegamesmail.com/zh/game/call-of-duty-modern-warfare-2-2009","name":"Call of Duty: Modern Warfare 2 (2009) 免费吗？在 Steam 上的所有免费记录","description":"Call of Duty: Modern Warfare 2 (2009)：Steam 2 次免费周末：2010年5月4日; 2010年4月7日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2010-05-04","about":{"@type":"VideoGame","name":"Call of Duty: Modern Warfare 2 (2009)","description":"一年之中最期待的游戏，史上最畅销的第一人称动作游戏续作 Modern Warfare 2（现代战争 2 ）延续了扣人心弦的故事情节，并将玩家带领到面临崩溃的世界去战胜新的威胁。 Call of Duty®: Modern Warfare 2（使命召唤：现代战争 2）第一次在视频游戏中请来曾经获得奥斯卡金像奖、金球奖、格莱美音乐大奖以及多项大奖的 Hans Zimmer 为游戏配乐。前作使命召唤 4：现代战争®曾经风靡全球，引起全世界的好评。其中包括：“最多玩家在线的视频游戏”，2009 年吉尼斯世界纪录超过 50 个年度游戏大奖，包括最佳电视游戏奖和年度最佳游戏，2007…","author":{"@type":"Organization","name":"Infinity Ward"},"publisher":{"@type":"Organization","name":"Activision"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://freegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Call of Duty: Modern Warfare 2 (2009)","item":"https://freegamesmail.com/zh/game/call-of-duty-modern-warfare-2-2009"}]}]}</script>
   </body>

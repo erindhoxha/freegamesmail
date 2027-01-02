@@ -90,6 +90,15 @@
       <div class="gp">
         <h1>Mount &amp; Blade 免费吗？</h1>
         <p class="gp-answer"><strong>现在不免费。</strong>Mount &amp; Blade：GOG 2 次赠送。最近一次是 GOG 赠送，2017年5月19日 – 5月21日。</p>
+        <form class="gp-signup" action="/zh/" data-only="gog">
+          <p><strong>通过邮件获取下一款</strong></p>
+          <label class="visually-hidden" for="gp-email">电子邮箱</label>
+          <div class="field">
+            <input id="gp-email" type="email" autocomplete="email" maxlength="254" placeholder="john@doe.com" required />
+            <button class="button">订阅</button>
+          </div>
+          <p class="small">Epic、Steam 和 GOG 的免费通讯。选择一个或全部三个（英文）。</p>
+        </form>
         <img class="gp-hero" src="https://images.gog-statics.com/bced566d8b7737abffd69f7b200a99d0f9b6acb844d7746c54a940771a800534_product_card_v2_mobile_slider_639.webp" alt="Mount &amp; Blade" decoding="async" onerror="this.remove()">
         <p>不支持简体中文 本产品尚未对您目前所在的地区语言提供支持。在购买请先行确认目前所支持的语言。 Calradia 是一个真正的战争之地，这里蕴藏着无尽的危险和无尽的财富，等待着那些冒险者和佣兵们用他们的剑与血在碧沙之中谱写他们的战歌。带着勇气和利剑，任何一个无名者也许能成为一个真正的角斗士。 随心所欲的沙盒玩法，自由前往世界的每一个角落，上百个特殊地点包括村庄、城堡和城镇，等待你去探索。 开创性的骑战玩法。 进阶、直观的剑击系统。 在骑战和步战中使用大量拥有独特属性的中世纪武器。 你可以成为任何一类人——孤胆冒险者，军队的指挥官，乃至村庄、城堡或是城镇的主人。 智能AI将在战斗中和战略上对你发起挑战。 和多达数百位角色发生自由互动。</p>
         <p class="gp-by">开发商：TaleWorlds Entertainment. 描述来自 GOG。</p>
@@ -197,6 +206,13 @@
       var yes = document.querySelector("[data-until]");
       var after = document.querySelector("[data-after]");
       if (yes && after && new Date(yes.dataset.until) <= new Date()) { yes.hidden = true; after.hidden = false; }
+      // The signup under the answer: on to the home page's form with the address filled in and this
+      // game's stores picked (signup.js reads ?only= and #email=), where the spam check runs.
+      var signup = document.querySelector(".gp-signup");
+      if (signup) signup.addEventListener("submit", function (event) {
+        event.preventDefault();
+        location.href = signup.getAttribute("action") + "?only=" + signup.dataset.only + "#email=" + encodeURIComponent(signup.querySelector("input").value.trim());
+      });
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://freegamesmail.com/#website","name":"Free Games Mail","alternateName":["FreeGamesMail","freegamesmail.com"],"url":"https://freegamesmail.com/","inLanguage":"en","publisher":{"@id":"https://freegamesmail.com/#organization"}},{"@type":"Organization","@id":"https://freegamesmail.com/#organization","name":"Free Games Mail","url":"https://freegamesmail.com/","logo":"https://freegamesmail.com/apple-touch-icon.png"},{"@type":"WebPage","@id":"https://freegamesmail.com/zh/game/mount-and-blade","url":"https://freegamesmail.com/zh/game/mount-and-blade","name":"Mount & Blade 免费吗？在 GOG 上的所有免费记录","description":"Mount & Blade：GOG 2 次赠送：2017年5月19日 – 5月21日; 2014年11月13日 – 11月14日。现在是否免费，以及所有免费日期。","inLanguage":"zh-Hans","isPartOf":{"@id":"https://freegamesmail.com/#website"},"dateModified":"2017-05-19","about":{"@type":"VideoGame","name":"Mount & Blade","description":"不支持简体中文 本产品尚未对您目前所在的地区语言提供支持。在购买请先行确认目前所支持的语言。 Calradia 是一个真正的战争之地，这里蕴藏着无尽的危险和无尽的财富，等待着那些冒险者和佣兵们用他们的剑与血在碧沙之中谱写他们的战歌。带着勇气和利剑，任何一个无名者也许能成为一个真正的角斗士。 随心所欲的沙盒玩法，自由前往世界的每一个角落，上百个特殊地点包括村庄、城堡和城镇，等待你去探索。 开创性的骑战玩法。 进阶、直观的剑击系统。 在骑战和步战中使用大量拥有独特属性的中世纪武器。 你可以成为任何一类人——孤胆冒险者，军队的指挥官，乃至村庄、城堡或是城镇的主人。 智能AI将在战斗中和战略上对你发起挑战。 和多达数百位角色发生自由互动。","author":{"@type":"Organization","name":"TaleWorlds Entertainment"},"publisher":{"@type":"Organization","name":"TaleWorlds Entertainment"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://freegamesmail.com/zh/"},{"@type":"ListItem","position":2,"name":"Free games","item":"https://freegamesmail.com/free-games"},{"@type":"ListItem","position":3,"name":"Mount & Blade","item":"https://freegamesmail.com/zh/game/mount-and-blade"}]}]}</script>
   </body>
