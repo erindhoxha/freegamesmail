@@ -139,15 +139,9 @@ async function makeDraft({ subject, html, text }, games) {
   return id;
 }
 
-// A finished draft goes out on its own, 30 minutes after its test copy, so there's time to cancel
-// it in Mailjet (Campaigns > Scheduled). The repo variable AUTO_SEND=off leaves it as a draft.
-const SEND_DELAY_MINUTES = 30;
-async function scheduleSend(id, now = Date.now()) {
-  const at = new Date(now + SEND_DELAY_MINUTES * 60 * 1000);
-  at.setUTCSeconds(0, 0);
-  await mailjet("POST", `v3/REST/campaigndraft/${id}/schedule`, { Date: at.toISOString().replace(/\.\d{3}Z$/, "Z") });
-  return at;
-}
+// A finished draft goes out to the list right after its test copy. The repo variable
+// AUTO_SEND=off leaves it as a draft.
+const sendNow = (id) => mailjet("POST", `v3/REST/campaigndraft/${id}/send`, {});
 
 async function main() {
   const now = Date.now();
@@ -165,10 +159,10 @@ async function main() {
   if ((process.env.AUTO_SEND || "").toLowerCase() === "off")
     return console.log(`Draft ${id} is ready, and a test copy went to TEST_RECIPIENT. Send it from Mailjet > Campaigns > Drafts.`);
   try {
-    const at = await scheduleSend(id);
-    console.log(`Draft ${id} goes out at ${at.toISOString()}; a test copy went to TEST_RECIPIENT. To stop it, cancel it in Mailjet > Campaigns.`);
+    await sendNow(id);
+    console.log(`Campaign ${id} sent to the list, right after a test copy to TEST_RECIPIENT.`);
   } catch (err) {
-    console.log(`::warning::Draft ${id} couldn't be scheduled (${err.message}). Send it from Mailjet > Campaigns > Drafts.`);
+    console.log(`::warning::Draft ${id} couldn't be sent (${err.message}). Send it from Mailjet > Campaigns > Drafts.`);
   }
 }
 
